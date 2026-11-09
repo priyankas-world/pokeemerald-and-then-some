@@ -280,7 +280,7 @@ static void SafariHandleDrawTrainerPic(enum BattlerId battler)
 
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE,
                                        80, 80 + 4 * (8 - GetTrainerBackPicCoords(trainerPicId)->size),
-                                       30);
+                                       30, FALSE, -1);
 }
 
 static void HandleChooseActionAfterDma3(enum BattlerId battler)

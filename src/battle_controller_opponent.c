@@ -410,18 +410,18 @@ static void OpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
     }
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1, FALSE, -1);
 }
 
 void OpponentHandleTrainerSlide(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId = OpponentGetTrainerPicId(battler);
-    BtlController_HandleTrainerSlide(battler, trainerPicId);
+    BtlController_HandleTrainerSlide(battler, trainerPicId, FALSE, -1);
 }
 
 static void OpponentHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, FALSE);
 }
 
 static void OpponentHandleChooseAction(enum BattlerId battler)

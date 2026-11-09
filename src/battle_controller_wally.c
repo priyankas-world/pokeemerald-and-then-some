@@ -284,12 +284,12 @@ static void WallyHandleDrawTrainerPic(enum BattlerId battler)
 {
     BtlController_HandleDrawTrainerPic(battler, TRAINER_PIC_WALLY, FALSE,
                                        80, 80 + 4 * (8 - GetTrainerBackPicCoords(TRAINER_PIC_WALLY)->size),
-                                       30);
+                                       30, FALSE, -1);
 }
 
 static void WallyHandleTrainerSlide(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlide(battler, TRAINER_PIC_WALLY);
+    BtlController_HandleTrainerSlide(battler, TRAINER_PIC_WALLY, FALSE, -1);
 }
 
 #undef sSpeedX

@@ -180,6 +180,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_COUNT,
 };
 
+#define END_PLAYER_CHARACTERS TRAINER_PIC_WALLY
+#define NUM_PLAYER_CHARACTERS TRAINER_PIC_RS_MAY
+
 enum
 {
     FACILITY_CLASS_HIKER,

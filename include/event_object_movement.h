@@ -13,12 +13,12 @@
 
 // Palette slots for overworld NPCs.
 // The same standard set of palettes for overworld objects are normally always loaded at the same
-// time while walking around the overworld. The only exceptions are the palettes for the player and
-// the "special" NPC, which can be swapped out. This also means that e.g. two "special" NPCs
-// with competing palettes cannot be properly loaded at the same time.
+// time while walking around the overworld.
+// Replacing slot for player reflection palette with slot for player clothes.
+// Player reflections are now created for each object by tinting hair/skin and clothes overworld sprite palettes.
 enum {
     PALSLOT_PLAYER,
-    PALSLOT_PLAYER_REFLECTION,
+    PALSLOT_PLAYER_CLOTHES,
     PALSLOT_NPC_1,
     PALSLOT_NPC_2,
     PALSLOT_NPC_3,
@@ -567,5 +567,16 @@ u8 MovementType_OverworldWildEncounter_ApproachPlayer_Step11(struct ObjectEvent 
 u8 MovementType_OverworldWildEncounter_Despawn_Step8(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementType_OverworldWildEncounter_Despawn_Step10(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementType_OverworldWildEncounter_Despawn_Step11(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+
+u8 LoadPlayerHairSkinPalette(enum Gender gender);
+u8 LoadPlayerClothesPalette(enum Gender gender);
+u8 LoadLinkPlayerHairSkinPalette(u8 skinTone, u8 hairColor, enum Gender gender);
+u8 LoadLinkPlayerClothesPalette(u8 outfit, enum Gender gender);
+void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 prevAnimNum);
+void UpdateClothesSpriteGraphics(struct Sprite *sprite, u16 graphicsId);
+const u16 *GetPlayerSkinHairPalette(enum Gender gender);
+const u16 *GetPlayerClothesPalette(enum Gender gender);
+const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender, enum GameVersion version);
+const u16 *GetClothesPaletteByGenderAndVersion(enum Gender gender, enum GameVersion version, u8 outfit);
 
 #endif //GUARD_EVENT_OBJECT_MOVEMENT_H

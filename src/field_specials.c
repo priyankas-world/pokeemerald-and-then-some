@@ -174,6 +174,7 @@ static enum Species SampleResortGorgeousMon(void);
 static u16 SampleResortGorgeousReward(void);
 static void Task_ShakeScreen(u8 taskId);
 static void Task_EndScreenShake(u8 taskId);
+static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType);
 
 static const u8 sText_BigGuy[] = _("Big guy");
 static const u8 sText_BigGirl[] = _("Big girl");
@@ -574,7 +575,7 @@ void SpawnLinkPartnerObjectEvent(void)
     };
     u8 myLinkPlayerNumber;
     enum Direction playerFacingDirection;
-    u8 linkSpriteId;
+    u16 linkSpriteId;
     u8 i;
 
     myLinkPlayerNumber = GetMultiplayerId();
@@ -619,9 +620,16 @@ void SpawnLinkPartnerObjectEvent(void)
                 break;
             case VERSION_EMERALD:
                 if (gLinkPlayers[i].gender == 0)
-                    linkSpriteId = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
+                    linkSpriteId = OBJ_EVENT_GFX_LINK_BRENDAN;
                 else
-                    linkSpriteId = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
+                    linkSpriteId = OBJ_EVENT_GFX_LINK_MAY;
+                break;
+            case VERSION_FIRE_RED:
+            case VERSION_LEAF_GREEN:
+                if (gLinkPlayers[i].gender == 0)
+                    linkSpriteId = OBJ_EVENT_GFX_LINK_RED;
+                else
+                    linkSpriteId = OBJ_EVENT_GFX_LINK_LEAF;
                 break;
             default:
                 if (gLinkPlayers[i].gender == 0)
@@ -632,11 +640,29 @@ void SpawnLinkPartnerObjectEvent(void)
             }
             SpawnSpecialObjectEventParameterized(linkSpriteId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
             LoadLinkPartnerObjectEventSpritePalette(linkSpriteId, LOCALID_BERRY_BLENDER_PLAYER_END - i, i);
+            LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j]);
             j++;
             if (j == MAX_LINK_PLAYERS)
                 j = 0;
         }
     }
+}
+
+static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType)
+{
+    const u16 *palette;
+    enum GameVersion version = (u8)gLinkPlayers[linkPlayerNumber].version;
+    enum Gender gender = (u8) gLinkPlayers[linkPlayerNumber].gender;
+    u8 outfit = gLinkPlayers[linkPlayerNumber].outfit;
+    u16 playerClothesGfxId = GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(gender, version);
+    u8 playerClothesSpriteId = CreateObjectGraphicsSprite(playerClothesGfxId, SpriteCallbackDummy, x, y, 0);
+    palette = GetClothesPaletteByGenderAndVersion(gender, version, outfit);
+    u8 adjustedPaletteNum = linkPlayerNumber + 6 + MAX_LINK_PLAYERS;
+    LoadPalette(palette, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+    gSprites[playerClothesSpriteId].oam.paletteNum = adjustedPaletteNum;
+
+    StartSpriteAnim(&gSprites[playerClothesSpriteId], GetFaceDirectionAnimNum(movementType));
+    SeekSpriteAnim(&gSprites[playerClothesSpriteId], 0);
 }
 
 static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEventId, u8 paletteNum)
@@ -647,7 +673,12 @@ static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEven
     if (graphicsId == OBJ_EVENT_GFX_LINK_RS_BRENDAN ||
         graphicsId == OBJ_EVENT_GFX_LINK_RS_MAY ||
         graphicsId == OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL ||
-        graphicsId == OBJ_EVENT_GFX_RIVAL_MAY_NORMAL)
+        graphicsId == OBJ_EVENT_GFX_RIVAL_MAY_NORMAL ||
+        graphicsId == OBJ_EVENT_GFX_LINK_BRENDAN ||
+        graphicsId == OBJ_EVENT_GFX_LINK_MAY ||
+        graphicsId == OBJ_EVENT_GFX_LINK_RED ||
+        graphicsId == OBJ_EVENT_GFX_LINK_LEAF
+    )
     {
         u8 obj = GetObjectEventIdByLocalIdAndMap(localEventId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
         if (obj != OBJECT_EVENTS_COUNT)
@@ -655,6 +686,10 @@ static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEven
             u8 spriteId = gObjectEvents[obj].spriteId;
             struct Sprite *sprite = &gSprites[spriteId];
             sprite->oam.paletteNum = adjustedPaletteNum;
+            u8 skinTone = gLinkPlayers[paletteNum].skinTone;
+            u8 hairColor = gLinkPlayers[paletteNum].hairColor;
+            enum GameVersion version = (u8)gLinkPlayers[paletteNum].version;
+            enum Gender gender = (u8)gLinkPlayers[paletteNum].gender;
 
             switch (graphicsId)
             {
@@ -665,10 +700,16 @@ static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEven
                 LoadPalette(gObjectEventPal_RubySapphireMay, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
                 break;
             case OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:
-                LoadPalette(gObjectEventPal_Brendan, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+                LoadPalette(gObjectEventPal_Brendan_Rival, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
                 break;
             case OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
-                LoadPalette(gObjectEventPal_May, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+                LoadPalette(gObjectEventPal_May_Rival, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+                break;
+            case OBJ_EVENT_GFX_LINK_BRENDAN:
+            case OBJ_EVENT_GFX_LINK_MAY:
+            case OBJ_EVENT_GFX_LINK_RED:
+            case OBJ_EVENT_GFX_LINK_LEAF:
+                LoadPalette(GetLinkPlayerSkinHairPalette(skinTone, hairColor, gender, version), OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
                 break;
             }
         }

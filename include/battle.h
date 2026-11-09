@@ -743,6 +743,7 @@ struct BattleStruct
     u8 intimidateActivated:1;
     u8 allowPartingShot:1;
     u8 adrenalineOrbActivated:1; // prevents looping after an adrenaline stat changed
+    u8 trainerClothesSpriteIds[MAX_BATTLERS_COUNT];
 };
 
 struct AiBattleData
@@ -951,8 +952,10 @@ struct MonSpritesGfx
 {
     void *firstDecompressed; // ptr to the decompressed sprite of the first Pokémon
     u8 *spritesGfx[MAX_BATTLERS_COUNT];
+    u8 *clothesGfx[MAX_BATTLERS_COUNT];
     struct SpriteTemplate templates[MAX_BATTLERS_COUNT];
     struct SpriteFrameImage frameImages[MAX_BATTLERS_COUNT][MAX_MON_PIC_FRAMES];
+    struct SpriteTemplate clothesTemplates[MAX_BATTLERS_COUNT];
     u8 *barFontGfx;
     u16 *buffer;
 };

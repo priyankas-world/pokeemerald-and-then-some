@@ -1,8 +1,10 @@
-const u32 gObjectEventPic_BrendanNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking.4bpp", "graphics/object_events/pics/people/brendan/running.4bpp");
-const u16 gObjectEventPal_Brendan[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
+// Original pics and palettes will be used for Rival Brendan if player character is May, and vice versa
+const u32 gObjectEventPic_BrendanNormalRunning_Rival[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking.4bpp", "graphics/object_events/pics/people/brendan/running.4bpp");
+const u16 gObjectEventPal_Brendan_Rival[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
 const u32 gObjectEventPic_RubySapphireBrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_RubySapphireBrendanRunning[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_brendan/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_RubySapphireBrendan[] = INCGFX_U16("graphics/object_events/palettes/ruby_sapphire_brendan.pal", ".gbapal");
+
 const u16 gObjectEventPal_Null1[16] = {};
 const u16 gObjectEventPal_Null2[16] = {};
 const u16 gObjectEventPal_Null3[16] = {};
@@ -18,25 +20,147 @@ const u16 gObjectEventPal_Null12[16] = {};
 const u16 gObjectEventPal_Null13[16] = {};
 const u16 gObjectEventPal_Null14[16] = {};
 const u16 gObjectEventPal_Null15[16] = {};
-const u16 gObjectEventPal_BrendanReflection[] = INCGFX_U16("graphics/object_events/palettes/brendan_reflection.pal", ".gbapal");
+
+const u16 gObjectEventPal_BrendanReflection_Rival[] = INCGFX_U16("graphics/object_events/palettes/brendan_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_BridgeReflection[] = INCGFX_U16("graphics/object_events/palettes/bridge_reflection.pal", ".gbapal");
-const u32 gObjectEventPic_BrendanFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/brendan/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanSurfing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanMachBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanFishing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanWatering[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_BrendanDecorating[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating.png", ".4bpp");
-const u32 gObjectEventPic_MayDecorating[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating.png", ".4bpp");
+const u32 gObjectEventPic_BrendanFieldMove_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanSurfing_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanMachBike_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAcroBike_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanFishing_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanWatering_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanDecorating_Rival[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating.png", ".4bpp");
+const u32 gObjectEventPic_MayDecorating_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating.png", ".4bpp");
+
+// Underwater sprites were not split into two separate images, as all skin tones could be shown with 16 colors or fewer.
+// Outfit detail isn't as complex underwater, so there was no need to create a separate clothes sprite.
 const u32 gObjectEventPic_BrendanUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/brendan/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/may/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_PlayerUnderwater[] = INCGFX_U16("graphics/object_events/palettes/player_underwater.pal", ".gbapal");
-const u32 gObjectEventPic_MayNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may/walking.4bpp", "graphics/object_events/pics/people/may/running.4bpp");
-const u16 gObjectEventPal_May[] = INCGFX_U16("graphics/object_events/palettes/may.pal", ".gbapal");
-const u16 gObjectEventPal_MayReflection[] = INCGFX_U16("graphics/object_events/palettes/may_reflection.pal", ".gbapal");
+
+// Underwater palettes for each skin tone; may incorporate hair later on.
+const u16 gObjectEventPal_PlayerUnderwater_A[] = INCGFX_U16("graphics/object_events/palettes/brendan_may_underwater_a.pal", ".gbapal");
+const u16 gObjectEventPal_PlayerUnderwater_B[] = INCGFX_U16("graphics/object_events/palettes/brendan_may_underwater_b.pal", ".gbapal");
+const u16 gObjectEventPal_PlayerUnderwater_C[] = INCGFX_U16("graphics/object_events/palettes/brendan_may_underwater_c.pal", ".gbapal");
+const u16 gObjectEventPal_PlayerUnderwater_D[] = INCGFX_U16("graphics/object_events/palettes/brendan_may_underwater_d.pal", ".gbapal");
+const u16 gObjectEventPal_PlayerUnderwater_E[] = INCGFX_U16("graphics/object_events/palettes/brendan_may_underwater_e.pal", ".gbapal");
+
+const u32 gObjectEventPic_MayNormalRunning_Rival[] = INCBIN_U32("graphics/object_events/pics/people/may/walking.4bpp", "graphics/object_events/pics/people/may/running.4bpp");
+const u16 gObjectEventPal_May_Rival[] = INCGFX_U16("graphics/object_events/palettes/may.pal", ".gbapal");
+const u16 gObjectEventPal_MayReflection_Rival[] = INCGFX_U16("graphics/object_events/palettes/may_reflection.pal", ".gbapal");
 const u32 gObjectEventPic_RubySapphireMayNormal[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_may/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_RubySapphireMayRunning[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_may/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_RubySapphireMay[] = INCGFX_U16("graphics/object_events/palettes/ruby_sapphire_may.pal", ".gbapal");
+
+const u32 gObjectEventPic_Brendan_Walking[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_Walking_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_Running[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_Running_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_AcroBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_AcroBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Decorating[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_Decorating_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Brendan_FieldMove[] = INCGFX_U32("graphics/object_events/pics/people/brendan/field_move_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_FieldMove_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/field_move_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Fishing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Fishing_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_MachBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_MachBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Surfing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/surfing_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Surfing_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/surfing_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Watering[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Brendan_Watering_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPal_Brendan_1a[] = INCGFX_U16("graphics/object_events/palettes/brendan_1a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_1b[] = INCGFX_U16("graphics/object_events/palettes/brendan_1b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_1c[] = INCGFX_U16("graphics/object_events/palettes/brendan_1c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_1d[] = INCGFX_U16("graphics/object_events/palettes/brendan_1d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_1e[] = INCGFX_U16("graphics/object_events/palettes/brendan_1e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_2a[] = INCGFX_U16("graphics/object_events/palettes/brendan_2a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_2b[] = INCGFX_U16("graphics/object_events/palettes/brendan_2b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_2c[] = INCGFX_U16("graphics/object_events/palettes/brendan_2c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_2d[] = INCGFX_U16("graphics/object_events/palettes/brendan_2d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_2e[] = INCGFX_U16("graphics/object_events/palettes/brendan_2e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_3a[] = INCGFX_U16("graphics/object_events/palettes/brendan_3a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_3b[] = INCGFX_U16("graphics/object_events/palettes/brendan_3b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_3c[] = INCGFX_U16("graphics/object_events/palettes/brendan_3c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_3d[] = INCGFX_U16("graphics/object_events/palettes/brendan_3d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_3e[] = INCGFX_U16("graphics/object_events/palettes/brendan_3e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_4a[] = INCGFX_U16("graphics/object_events/palettes/brendan_4a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_4b[] = INCGFX_U16("graphics/object_events/palettes/brendan_4b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_4c[] = INCGFX_U16("graphics/object_events/palettes/brendan_4c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_4d[] = INCGFX_U16("graphics/object_events/palettes/brendan_4d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_4e[] = INCGFX_U16("graphics/object_events/palettes/brendan_4e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_5a[] = INCGFX_U16("graphics/object_events/palettes/brendan_5a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_5b[] = INCGFX_U16("graphics/object_events/palettes/brendan_5b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_5c[] = INCGFX_U16("graphics/object_events/palettes/brendan_5c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_5d[] = INCGFX_U16("graphics/object_events/palettes/brendan_5d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_5e[] = INCGFX_U16("graphics/object_events/palettes/brendan_5e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_6a[] = INCGFX_U16("graphics/object_events/palettes/brendan_6a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_6b[] = INCGFX_U16("graphics/object_events/palettes/brendan_6b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_6c[] = INCGFX_U16("graphics/object_events/palettes/brendan_6c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_6d[] = INCGFX_U16("graphics/object_events/palettes/brendan_6d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_6e[] = INCGFX_U16("graphics/object_events/palettes/brendan_6e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_7a[] = INCGFX_U16("graphics/object_events/palettes/brendan_7a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_7b[] = INCGFX_U16("graphics/object_events/palettes/brendan_7b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_7c[] = INCGFX_U16("graphics/object_events/palettes/brendan_7c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_7d[] = INCGFX_U16("graphics/object_events/palettes/brendan_7d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_7e[] = INCGFX_U16("graphics/object_events/palettes/brendan_7e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_8a[] = INCGFX_U16("graphics/object_events/palettes/brendan_8a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_8b[] = INCGFX_U16("graphics/object_events/palettes/brendan_8b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_8c[] = INCGFX_U16("graphics/object_events/palettes/brendan_8c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_8d[] = INCGFX_U16("graphics/object_events/palettes/brendan_8d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_8e[] = INCGFX_U16("graphics/object_events/palettes/brendan_8e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_9a[] = INCGFX_U16("graphics/object_events/palettes/brendan_9a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_9b[] = INCGFX_U16("graphics/object_events/palettes/brendan_9b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_9c[] = INCGFX_U16("graphics/object_events/palettes/brendan_9c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_9d[] = INCGFX_U16("graphics/object_events/palettes/brendan_9d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_9e[] = INCGFX_U16("graphics/object_events/palettes/brendan_9e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_10a[] = INCGFX_U16("graphics/object_events/palettes/brendan_10a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_10b[] = INCGFX_U16("graphics/object_events/palettes/brendan_10b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_10c[] = INCGFX_U16("graphics/object_events/palettes/brendan_10c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_10d[] = INCGFX_U16("graphics/object_events/palettes/brendan_10d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_10e[] = INCGFX_U16("graphics/object_events/palettes/brendan_10e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_11a[] = INCGFX_U16("graphics/object_events/palettes/brendan_11a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_11b[] = INCGFX_U16("graphics/object_events/palettes/brendan_11b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_11c[] = INCGFX_U16("graphics/object_events/palettes/brendan_11c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_11d[] = INCGFX_U16("graphics/object_events/palettes/brendan_11d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_11e[] = INCGFX_U16("graphics/object_events/palettes/brendan_11e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_12a[] = INCGFX_U16("graphics/object_events/palettes/brendan_12a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_12b[] = INCGFX_U16("graphics/object_events/palettes/brendan_12b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_12c[] = INCGFX_U16("graphics/object_events/palettes/brendan_12c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_12d[] = INCGFX_U16("graphics/object_events/palettes/brendan_12d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_12e[] = INCGFX_U16("graphics/object_events/palettes/brendan_12e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_13a[] = INCGFX_U16("graphics/object_events/palettes/brendan_13a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_13b[] = INCGFX_U16("graphics/object_events/palettes/brendan_13b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_13c[] = INCGFX_U16("graphics/object_events/palettes/brendan_13c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_13d[] = INCGFX_U16("graphics/object_events/palettes/brendan_13d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_13e[] = INCGFX_U16("graphics/object_events/palettes/brendan_13e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_14a[] = INCGFX_U16("graphics/object_events/palettes/brendan_14a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_14b[] = INCGFX_U16("graphics/object_events/palettes/brendan_14b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_14c[] = INCGFX_U16("graphics/object_events/palettes/brendan_14c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_14d[] = INCGFX_U16("graphics/object_events/palettes/brendan_14d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_14e[] = INCGFX_U16("graphics/object_events/palettes/brendan_14e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_15a[] = INCGFX_U16("graphics/object_events/palettes/brendan_15a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_15b[] = INCGFX_U16("graphics/object_events/palettes/brendan_15b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_15c[] = INCGFX_U16("graphics/object_events/palettes/brendan_15c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_15d[] = INCGFX_U16("graphics/object_events/palettes/brendan_15d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_15e[] = INCGFX_U16("graphics/object_events/palettes/brendan_15e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_16a[] = INCGFX_U16("graphics/object_events/palettes/brendan_16a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_16b[] = INCGFX_U16("graphics/object_events/palettes/brendan_16b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_16c[] = INCGFX_U16("graphics/object_events/palettes/brendan_16c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_16d[] = INCGFX_U16("graphics/object_events/palettes/brendan_16d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_16e[] = INCGFX_U16("graphics/object_events/palettes/brendan_16e.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_17a[] = INCGFX_U16("graphics/object_events/palettes/brendan_17a.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_17b[] = INCGFX_U16("graphics/object_events/palettes/brendan_17b.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_17c[] = INCGFX_U16("graphics/object_events/palettes/brendan_17c.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_17d[] = INCGFX_U16("graphics/object_events/palettes/brendan_17d.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_17e[] = INCGFX_U16("graphics/object_events/palettes/brendan_17e.pal", ".gbapal");
+
+const u16 gObjectEventPal_Brendan_Clothes_Default[] = INCGFX_U16("graphics/object_events/palettes/brendan_clothes.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_Clothes_2[] = INCGFX_U16("graphics/object_events/palettes/brendan_clothes_2.pal", ".gbapal");
+const u16 gObjectEventPal_Brendan_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/brendan_clothes_3.pal", ".gbapal");
+
 const u16 gUnusedObjectEventPalette[] = INCGFX_U16("graphics/object_events/palettes/unused_palette.pal", ".gbapal");
 const u16 gObjectEventPal_Null16[16] = {};
 const u16 gObjectEventPal_Null17[16] = {};
@@ -52,12 +176,260 @@ const u16 gObjectEventPal_Null26[16] = {};
 const u16 gObjectEventPal_Null27[16] = {};
 const u16 gObjectEventPal_Null28[16] = {};
 const u16 gObjectEventPal_Null29[16] = {};
-const u32 gObjectEventPic_MayMachBike[] = INCGFX_U32("graphics/object_events/pics/people/may/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_MayAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_MaySurfing[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_MayFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_MayFishing[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_MayWatering[] = INCGFX_U32("graphics/object_events/pics/people/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_MayMachBike_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAcroBike_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MaySurfing_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayFieldMove_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayFishing_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayWatering_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_May_Walking[] = INCGFX_U32("graphics/object_events/pics/people/may/walking_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_Walking_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/walking_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_Running[] = INCGFX_U32("graphics/object_events/pics/people/may/running_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_Running_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/running_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_AcroBike[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_AcroBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Decorating[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_Decorating_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_May_FieldMove[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_FieldMove_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Fishing[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Fishing_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_MachBike[] = INCGFX_U32("graphics/object_events/pics/people/may/mach_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_MachBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/mach_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Surfing[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Surfing_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Watering[] = INCGFX_U32("graphics/object_events/pics/people/may/watering_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_May_Watering_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/watering_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPal_May_1a[] = INCGFX_U16("graphics/object_events/palettes/may_1a.pal", ".gbapal");
+const u16 gObjectEventPal_May_1b[] = INCGFX_U16("graphics/object_events/palettes/may_1b.pal", ".gbapal");
+const u16 gObjectEventPal_May_1c[] = INCGFX_U16("graphics/object_events/palettes/may_1c.pal", ".gbapal");
+const u16 gObjectEventPal_May_1d[] = INCGFX_U16("graphics/object_events/palettes/may_1d.pal", ".gbapal");
+const u16 gObjectEventPal_May_1e[] = INCGFX_U16("graphics/object_events/palettes/may_1e.pal", ".gbapal");
+const u16 gObjectEventPal_May_2a[] = INCGFX_U16("graphics/object_events/palettes/may_2a.pal", ".gbapal");
+const u16 gObjectEventPal_May_2b[] = INCGFX_U16("graphics/object_events/palettes/may_2b.pal", ".gbapal");
+const u16 gObjectEventPal_May_2c[] = INCGFX_U16("graphics/object_events/palettes/may_2c.pal", ".gbapal");
+const u16 gObjectEventPal_May_2d[] = INCGFX_U16("graphics/object_events/palettes/may_2d.pal", ".gbapal");
+const u16 gObjectEventPal_May_2e[] = INCGFX_U16("graphics/object_events/palettes/may_2e.pal", ".gbapal");
+const u16 gObjectEventPal_May_3a[] = INCGFX_U16("graphics/object_events/palettes/may_3a.pal", ".gbapal");
+const u16 gObjectEventPal_May_3b[] = INCGFX_U16("graphics/object_events/palettes/may_3b.pal", ".gbapal");
+const u16 gObjectEventPal_May_3c[] = INCGFX_U16("graphics/object_events/palettes/may_3c.pal", ".gbapal");
+const u16 gObjectEventPal_May_3d[] = INCGFX_U16("graphics/object_events/palettes/may_3d.pal", ".gbapal");
+const u16 gObjectEventPal_May_3e[] = INCGFX_U16("graphics/object_events/palettes/may_3e.pal", ".gbapal");
+const u16 gObjectEventPal_May_4a[] = INCGFX_U16("graphics/object_events/palettes/may_4a.pal", ".gbapal");
+const u16 gObjectEventPal_May_4b[] = INCGFX_U16("graphics/object_events/palettes/may_4b.pal", ".gbapal");
+const u16 gObjectEventPal_May_4c[] = INCGFX_U16("graphics/object_events/palettes/may_4c.pal", ".gbapal");
+const u16 gObjectEventPal_May_4d[] = INCGFX_U16("graphics/object_events/palettes/may_4d.pal", ".gbapal");
+const u16 gObjectEventPal_May_4e[] = INCGFX_U16("graphics/object_events/palettes/may_4e.pal", ".gbapal");
+const u16 gObjectEventPal_May_5a[] = INCGFX_U16("graphics/object_events/palettes/may_5a.pal", ".gbapal");
+const u16 gObjectEventPal_May_5b[] = INCGFX_U16("graphics/object_events/palettes/may_5b.pal", ".gbapal");
+const u16 gObjectEventPal_May_5c[] = INCGFX_U16("graphics/object_events/palettes/may_5c.pal", ".gbapal");
+const u16 gObjectEventPal_May_5d[] = INCGFX_U16("graphics/object_events/palettes/may_5d.pal", ".gbapal");
+const u16 gObjectEventPal_May_5e[] = INCGFX_U16("graphics/object_events/palettes/may_5e.pal", ".gbapal");
+const u16 gObjectEventPal_May_6a[] = INCGFX_U16("graphics/object_events/palettes/may_6a.pal", ".gbapal");
+const u16 gObjectEventPal_May_6b[] = INCGFX_U16("graphics/object_events/palettes/may_6b.pal", ".gbapal");
+const u16 gObjectEventPal_May_6c[] = INCGFX_U16("graphics/object_events/palettes/may_6c.pal", ".gbapal");
+const u16 gObjectEventPal_May_6d[] = INCGFX_U16("graphics/object_events/palettes/may_6d.pal", ".gbapal");
+const u16 gObjectEventPal_May_6e[] = INCGFX_U16("graphics/object_events/palettes/may_6e.pal", ".gbapal");
+const u16 gObjectEventPal_May_7a[] = INCGFX_U16("graphics/object_events/palettes/may_7a.pal", ".gbapal");
+const u16 gObjectEventPal_May_7b[] = INCGFX_U16("graphics/object_events/palettes/may_7b.pal", ".gbapal");
+const u16 gObjectEventPal_May_7c[] = INCGFX_U16("graphics/object_events/palettes/may_7c.pal", ".gbapal");
+const u16 gObjectEventPal_May_7d[] = INCGFX_U16("graphics/object_events/palettes/may_7d.pal", ".gbapal");
+const u16 gObjectEventPal_May_7e[] = INCGFX_U16("graphics/object_events/palettes/may_7e.pal", ".gbapal");
+const u16 gObjectEventPal_May_8a[] = INCGFX_U16("graphics/object_events/palettes/may_8a.pal", ".gbapal");
+const u16 gObjectEventPal_May_8b[] = INCGFX_U16("graphics/object_events/palettes/may_8b.pal", ".gbapal");
+const u16 gObjectEventPal_May_8c[] = INCGFX_U16("graphics/object_events/palettes/may_8c.pal", ".gbapal");
+const u16 gObjectEventPal_May_8d[] = INCGFX_U16("graphics/object_events/palettes/may_8d.pal", ".gbapal");
+const u16 gObjectEventPal_May_8e[] = INCGFX_U16("graphics/object_events/palettes/may_8e.pal", ".gbapal");
+const u16 gObjectEventPal_May_9a[] = INCGFX_U16("graphics/object_events/palettes/may_9a.pal", ".gbapal");
+const u16 gObjectEventPal_May_9b[] = INCGFX_U16("graphics/object_events/palettes/may_9b.pal", ".gbapal");
+const u16 gObjectEventPal_May_9c[] = INCGFX_U16("graphics/object_events/palettes/may_9c.pal", ".gbapal");
+const u16 gObjectEventPal_May_9d[] = INCGFX_U16("graphics/object_events/palettes/may_9d.pal", ".gbapal");
+const u16 gObjectEventPal_May_9e[] = INCGFX_U16("graphics/object_events/palettes/may_9e.pal", ".gbapal");
+const u16 gObjectEventPal_May_10a[] = INCGFX_U16("graphics/object_events/palettes/may_10a.pal", ".gbapal");
+const u16 gObjectEventPal_May_10b[] = INCGFX_U16("graphics/object_events/palettes/may_10b.pal", ".gbapal");
+const u16 gObjectEventPal_May_10c[] = INCGFX_U16("graphics/object_events/palettes/may_10c.pal", ".gbapal");
+const u16 gObjectEventPal_May_10d[] = INCGFX_U16("graphics/object_events/palettes/may_10d.pal", ".gbapal");
+const u16 gObjectEventPal_May_10e[] = INCGFX_U16("graphics/object_events/palettes/may_10e.pal", ".gbapal");
+const u16 gObjectEventPal_May_11a[] = INCGFX_U16("graphics/object_events/palettes/may_11a.pal", ".gbapal");
+const u16 gObjectEventPal_May_11b[] = INCGFX_U16("graphics/object_events/palettes/may_11b.pal", ".gbapal");
+const u16 gObjectEventPal_May_11c[] = INCGFX_U16("graphics/object_events/palettes/may_11c.pal", ".gbapal");
+const u16 gObjectEventPal_May_11d[] = INCGFX_U16("graphics/object_events/palettes/may_11d.pal", ".gbapal");
+const u16 gObjectEventPal_May_11e[] = INCGFX_U16("graphics/object_events/palettes/may_11e.pal", ".gbapal");
+const u16 gObjectEventPal_May_12a[] = INCGFX_U16("graphics/object_events/palettes/may_12a.pal", ".gbapal");
+const u16 gObjectEventPal_May_12b[] = INCGFX_U16("graphics/object_events/palettes/may_12b.pal", ".gbapal");
+const u16 gObjectEventPal_May_12c[] = INCGFX_U16("graphics/object_events/palettes/may_12c.pal", ".gbapal");
+const u16 gObjectEventPal_May_12d[] = INCGFX_U16("graphics/object_events/palettes/may_12d.pal", ".gbapal");
+const u16 gObjectEventPal_May_12e[] = INCGFX_U16("graphics/object_events/palettes/may_12e.pal", ".gbapal");
+const u16 gObjectEventPal_May_13a[] = INCGFX_U16("graphics/object_events/palettes/may_13a.pal", ".gbapal");
+const u16 gObjectEventPal_May_13b[] = INCGFX_U16("graphics/object_events/palettes/may_13b.pal", ".gbapal");
+const u16 gObjectEventPal_May_13c[] = INCGFX_U16("graphics/object_events/palettes/may_13c.pal", ".gbapal");
+const u16 gObjectEventPal_May_13d[] = INCGFX_U16("graphics/object_events/palettes/may_13d.pal", ".gbapal");
+const u16 gObjectEventPal_May_13e[] = INCGFX_U16("graphics/object_events/palettes/may_13e.pal", ".gbapal");
+const u16 gObjectEventPal_May_14a[] = INCGFX_U16("graphics/object_events/palettes/may_14a.pal", ".gbapal");
+const u16 gObjectEventPal_May_14b[] = INCGFX_U16("graphics/object_events/palettes/may_14b.pal", ".gbapal");
+const u16 gObjectEventPal_May_14c[] = INCGFX_U16("graphics/object_events/palettes/may_14c.pal", ".gbapal");
+const u16 gObjectEventPal_May_14d[] = INCGFX_U16("graphics/object_events/palettes/may_14d.pal", ".gbapal");
+const u16 gObjectEventPal_May_14e[] = INCGFX_U16("graphics/object_events/palettes/may_14e.pal", ".gbapal");
+const u16 gObjectEventPal_May_15a[] = INCGFX_U16("graphics/object_events/palettes/may_15a.pal", ".gbapal");
+const u16 gObjectEventPal_May_15b[] = INCGFX_U16("graphics/object_events/palettes/may_15b.pal", ".gbapal");
+const u16 gObjectEventPal_May_15c[] = INCGFX_U16("graphics/object_events/palettes/may_15c.pal", ".gbapal");
+const u16 gObjectEventPal_May_15d[] = INCGFX_U16("graphics/object_events/palettes/may_15d.pal", ".gbapal");
+const u16 gObjectEventPal_May_15e[] = INCGFX_U16("graphics/object_events/palettes/may_15e.pal", ".gbapal");
+const u16 gObjectEventPal_May_16a[] = INCGFX_U16("graphics/object_events/palettes/may_16a.pal", ".gbapal");
+const u16 gObjectEventPal_May_16b[] = INCGFX_U16("graphics/object_events/palettes/may_16b.pal", ".gbapal");
+const u16 gObjectEventPal_May_16c[] = INCGFX_U16("graphics/object_events/palettes/may_16c.pal", ".gbapal");
+const u16 gObjectEventPal_May_16d[] = INCGFX_U16("graphics/object_events/palettes/may_16d.pal", ".gbapal");
+const u16 gObjectEventPal_May_16e[] = INCGFX_U16("graphics/object_events/palettes/may_16e.pal", ".gbapal");
+const u16 gObjectEventPal_May_17a[] = INCGFX_U16("graphics/object_events/palettes/may_17a.pal", ".gbapal");
+const u16 gObjectEventPal_May_17b[] = INCGFX_U16("graphics/object_events/palettes/may_17b.pal", ".gbapal");
+const u16 gObjectEventPal_May_17c[] = INCGFX_U16("graphics/object_events/palettes/may_17c.pal", ".gbapal");
+const u16 gObjectEventPal_May_17d[] = INCGFX_U16("graphics/object_events/palettes/may_17d.pal", ".gbapal");
+const u16 gObjectEventPal_May_17e[] = INCGFX_U16("graphics/object_events/palettes/may_17e.pal", ".gbapal");
+
+const u16 gObjectEventPal_May_Clothes_Default[] = INCGFX_U16("graphics/object_events/palettes/may_clothes.pal", ".gbapal");
+const u16 gObjectEventPal_May_Clothes_2[] = INCGFX_U16("graphics/object_events/palettes/may_clothes_2.pal", ".gbapal");
+const u16 gObjectEventPal_May_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/may_clothes_3.pal", ".gbapal");
+
+static const u16 *const sBrendanSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
+    [0] = { // skin a
+        gObjectEventPal_Brendan_6a,  gObjectEventPal_Brendan_5a,
+        gObjectEventPal_Brendan_4a,  gObjectEventPal_Brendan_11a,
+        gObjectEventPal_Brendan_1a,  gObjectEventPal_Brendan_10a,
+        gObjectEventPal_Brendan_2a,  gObjectEventPal_Brendan_3a,
+        gObjectEventPal_Brendan_9a,  gObjectEventPal_Brendan_7a,
+        gObjectEventPal_Brendan_8a,  gObjectEventPal_Brendan_12a,
+        gObjectEventPal_Brendan_13a, gObjectEventPal_Brendan_14a,
+        gObjectEventPal_Brendan_15a, gObjectEventPal_Brendan_16a,
+        gObjectEventPal_Brendan_17a,
+    },
+    [1] = { // skin b
+        gObjectEventPal_Brendan_6b,  gObjectEventPal_Brendan_5b,
+        gObjectEventPal_Brendan_4b,  gObjectEventPal_Brendan_11b,
+        gObjectEventPal_Brendan_1b,  gObjectEventPal_Brendan_10b,
+        gObjectEventPal_Brendan_2b,  gObjectEventPal_Brendan_3b,
+        gObjectEventPal_Brendan_9b,  gObjectEventPal_Brendan_7b,
+        gObjectEventPal_Brendan_8b,  gObjectEventPal_Brendan_12b,
+        gObjectEventPal_Brendan_13b, gObjectEventPal_Brendan_14b,
+        gObjectEventPal_Brendan_15b, gObjectEventPal_Brendan_16b,
+        gObjectEventPal_Brendan_17b,
+    },
+    [2] = { // skin c
+        gObjectEventPal_Brendan_6c,  gObjectEventPal_Brendan_5c,
+        gObjectEventPal_Brendan_4c,  gObjectEventPal_Brendan_11c,
+        gObjectEventPal_Brendan_1c,  gObjectEventPal_Brendan_10c,
+        gObjectEventPal_Brendan_2c,  gObjectEventPal_Brendan_3c,
+        gObjectEventPal_Brendan_9c,  gObjectEventPal_Brendan_7c,
+        gObjectEventPal_Brendan_8c,  gObjectEventPal_Brendan_12c,
+        gObjectEventPal_Brendan_13c, gObjectEventPal_Brendan_14c,
+        gObjectEventPal_Brendan_15c, gObjectEventPal_Brendan_16c,
+        gObjectEventPal_Brendan_17c,
+    },
+    [3] = { // skin d
+        gObjectEventPal_Brendan_6d,  gObjectEventPal_Brendan_5d,
+        gObjectEventPal_Brendan_4d,  gObjectEventPal_Brendan_11d,
+        gObjectEventPal_Brendan_1d,  gObjectEventPal_Brendan_10d,
+        gObjectEventPal_Brendan_2d,  gObjectEventPal_Brendan_3d,
+        gObjectEventPal_Brendan_9d,  gObjectEventPal_Brendan_7d,
+        gObjectEventPal_Brendan_8d,  gObjectEventPal_Brendan_12d,
+        gObjectEventPal_Brendan_13d, gObjectEventPal_Brendan_14d,
+        gObjectEventPal_Brendan_15d, gObjectEventPal_Brendan_16d,
+        gObjectEventPal_Brendan_17d,
+    },
+    [4] = { // skin e
+        gObjectEventPal_Brendan_6e,  gObjectEventPal_Brendan_5e,
+        gObjectEventPal_Brendan_4e,  gObjectEventPal_Brendan_11e,
+        gObjectEventPal_Brendan_1e,  gObjectEventPal_Brendan_10e,
+        gObjectEventPal_Brendan_2e,  gObjectEventPal_Brendan_3e,
+        gObjectEventPal_Brendan_9e,  gObjectEventPal_Brendan_7e,
+        gObjectEventPal_Brendan_8e,  gObjectEventPal_Brendan_12e,
+        gObjectEventPal_Brendan_13e, gObjectEventPal_Brendan_14e,
+        gObjectEventPal_Brendan_15e, gObjectEventPal_Brendan_16e,
+        gObjectEventPal_Brendan_17e,
+    }
+};
+
+static const u16 *const sMaySkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
+    [0] = { // skin a
+        gObjectEventPal_May_6a,  gObjectEventPal_May_5a,
+        gObjectEventPal_May_4a,  gObjectEventPal_May_11a,
+        gObjectEventPal_May_1a,  gObjectEventPal_May_10a,
+        gObjectEventPal_May_2a,  gObjectEventPal_May_3a,
+        gObjectEventPal_May_9a,  gObjectEventPal_May_7a,
+        gObjectEventPal_May_8a,  gObjectEventPal_May_12a,
+        gObjectEventPal_May_13a, gObjectEventPal_May_14a,
+        gObjectEventPal_May_15a, gObjectEventPal_May_16a,
+        gObjectEventPal_May_17a,
+    },
+    [1] = { // skin b
+        gObjectEventPal_May_6b,  gObjectEventPal_May_5b,
+        gObjectEventPal_May_4b,  gObjectEventPal_May_11b,
+        gObjectEventPal_May_1b,  gObjectEventPal_May_10b,
+        gObjectEventPal_May_2b,  gObjectEventPal_May_3b,
+        gObjectEventPal_May_9b,  gObjectEventPal_May_7b,
+        gObjectEventPal_May_8b,  gObjectEventPal_May_12b,
+        gObjectEventPal_May_13b, gObjectEventPal_May_14b,
+        gObjectEventPal_May_15b, gObjectEventPal_May_16b,
+        gObjectEventPal_May_17b,
+    },
+    [2] = { // skin c
+        gObjectEventPal_May_6c,  gObjectEventPal_May_5c,
+        gObjectEventPal_May_4c,  gObjectEventPal_May_11c,
+        gObjectEventPal_May_1c,  gObjectEventPal_May_10c,
+        gObjectEventPal_May_2c,  gObjectEventPal_May_3c,
+        gObjectEventPal_May_9c,  gObjectEventPal_May_7c,
+        gObjectEventPal_May_8c,  gObjectEventPal_May_12c,
+        gObjectEventPal_May_13c, gObjectEventPal_May_14c,
+        gObjectEventPal_May_15c, gObjectEventPal_May_16c,
+        gObjectEventPal_May_17c,
+    },
+    [3] = { // skin d
+        gObjectEventPal_May_6d,  gObjectEventPal_May_5d,
+        gObjectEventPal_May_4d,  gObjectEventPal_May_11d,
+        gObjectEventPal_May_1d,  gObjectEventPal_May_10d,
+        gObjectEventPal_May_2d,  gObjectEventPal_May_3d,
+        gObjectEventPal_May_9d,  gObjectEventPal_May_7d,
+        gObjectEventPal_May_8d,  gObjectEventPal_May_12d,
+        gObjectEventPal_May_13d, gObjectEventPal_May_14d,
+        gObjectEventPal_May_15d, gObjectEventPal_May_16d,
+        gObjectEventPal_May_17d,
+    },
+    [4] = { // skin e
+        gObjectEventPal_May_6e,  gObjectEventPal_May_5e,
+        gObjectEventPal_May_4e,  gObjectEventPal_May_11e,
+        gObjectEventPal_May_1e,  gObjectEventPal_May_10e,
+        gObjectEventPal_May_2e,  gObjectEventPal_May_3e,
+        gObjectEventPal_May_9e,  gObjectEventPal_May_7e,
+        gObjectEventPal_May_8e,  gObjectEventPal_May_12e,
+        gObjectEventPal_May_13e, gObjectEventPal_May_14e,
+        gObjectEventPal_May_15e, gObjectEventPal_May_16e,
+        gObjectEventPal_May_17e,
+    }
+};
+
+static const u16 *const sPlayerUnderwaterPalettes[SKIN_TONE_COUNT] = {
+    gObjectEventPal_PlayerUnderwater_A,
+    gObjectEventPal_PlayerUnderwater_B,
+    gObjectEventPal_PlayerUnderwater_C,
+    gObjectEventPal_PlayerUnderwater_D,
+    gObjectEventPal_PlayerUnderwater_E
+};
+
+static const u16 *const sPlayerOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT] = {
+    [MALE] = {
+        gObjectEventPal_Brendan_Clothes_Default,
+        gObjectEventPal_Brendan_Clothes_2,
+        gObjectEventPal_Brendan_Clothes_3
+    },
+    [FEMALE] = {
+        gObjectEventPal_May_Clothes_Default,
+        gObjectEventPal_May_Clothes_2,
+        gObjectEventPal_May_Clothes_3
+    }
+};
+
 const u16 gObjectEventPal_Npc1[] = INCGFX_U16("graphics/object_events/palettes/npc_1.pal", ".gbapal");
 const u16 gObjectEventPal_Npc2[] = INCGFX_U16("graphics/object_events/palettes/npc_2.pal", ".gbapal");
 const u16 gObjectEventPal_Npc3[] = INCGFX_U16("graphics/object_events/palettes/npc_3.pal", ".gbapal");
@@ -466,25 +838,202 @@ const u32 gObjectEventPic_ApricornTree[] = INCGFX_U32("graphics/object_events/pi
 
 const u32 gFieldEffectObjectPic_ShinySparkle[] = INCGFX_U32("graphics/field_effects/pics/shiny_sparkle.png", ".4bpp", "-mwidth 2 -mheight 4");
 
+const u16 gObjectEventPal_Player_Frlg_1a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_1a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_1b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_1b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_1c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_1c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_1d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_1d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_1e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_1e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_2a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_2a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_2b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_2b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_2c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_2c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_2d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_2d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_2e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_2e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_3a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_3a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_3b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_3b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_3c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_3c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_3d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_3d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_3e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_3e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_4a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_4a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_4b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_4b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_4c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_4c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_4d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_4d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_4e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_4e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_5a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_5a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_5b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_5b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_5c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_5c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_5d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_5d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_5e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_5e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_6a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_6a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_6b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_6b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_6c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_6c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_6d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_6d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_6e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_6e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_7a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_7a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_7b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_7b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_7c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_7c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_7d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_7d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_7e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_7e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_8a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_8a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_8b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_8b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_8c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_8c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_8d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_8d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_8e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_8e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_9a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_9a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_9b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_9b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_9c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_9c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_9d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_9d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_9e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_9e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_10a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_10a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_10b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_10b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_10c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_10c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_10d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_10d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_10e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_10e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_11a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_11a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_11b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_11b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_11c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_11c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_11d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_11d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_11e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_11e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_12a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_12a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_12b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_12b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_12c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_12c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_12d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_12d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_12e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_12e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_13a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_13a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_13b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_13b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_13c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_13c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_13d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_13d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_13e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_13e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_14a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_14a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_14b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_14b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_14c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_14c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_14d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_14d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_14e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_14e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_15a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_15a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_15b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_15b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_15c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_15c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_15d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_15d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_15e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_15e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_16a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_16a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_16b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_16b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_16c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_16c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_16d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_16d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_16e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_16e.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_17a[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_17a.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_17b[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_17b.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_17c[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_17c.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_17d[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_17d.pal", ".gbapal");
+const u16 gObjectEventPal_Player_Frlg_17e[] = INCGFX_U16("graphics/object_events/palettes/player_frlg_17e.pal", ".gbapal");
+
+const u16 gObjectEventPal_Red_Clothes_Default[] = INCGFX_U16("graphics/object_events/palettes/red_clothes.pal", ".gbapal");
+const u16 gObjectEventPal_Red_Clothes_2[] = INCGFX_U16("graphics/object_events/palettes/red_clothes_2.pal", ".gbapal");
+const u16 gObjectEventPal_Red_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/red_clothes_3.pal", ".gbapal");
+
+const u16 gObjectEventPal_Leaf_Clothes_Default[] = INCGFX_U16("graphics/object_events/palettes/leaf_clothes.pal", ".gbapal");
+const u16 gObjectEventPal_Leaf_Clothes_2[] = INCGFX_U16("graphics/object_events/palettes/leaf_clothes_2.pal", ".gbapal");
+const u16 gObjectEventPal_Leaf_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/leaf_clothes_3.pal", ".gbapal");
+
+static const u16 *const sPlayerFrlgSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
+    [0] = { // skin a
+        gObjectEventPal_Player_Frlg_6a,  gObjectEventPal_Player_Frlg_5a,
+        gObjectEventPal_Player_Frlg_4a,  gObjectEventPal_Player_Frlg_11a,
+        gObjectEventPal_Player_Frlg_1a,  gObjectEventPal_Player_Frlg_10a,
+        gObjectEventPal_Player_Frlg_2a,  gObjectEventPal_Player_Frlg_3a,
+        gObjectEventPal_Player_Frlg_9a,  gObjectEventPal_Player_Frlg_7a,
+        gObjectEventPal_Player_Frlg_8a,  gObjectEventPal_Player_Frlg_12a,
+        gObjectEventPal_Player_Frlg_13a, gObjectEventPal_Player_Frlg_14a,
+        gObjectEventPal_Player_Frlg_15a, gObjectEventPal_Player_Frlg_16a,
+        gObjectEventPal_Player_Frlg_17a,
+    },
+    [1] = { // skin b
+        gObjectEventPal_Player_Frlg_6b,  gObjectEventPal_Player_Frlg_5b,
+        gObjectEventPal_Player_Frlg_4b,  gObjectEventPal_Player_Frlg_11b,
+        gObjectEventPal_Player_Frlg_1b,  gObjectEventPal_Player_Frlg_10b,
+        gObjectEventPal_Player_Frlg_2b,  gObjectEventPal_Player_Frlg_3b,
+        gObjectEventPal_Player_Frlg_9b,  gObjectEventPal_Player_Frlg_7b,
+        gObjectEventPal_Player_Frlg_8b,  gObjectEventPal_Player_Frlg_12b,
+        gObjectEventPal_Player_Frlg_13b, gObjectEventPal_Player_Frlg_14b,
+        gObjectEventPal_Player_Frlg_15b, gObjectEventPal_Player_Frlg_16b,
+        gObjectEventPal_Player_Frlg_17b,
+    },
+    [2] = { // skin c
+        gObjectEventPal_Player_Frlg_6c,  gObjectEventPal_Player_Frlg_5c,
+        gObjectEventPal_Player_Frlg_4c,  gObjectEventPal_Player_Frlg_11c,
+        gObjectEventPal_Player_Frlg_1c,  gObjectEventPal_Player_Frlg_10c,
+        gObjectEventPal_Player_Frlg_2c,  gObjectEventPal_Player_Frlg_3c,
+        gObjectEventPal_Player_Frlg_9c,  gObjectEventPal_Player_Frlg_7c,
+        gObjectEventPal_Player_Frlg_8c,  gObjectEventPal_Player_Frlg_12c,
+        gObjectEventPal_Player_Frlg_13c, gObjectEventPal_Player_Frlg_14c,
+        gObjectEventPal_Player_Frlg_15c, gObjectEventPal_Player_Frlg_16c,
+        gObjectEventPal_Player_Frlg_17c,
+    },
+    [3] = { // skin d
+        gObjectEventPal_Player_Frlg_6d,  gObjectEventPal_Player_Frlg_5d,
+        gObjectEventPal_Player_Frlg_4d,  gObjectEventPal_Player_Frlg_11d,
+        gObjectEventPal_Player_Frlg_1d,  gObjectEventPal_Player_Frlg_10d,
+        gObjectEventPal_Player_Frlg_2d,  gObjectEventPal_Player_Frlg_3d,
+        gObjectEventPal_Player_Frlg_9d,  gObjectEventPal_Player_Frlg_7d,
+        gObjectEventPal_Player_Frlg_8d,  gObjectEventPal_Player_Frlg_12d,
+        gObjectEventPal_Player_Frlg_13d, gObjectEventPal_Player_Frlg_14d,
+        gObjectEventPal_Player_Frlg_15d, gObjectEventPal_Player_Frlg_16d,
+        gObjectEventPal_Player_Frlg_17d,
+    },
+    [4] = { // skin e
+        gObjectEventPal_Player_Frlg_6e,  gObjectEventPal_Player_Frlg_5e,
+        gObjectEventPal_Player_Frlg_4e,  gObjectEventPal_Player_Frlg_11e,
+        gObjectEventPal_Player_Frlg_1e,  gObjectEventPal_Player_Frlg_10e,
+        gObjectEventPal_Player_Frlg_2e,  gObjectEventPal_Player_Frlg_3e,
+        gObjectEventPal_Player_Frlg_9e,  gObjectEventPal_Player_Frlg_7e,
+        gObjectEventPal_Player_Frlg_8e,  gObjectEventPal_Player_Frlg_12e,
+        gObjectEventPal_Player_Frlg_13e, gObjectEventPal_Player_Frlg_14e,
+        gObjectEventPal_Player_Frlg_15e, gObjectEventPal_Player_Frlg_16e,
+        gObjectEventPal_Player_Frlg_17e,
+    }
+};
+
+static const u16 *const sPlayerFrlgOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT] = {
+    [MALE] = {
+        gObjectEventPal_Red_Clothes_Default,
+        gObjectEventPal_Red_Clothes_2,
+        gObjectEventPal_Red_Clothes_3
+    },
+    [FEMALE] = {
+        gObjectEventPal_Leaf_Clothes_Default,
+        gObjectEventPal_Leaf_Clothes_2,
+        gObjectEventPal_Leaf_Clothes_3
+    }
+};
+
 #if IS_FRLG
 
-const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/red_fish.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenSurf[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenFish[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_fish.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_item.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedItemClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_item_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenItemClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_item_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedSurfClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenSurf[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenSurfClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedBikeClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_vs_seeker_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedVSSeekerBikeClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_vs_seeker_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenBikeClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_vs_seeker_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenVSSeekerBikeClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_vs_seeker_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/red_fish_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedFishClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_fish_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenFish[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_fish_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenFishClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_fish_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
 
-const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
-const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
 const u16 gObjectEventPal_NpcPink[] = INCGFX_U16("graphics/object_events/palettes/npc_pink.pal", ".gbapal");
 const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");

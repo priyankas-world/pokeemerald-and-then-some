@@ -327,12 +327,12 @@ static void RecordedPlayerHandleDrawTrainerPic(enum BattlerId battler)
     else
         isFrontPic = FALSE;
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1, FALSE, -1);
 }
 
 static void RecordedPlayerHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, FALSE);
 }
 
 static void ChooseActionInBattlePalace(enum BattlerId battler)

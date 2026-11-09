@@ -110,13 +110,13 @@ static bool8 TryPushBoulder(s16, s16, enum Direction);
 static void CheckAcroBikeCollision(s16, s16, u8, enum Collision *);
 
 static void DoPlayerAvatarTransition(void);
-static void PlayerAvatarTransition_Dummy(struct ObjectEvent *);
-static void PlayerAvatarTransition_Normal(struct ObjectEvent *);
-static void PlayerAvatarTransition_MachBike(struct ObjectEvent *);
-static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *);
-static void PlayerAvatarTransition_Surfing(struct ObjectEvent *);
-static void PlayerAvatarTransition_Underwater(struct ObjectEvent *);
-static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *);
+static void PlayerAvatarTransition_Dummy(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_Normal(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_MachBike(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_Surfing(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_Underwater(struct ObjectEvent *, struct Sprite *);
+static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *, struct Sprite *);
 
 static bool8 PlayerAnimIsMultiFrameStationary(void);
 static bool8 PlayerAnimIsMultiFrameStationaryAndStateNotTurning(void);
@@ -158,6 +158,9 @@ static void Task_StopSurfingInit(u8);
 static void Task_WaitStopSurfing(u8);
 
 static u8 TrySpinPlayerForWarp(struct ObjectEvent *, s16 *);
+
+static void SpriteCB_MirrorPlayer(struct Sprite *sprite);
+static void InitPlayerAvatarPalettesAndClothes(enum Gender gender, struct ObjectEvent *objectEvent);
 
 static bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
 {
@@ -237,7 +240,7 @@ static const enum Collision sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISION
     COLLISION_HORIZONTAL_RAIL,
 };
 
-static void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
+static void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *, struct Sprite *) =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = PlayerAvatarTransition_Normal,
     [PLAYER_AVATAR_STATE_MACH_BIKE]  = PlayerAvatarTransition_MachBike,
@@ -257,7 +260,7 @@ static bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
     [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
 };
 
-static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
+static const u16 sRivalAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL},
     [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE},
@@ -265,8 +268,8 @@ static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING,    OBJ_EVENT_GFX_RIVAL_MAY_SURFING},
     [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER,       OBJ_EVENT_GFX_MAY_UNDERWATER},
     [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE},
-    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,          OBJ_EVENT_GFX_MAY_FISHING},
-    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,         OBJ_EVENT_GFX_MAY_WATERING},
+    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FISHING,    OBJ_EVENT_GFX_RIVAL_MAY_FISHING},
+    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_RIVAL_BRENDAN_WATERING,   OBJ_EVENT_GFX_RIVAL_MAY_WATERING},
     [PLAYER_AVATAR_STATE_VSSEEKER]   = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE},
 };
 
@@ -283,16 +286,35 @@ static const u16 sPlayerAvatarGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_VSSEEKER]   = {PLAYER_AVATAR_GFX_MALE_VSSEEKER,   PLAYER_AVATAR_GFX_FEMALE_VSSEEKER},
 };
 
-static const u8 sFRLGAvatarGfxIds[GENDER_COUNT] =
+static const u16 sPlayerAvatarClothesGfxIds[][GENDER_COUNT] =
 {
-    [MALE]   = OBJ_EVENT_GFX_RED,
-    [FEMALE] = OBJ_EVENT_GFX_LEAF
+    [PLAYER_AVATAR_STATE_NORMAL]     = {PLAYER_AVATAR_GFX_MALE_NORMAL_CLOTHES,     PLAYER_AVATAR_GFX_FEMALE_NORMAL_CLOTHES},
+    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {PLAYER_AVATAR_GFX_MALE_MACH_BIKE_CLOTHES,  PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE_CLOTHES},
+    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {PLAYER_AVATAR_GFX_MALE_ACRO_BIKE_CLOTHES,  PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE_CLOTHES},
+    [PLAYER_AVATAR_STATE_SURFING]    = {PLAYER_AVATAR_GFX_MALE_SURFING_CLOTHES,    PLAYER_AVATAR_GFX_FEMALE_SURFING_CLOTHES},
+    [PLAYER_AVATAR_STATE_UNDERWATER] = {PLAYER_AVATAR_GFX_MALE_UNDERWATER, PLAYER_AVATAR_GFX_FEMALE_UNDERWATER},
+    [PLAYER_AVATAR_STATE_FIELD_MOVE] = {PLAYER_AVATAR_GFX_MALE_FIELD_MOVE_CLOTHES, PLAYER_AVATAR_GFX_FEMALE_FIELD_MOVE_CLOTHES},
+    [PLAYER_AVATAR_STATE_FISHING]    = {PLAYER_AVATAR_GFX_MALE_FISHING_CLOTHES,    PLAYER_AVATAR_GFX_FEMALE_FISHING_CLOTHES},
+    [PLAYER_AVATAR_STATE_WATERING]   = {PLAYER_AVATAR_GFX_MALE_WATERING_CLOTHES,   PLAYER_AVATAR_GFX_FEMALE_WATERING_CLOTHES},
+    [PLAYER_AVATAR_STATE_VSSEEKER]   = {PLAYER_AVATAR_GFX_MALE_VSSEEKER_CLOTHES,   PLAYER_AVATAR_GFX_FEMALE_VSSEEKER_CLOTHES},
 };
 
-static const u8 sRSAvatarGfxIds[GENDER_COUNT] =
+static const u16 sFRLGAvatarGfxIds[GENDER_COUNT][2] =
+{
+    [MALE]   = {OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_RED_NORMAL_CLOTHES},
+    [FEMALE] = {OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES}
+};
+
+static const u16 sRSAvatarGfxIds[GENDER_COUNT] =
 {
     [MALE]   = OBJ_EVENT_GFX_LINK_RS_BRENDAN,
     [FEMALE] = OBJ_EVENT_GFX_LINK_RS_MAY
+};
+
+static const u16 sLinkAvatarGfxIds[GENDER_COUNT][2] =
+{
+    [MALE]   = {OBJ_EVENT_GFX_LINK_BRENDAN, OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES},
+    [FEMALE] = {OBJ_EVENT_GFX_LINK_MAY, OBJ_EVENT_GFX_LINK_MAY_CLOTHES}
 };
 
 static const struct PACKED
@@ -316,6 +338,30 @@ static const struct PACKED
         {PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
         {PLAYER_AVATAR_GFX_FEMALE_SURFING,        PLAYER_AVATAR_FLAG_SURFING},
         {PLAYER_AVATAR_GFX_FEMALE_UNDERWATER,     PLAYER_AVATAR_FLAG_UNDERWATER},
+    }
+};
+
+static const struct PACKED
+{
+    u16 graphicsId;
+    u8 playerFlag;
+} sPlayerAvatarClothesGfxToStateFlag[GENDER_COUNT][4] =
+{
+    [MALE] =
+    {
+        {PLAYER_AVATAR_GFX_MALE_NORMAL_CLOTHES,     PLAYER_AVATAR_FLAG_ON_FOOT},
+        {PLAYER_AVATAR_GFX_MALE_MACH_BIKE_CLOTHES,  PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {PLAYER_AVATAR_GFX_MALE_ACRO_BIKE_CLOTHES,  PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {PLAYER_AVATAR_GFX_MALE_SURFING_CLOTHES,    PLAYER_AVATAR_FLAG_SURFING},
+        // no separate underwater clothes sprite for now
+    },
+    [FEMALE] =
+    {
+        {PLAYER_AVATAR_GFX_FEMALE_NORMAL_CLOTHES,         PLAYER_AVATAR_FLAG_ON_FOOT},
+        {PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE_CLOTHES,      PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE_CLOTHES,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {PLAYER_AVATAR_GFX_FEMALE_SURFING_CLOTHES,        PLAYER_AVATAR_FLAG_SURFING},
+        // no separate underwater clothes sprite for now
     }
 };
 
@@ -349,7 +395,56 @@ static bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct Obj
 
 void MovementType_Player(struct Sprite *sprite)
 {
+    u8 prevAnimNum = sprite->animNum;
     UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, (bool8 (*)(struct ObjectEvent *, struct Sprite *))ObjectEventCB2_NoMovement2);
+    UpdateClothesSpriteWithPlayerMovement(sprite, prevAnimNum);
+}
+
+void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 prevAnimNum)
+{
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    clothesSprite->anims = playerSprite->anims;
+    clothesSprite->animPaused = playerSprite->animPaused;
+
+    bool8 frameChanged = FALSE;
+    if (playerSprite->animNum != prevAnimNum)
+    {
+        clothesSprite->animNum = playerSprite->animNum;
+        frameChanged = TRUE;
+    }
+    if (clothesSprite->animCmdIndex != playerSprite->animCmdIndex)
+        frameChanged = TRUE;
+
+    clothesSprite->animCmdIndex = playerSprite->animCmdIndex;
+    clothesSprite->animDelayCounter = playerSprite->animDelayCounter;
+    clothesSprite->animLoopCounter = playerSprite->animLoopCounter;
+
+    if (frameChanged)
+    {
+        // update clothes imageValue for the current frame
+        u32 imageValue = clothesSprite->anims[clothesSprite->animNum][clothesSprite->animCmdIndex].frame.imageValue;
+        const struct SpriteFrameImage *image = &clothesSprite->images[imageValue];
+        RequestSpriteCopy(image->data, (u8 *)OBJ_VRAM0 + clothesSprite->oam.tileNum * TILE_SIZE_4BPP, image->size);
+    }
+}
+
+static void SpriteCB_MirrorPlayer(struct Sprite *sprite)
+{
+    struct Sprite *playerSprite = &gSprites[gPlayerAvatar.spriteId];
+
+    // Sync clothes sprite position and state with player sprite
+    sprite->x = playerSprite->x;
+    sprite->y = playerSprite->y;
+    sprite->x2 = playerSprite->x2;
+    sprite->y2 = playerSprite->y2;
+    sprite->centerToCornerVecX = playerSprite->centerToCornerVecX;
+    sprite->centerToCornerVecY = playerSprite->centerToCornerVecY;
+    sprite->oam.priority = playerSprite->oam.priority;
+    sprite->subpriority = playerSprite->subpriority > 0 ? playerSprite->subpriority - 1 : 0;
+    sprite->invisible = playerSprite->invisible;
+    sprite->coordOffsetEnabled = playerSprite->coordOffsetEnabled;
+    sprite->hFlip = playerSprite->hFlip;
+    sprite->vFlip = playerSprite->vFlip;
 }
 
 static u8 ObjectEventCB2_NoMovement2(void)
@@ -1110,28 +1205,31 @@ static void DoPlayerAvatarTransition(void)
         for (i = 0; i < ARRAY_COUNT(sPlayerAvatarTransitionFuncs); i++, flags >>= 1)
         {
             if (flags & 1)
-                sPlayerAvatarTransitionFuncs[i](&gObjectEvents[gPlayerAvatar.objectEventId]);
+                sPlayerAvatarTransitionFuncs[i](&gObjectEvents[gPlayerAvatar.objectEventId], 
+                    &gSprites[gPlayerAvatar.clothesSpriteId]);
         }
         gPlayerAvatar.transitionFlags = 0;
     }
 }
 
-static void PlayerAvatarTransition_Dummy(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Dummy(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
 
 }
 
-static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
 }
 
-static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE));
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
@@ -1139,10 +1237,11 @@ static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent)
     BikeClearState(0, 0);
 }
 
-static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
@@ -1151,12 +1250,13 @@ static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent)
     Bike_HandleBumpySlopeJump();
 }
 
-static void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     u8 spriteId;
 
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
     gFieldEffectArguments[1] = objEvent->currentCoords.y;
@@ -1166,15 +1266,16 @@ static void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent)
     SetSurfBlob_BobState(spriteId, BOB_PLAYER_AND_MON);
 }
 
-static void PlayerAvatarTransition_Underwater(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Underwater(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_UNDERWATER));
+    clothesSprite->invisible = TRUE; // not needed here; player hair, skin, and outfit are on one sprite for underwater
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_UNDERWATER);
     objEvent->fieldEffectSpriteId = StartUnderwaterSurfBlobBobbing(objEvent->spriteId);
 }
 
-static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent, struct Sprite *clothesSprite)
 {
     gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_CONTROLLABLE;
 }
@@ -1356,7 +1457,11 @@ void PlayerFreeze(void)
     if (gPlayerAvatar.tileTransitionState == T_TILE_CENTER || gPlayerAvatar.tileTransitionState == T_NOT_MOVING)
     {
         if (IsPlayerNotUsingAcroBikeOnBumpySlope())
+        {
             PlayerForceSetHeldMovement(GetFaceDirectionMovementAction(gObjectEvents[gPlayerAvatar.objectEventId].facingDirection));
+            struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+            UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
+        }
     }
 }
 
@@ -1579,9 +1684,19 @@ u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
     return sPlayerAvatarGfxIds[state][gender];
 }
 
+u16 GetPlayerAvatarClothesGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
+{
+    return sPlayerAvatarClothesGfxIds[state][gender];
+}
+
 u16 GetFRLGAvatarGraphicsIdByGender(enum Gender gender)
 {
-    return sFRLGAvatarGfxIds[gender];
+    return sFRLGAvatarGfxIds[gender][0];
+}
+
+u16 GetFRLGAvatarClothesGraphicsIdByGender(enum Gender gender)
+{
+    return sFRLGAvatarGfxIds[gender][1];
 }
 
 u16 GetRSAvatarGraphicsIdByGender(enum Gender gender)
@@ -1592,6 +1707,24 @@ u16 GetRSAvatarGraphicsIdByGender(enum Gender gender)
 u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 {
     return GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender);
+}
+
+u16 GetPlayerAvatarClothesGraphicsIdByStateId(u8 state)
+{
+    return GetPlayerAvatarClothesGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender);
+}
+
+u16 GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(enum Gender gender, enum GameVersion version)
+{
+    switch (version)
+    {
+        case VERSION_FIRE_RED:
+        case VERSION_LEAF_GREEN:
+            return (gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL_CLOTHES : OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES;
+        case VERSION_EMERALD:
+        default:
+            return (gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL_CLOTHES : OBJ_EVENT_GFX_MAY_NORMAL_CLOTHES;
+    }
 }
 
 enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
@@ -1695,6 +1828,19 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     return 0;
 }
 
+u16 GetPlayerAvatarClothesGraphicsIdByCurrentState(void)
+{
+    u8 i;
+    u8 flags = gPlayerAvatar.flags;
+
+    for (i = 0; i < ARRAY_COUNT(sPlayerAvatarClothesGfxToStateFlag[0]); i++)
+    {
+        if (sPlayerAvatarClothesGfxToStateFlag[gPlayerAvatar.gender][i].playerFlag & flags)
+            return sPlayerAvatarClothesGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId;
+    }
+    return 0;
+}
+
 void SetPlayerAvatarExtraStateTransition(u16 graphicsId, u8 transitionFlag)
 {
     u8 stateFlag = GetPlayerAvatarStateTransitionByGraphicsId(graphicsId, gPlayerAvatar.gender);
@@ -1732,8 +1878,43 @@ void InitPlayerAvatar(s16 x, s16 y, enum Direction direction, enum Gender gender
     gPlayerAvatar.objectEventId = objectEventId;
     gPlayerAvatar.spriteId = objectEvent->spriteId;
     gPlayerAvatar.gender = gender;
+    InitPlayerAvatarPalettesAndClothes(gender, objectEvent);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_CONTROLLABLE | PLAYER_AVATAR_FLAG_ON_FOOT);
     CreateFollowerNPCAvatar();
+}
+
+static void InitPlayerAvatarPalettesAndClothes(enum Gender gender, struct ObjectEvent *objectEvent)
+{
+    u8 playerPaletteNum = LoadPlayerHairSkinPalette(gender);
+    gSprites[objectEvent->spriteId].oam.paletteNum = playerPaletteNum;
+    u16 playerClothesGfxId = GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL);
+    u8 playerClothesSpriteId = CreateObjectGraphicsSprite(
+        playerClothesGfxId, SpriteCB_MirrorPlayer, objectEvent->currentCoords.x, objectEvent->currentCoords.y, 0);
+    u8 playerClothesPaletteNum = LoadPlayerClothesPalette(gender);
+    gPlayerAvatar.clothesSpriteId = playerClothesSpriteId;
+    gSprites[playerClothesSpriteId].oam.paletteNum = playerClothesPaletteNum;
+}
+
+void SetPlayerAvatarHairSkinPalette(void)
+{
+    gPlayerAvatar.gender = gSaveBlock2Ptr->playerGender;
+    u8 paletteNum = LoadPlayerHairSkinPalette(gPlayerAvatar.gender);
+    gSprites[gPlayerAvatar.spriteId].oam.paletteNum = paletteNum;
+}
+
+void ReloadPlayerClothesSprite(void)
+{
+    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u16 clothesGfxId = sPlayerAvatarClothesGfxIds[playerObjEvent->graphicsId][gPlayerAvatar.gender];
+    struct SpriteTemplate spriteTemplate;
+    const struct SubspriteTable *subspriteTables;
+    CopyObjectGraphicsInfoToSpriteTemplate(clothesGfxId, SpriteCB_MirrorPlayer, &spriteTemplate, &subspriteTables);
+    u8 clothesSpriteId = CreateSpriteAtEnd(&spriteTemplate, playerObjEvent->currentCoords.x, playerObjEvent->currentCoords.y, 0);
+    u8 paletteNum = LoadPlayerClothesPalette(gSaveBlock2Ptr->playerGender);
+    gPlayerAvatar.clothesSpriteId = clothesSpriteId;
+    gSprites[clothesSpriteId].oam.paletteNum = paletteNum;
+    gSprites[clothesSpriteId].inUse = TRUE;
+    StartSpriteAnim(&gSprites[clothesSpriteId], GetFaceDirectionAnimNum(playerObjEvent->facingDirection));
 }
 
 void SetPlayerInvisibility(bool8 invisible)
@@ -1747,6 +1928,7 @@ void SetPlayerAvatarFieldMove(void)
 {
     EndORASDowsing();
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE));
+    UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], ANIM_FIELD_MOVE);
 }
 
@@ -1754,12 +1936,14 @@ void SetPlayerAvatarFishing(enum Direction direction)
 {
     EndORASDowsing();
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FISHING));
+    UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_FISHING));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingDirectionAnimNum(direction));
 }
 
 void PlayerUseAcroBikeOnBumpySlope(enum Direction direction)
 {
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+    UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetAcroWheelieDirectionAnimNum(direction));
     SeekSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 1);
 }
@@ -1768,6 +1952,7 @@ void SetPlayerAvatarWatering(enum Direction direction)
 {
     EndORASDowsing();
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_WATERING));
+    UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_WATERING));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFaceDirectionAnimNum(direction));
 }
 
@@ -2013,12 +2198,14 @@ static void Task_StopSurfingInit(u8 taskId)
 static void Task_WaitStopSurfing(u8 taskId)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
 
     if (ObjectEventClearHeldMovementIfFinished(playerObjEvent))
     {
         ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
         ObjectEventSetHeldMovement(playerObjEvent, GetFaceDirectionMovementAction(playerObjEvent->facingDirection));
         gPlayerAvatar.preventStep = FALSE;
+        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
         UnlockPlayerFieldControls();
         DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
 #ifdef BUGFIX

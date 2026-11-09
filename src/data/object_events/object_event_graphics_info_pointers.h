@@ -2,6 +2,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanNorm
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanMachBike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanSurfing;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanNormal_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanMachBike_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanSurfing_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanFieldMove_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_QuintyPlump;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NinjaBoy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Twin;
@@ -61,6 +65,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStages;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeLateStages;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAcroBike_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfBirch;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Man4;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Man5;
@@ -91,6 +96,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayMachBike
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAcroBike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MaySurfing;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayNormal_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayMachBike_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAcroBike_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MaySurfing_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayFieldMove_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Truck;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VigorothCarryingBox;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VigorothFacingAway;
@@ -135,7 +145,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Steven;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wally;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RubySapphireLittleBoy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanFishing_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayFishing_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HotSpringsOldWoman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSTidal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SubmarineShadow;
@@ -189,9 +201,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Latios;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GameboyKid;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ContestJudge;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanWatering_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayWatering_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanDecorating_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayDecorating_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Archie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maxie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KyogreFront;
@@ -214,7 +230,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TuberMSwimm
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Azurill;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mom;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkBrendan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkBrendan_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkMay;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkMay_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Juan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scott;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Poochyena;
@@ -250,6 +268,20 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFieldM
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFish;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeeker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormalClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedBikeClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedSurfClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedFieldMoveClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedFishClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedVSSeekerClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedVSSeekerBikeClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenNormalClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenBikeClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenSurfClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFieldMoveClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFishClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeekerClothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeekerBikeClothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LittleBoyFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LittleGirlFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YoungsterFrlg;
@@ -406,6 +438,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,
     [OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE] =       &gObjectEventGraphicsInfo_BrendanFieldMove,
+    [OBJ_EVENT_GFX_BRENDAN_NORMAL_CLOTHES] =           &gObjectEventGraphicsInfo_BrendanNormal_Clothes,
+    [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE_CLOTHES] =        &gObjectEventGraphicsInfo_BrendanMachBike_Clothes,
+    [OBJ_EVENT_GFX_BRENDAN_SURFING_CLOTHES] =          &gObjectEventGraphicsInfo_BrendanSurfing_Clothes,
+    [OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE_CLOTHES] =       &gObjectEventGraphicsInfo_BrendanFieldMove_Clothes,
     [OBJ_EVENT_GFX_QUINTY_PLUMP] =             &gObjectEventGraphicsInfo_QuintyPlump,
     [OBJ_EVENT_GFX_NINJA_BOY] =                &gObjectEventGraphicsInfo_NinjaBoy,
     [OBJ_EVENT_GFX_TWIN] =                     &gObjectEventGraphicsInfo_Twin,
@@ -466,6 +502,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,
     [OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES] =   &gObjectEventGraphicsInfo_BerryTreeLateStages,
     [OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE] =        &gObjectEventGraphicsInfo_BrendanAcroBike,
+    [OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE_CLOTHES] =        &gObjectEventGraphicsInfo_BrendanAcroBike_Clothes,
     [OBJ_EVENT_GFX_PROF_BIRCH] =               &gObjectEventGraphicsInfo_ProfBirch,
     [OBJ_EVENT_GFX_MAN_4] =                    &gObjectEventGraphicsInfo_Man4,
     [OBJ_EVENT_GFX_MAN_5] =                    &gObjectEventGraphicsInfo_Man5,
@@ -496,6 +533,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAY_ACRO_BIKE] =            &gObjectEventGraphicsInfo_MayAcroBike,
     [OBJ_EVENT_GFX_MAY_SURFING] =              &gObjectEventGraphicsInfo_MaySurfing,
     [OBJ_EVENT_GFX_MAY_FIELD_MOVE] =           &gObjectEventGraphicsInfo_MayFieldMove,
+    [OBJ_EVENT_GFX_MAY_NORMAL_CLOTHES] =               &gObjectEventGraphicsInfo_MayNormal_Clothes,
+    [OBJ_EVENT_GFX_MAY_MACH_BIKE_CLOTHES] =            &gObjectEventGraphicsInfo_MayMachBike_Clothes,
+    [OBJ_EVENT_GFX_MAY_ACRO_BIKE_CLOTHES] =            &gObjectEventGraphicsInfo_MayAcroBike,
+    [OBJ_EVENT_GFX_MAY_SURFING_CLOTHES] =              &gObjectEventGraphicsInfo_MaySurfing,
+    [OBJ_EVENT_GFX_MAY_FIELD_MOVE_CLOTHES] =           &gObjectEventGraphicsInfo_MayFieldMove,
     [OBJ_EVENT_GFX_TRUCK] =                    &gObjectEventGraphicsInfo_Truck,
     [OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX] =    &gObjectEventGraphicsInfo_VigorothCarryingBox,
     [OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY] =     &gObjectEventGraphicsInfo_VigorothFacingAway,
@@ -594,9 +636,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GAMEBOY_KID] =              &gObjectEventGraphicsInfo_GameboyKid,
     [OBJ_EVENT_GFX_CONTEST_JUDGE] =            &gObjectEventGraphicsInfo_ContestJudge,
     [OBJ_EVENT_GFX_BRENDAN_WATERING] =         &gObjectEventGraphicsInfo_BrendanWatering,
+    [OBJ_EVENT_GFX_BRENDAN_WATERING_CLOTHES] =         &gObjectEventGraphicsInfo_BrendanWatering_Clothes,
     [OBJ_EVENT_GFX_MAY_WATERING] =             &gObjectEventGraphicsInfo_MayWatering,
+    [OBJ_EVENT_GFX_MAY_WATERING_CLOTHES] =             &gObjectEventGraphicsInfo_MayWatering_Clothes,
     [OBJ_EVENT_GFX_BRENDAN_DECORATING] =       &gObjectEventGraphicsInfo_BrendanDecorating,
+    [OBJ_EVENT_GFX_BRENDAN_DECORATING_CLOTHES] =       &gObjectEventGraphicsInfo_BrendanDecorating_Clothes,
     [OBJ_EVENT_GFX_MAY_DECORATING] =           &gObjectEventGraphicsInfo_MayDecorating,
+    [OBJ_EVENT_GFX_MAY_DECORATING_CLOTHES] =           &gObjectEventGraphicsInfo_MayDecorating_Clothes,
     [OBJ_EVENT_GFX_ARCHIE] =                   &gObjectEventGraphicsInfo_Archie,
     [OBJ_EVENT_GFX_MAXIE] =                    &gObjectEventGraphicsInfo_Maxie,
     [OBJ_EVENT_GFX_KYOGRE_FRONT] =             &gObjectEventGraphicsInfo_KyogreFront,
@@ -619,7 +665,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_AZURILL] =                  &gObjectEventGraphicsInfo_Azurill,
     [OBJ_EVENT_GFX_MOM] =                      &gObjectEventGraphicsInfo_Mom,
     [OBJ_EVENT_GFX_LINK_BRENDAN] =             &gObjectEventGraphicsInfo_LinkBrendan,
+    [OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES] =             &gObjectEventGraphicsInfo_LinkBrendan_Clothes,
     [OBJ_EVENT_GFX_LINK_MAY] =                 &gObjectEventGraphicsInfo_LinkMay,
+    [OBJ_EVENT_GFX_LINK_MAY_CLOTHES] =                 &gObjectEventGraphicsInfo_LinkMay_Clothes,
     [OBJ_EVENT_GFX_JUAN] =                     &gObjectEventGraphicsInfo_Juan,
     [OBJ_EVENT_GFX_SCOTT] =                    &gObjectEventGraphicsInfo_Scott,
     [OBJ_EVENT_GFX_POOCHYENA] =                &gObjectEventGraphicsInfo_Poochyena,
@@ -660,6 +708,20 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GREEN_FISH] =               &gObjectEventGraphicsInfo_GreenFish,
     [OBJ_EVENT_GFX_GREEN_VS_SEEKER] =          &gObjectEventGraphicsInfo_GreenVSSeeker,
     [OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE] =     &gObjectEventGraphicsInfo_GreenVSSeekerBike,
+    [OBJ_EVENT_GFX_RED_NORMAL_CLOTHES] =               &gObjectEventGraphicsInfo_RedNormalClothes,
+    [OBJ_EVENT_GFX_RED_BIKE_CLOTHES] =                 &gObjectEventGraphicsInfo_RedBikeClothes,
+    [OBJ_EVENT_GFX_RED_SURF_CLOTHES] =                 &gObjectEventGraphicsInfo_RedSurfClothes,
+    [OBJ_EVENT_GFX_RED_FIELD_MOVE_CLOTHES] =           &gObjectEventGraphicsInfo_RedFieldMoveClothes,
+    [OBJ_EVENT_GFX_RED_FISH_CLOTHES] =                 &gObjectEventGraphicsInfo_RedFishClothes,
+    [OBJ_EVENT_GFX_RED_VS_SEEKER_CLOTHES] =            &gObjectEventGraphicsInfo_RedVSSeekerClothes,
+    [OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE_CLOTHES] =       &gObjectEventGraphicsInfo_RedVSSeekerBikeClothes,
+    [OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES] =             &gObjectEventGraphicsInfo_GreenNormalClothes,
+    [OBJ_EVENT_GFX_GREEN_BIKE_CLOTHES] =               &gObjectEventGraphicsInfo_GreenBikeClothes,
+    [OBJ_EVENT_GFX_GREEN_SURF_CLOTHES] =               &gObjectEventGraphicsInfo_GreenSurfClothes,
+    [OBJ_EVENT_GFX_GREEN_FIELD_MOVE_CLOTHES] =         &gObjectEventGraphicsInfo_GreenFieldMoveClothes,
+    [OBJ_EVENT_GFX_GREEN_FISH_CLOTHES] =               &gObjectEventGraphicsInfo_GreenFishClothes,
+    [OBJ_EVENT_GFX_GREEN_VS_SEEKER_CLOTHES] =          &gObjectEventGraphicsInfo_GreenVSSeekerClothes,
+    [OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE_CLOTHES] =     &gObjectEventGraphicsInfo_GreenVSSeekerBikeClothes,
     [OBJ_EVENT_GFX_LITTLE_BOY_FRLG]          = &gObjectEventGraphicsInfo_LittleBoyFrlg,
     [OBJ_EVENT_GFX_LITTLE_GIRL_FRLG]         = &gObjectEventGraphicsInfo_LittleGirlFrlg,
     [OBJ_EVENT_GFX_YOUNGSTER_FRLG]           = &gObjectEventGraphicsInfo_YoungsterFrlg,

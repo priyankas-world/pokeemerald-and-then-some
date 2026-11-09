@@ -134,6 +134,7 @@ static void LinkPartnerHandleDrawTrainerPic(enum BattlerId battler)
 {
     s16 xPos;
     enum TrainerPicID trainerPicId;
+    s32 linkBattlerId = GetBattlerMultiplayerId(battler);
 
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
@@ -147,15 +148,15 @@ static void LinkPartnerHandleDrawTrainerPic(enum BattlerId battler)
         xPos = 80;
     }
 
-    trainerPicId = LinkPlayerGetTrainerPicId(GetBattlerMultiplayerId(battler));
+    trainerPicId = LinkPlayerGetTrainerPicId(linkBattlerId);
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE,
                                        xPos, 80 + 4 * (8 - GetTrainerBackPicCoords(trainerPicId)->size),
-                                       -1);
+                                       -1, TRUE, linkBattlerId);
 }
 
 static void LinkPartnerHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, TRUE);
 }
 
 static void LinkPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)

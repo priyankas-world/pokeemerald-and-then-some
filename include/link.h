@@ -179,6 +179,9 @@ struct LinkPlayer
     /* 0x14 */ u32 linkType;
     /* 0x18 */ u16 id; // battler id in battles
     /* 0x1A */ u16 language;
+    /* 0x1C */ u8 skinTone;
+    /* 0x1D */ u8 hairColor;
+    /* 0x1E */ u8 outfit;
 };
 
 struct LinkPlayerBlock

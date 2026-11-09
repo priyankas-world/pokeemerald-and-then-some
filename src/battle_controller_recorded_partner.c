@@ -242,19 +242,19 @@ static void RecordedPartnerHandleDrawTrainerPic(enum BattlerId battler)
     else
         isFrontPic = TRUE;
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1, FALSE, -1);
 }
 
 static void RecordedPartnerHandleTrainerSlide(enum BattlerId battler)
 {
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
     enum TrainerPicID trainerPicId = RecordedPartnerGetTrainerBackPicId(difficulty);
-    BtlController_HandleTrainerSlide(battler, trainerPicId);
+    BtlController_HandleTrainerSlide(battler, trainerPicId, FALSE, FALSE);
 }
 
 static void RecordedPartnerHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, FALSE);
 }
 
 static void RecordedPartnerHandleChooseAction(enum BattlerId battler)

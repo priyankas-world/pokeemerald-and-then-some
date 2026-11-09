@@ -621,6 +621,23 @@ u8 GetBattlerLinkPlayerGender(enum BattlerId battler)
     return 0;
 }
 
+s32 GetBattlerLinkPlayerId(enum BattlerId battler)
+{
+    s32 i;
+
+    for (i = 0; i < MAX_LINK_PLAYERS; i++)
+    {
+        if (gLinkPlayers[i].id == battler)
+            break;
+    }
+
+    if (i != MAX_LINK_PLAYERS)
+        return i;
+
+    return -1;
+}
+
+
 void RecordedBattle_ClearFrontierPassFlag(void)
 {
     sFrontierPassFlag = 0;

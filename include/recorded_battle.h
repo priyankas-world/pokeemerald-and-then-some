@@ -91,5 +91,6 @@ u8 GetRecordedBattleRecordMixFriendLanguage(void);
 u8 GetRecordedBattleApprenticeLanguage(void);
 void RecordedBattle_SaveBattleOutcome(void);
 u16 *GetRecordedBattleEasyChatSpeech(void);
+s32 GetBattlerLinkPlayerId(enum BattlerId battler);
 
 #endif // GUARD_RECORDED_BATTLE_H

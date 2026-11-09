@@ -53,6 +53,7 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId);
 static void Task_StartSendOutAnim(u8 taskId);
 static void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite);
 static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
+static void SpriteCB_FreeClothesSprite(struct Sprite *sprite);
 static u32 ReturnAnimIdForBattler(bool32 isPlayerSide, u32 specificBattler);
 static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFront);
 static void AnimateMonAfterKnockout(enum BattlerId battler);
@@ -2161,6 +2162,16 @@ static void Controller_HandleTrainerSlideBack(enum BattlerId battler)
             FreeTrainerFrontPicPalette(gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam);
         FreeSpriteOamMatrix(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
         DestroySprite(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
+
+        u8 clothesSpriteId = gBattleStruct->trainerClothesSpriteIds[battler];
+        if (clothesSpriteId < MAX_SPRITES)
+        {
+            u16 clothesSpriteTag = GetSpritePaletteTagByPaletteNum(gSprites[clothesSpriteId].oam.paletteNum);
+            FreeSpritePaletteByTag(GetPlayerClothesPicTag(clothesSpriteTag, IsOnPlayerSide(battler) ? FALSE : TRUE));
+            FreeSpriteOamMatrix(&gSprites[clothesSpriteId]);
+            DestroySprite(&gSprites[clothesSpriteId]);
+        }
+
         BtlController_Complete(battler);
     }
 }
@@ -2430,46 +2441,136 @@ void BtlController_HandleReturnMonToBall(enum BattlerId battler)
 
 #define sSpeedX data[0]
 
-void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicID trainerPicId, bool32 isFrontPic, s16 xPos, s16 yPos, s32 subpriority)
+void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicID trainerPicId, bool32 isFrontPic, s16 xPos, s16 yPos, s32 subpriority, bool8 isLinkPlayer, s32 linkBattlerId)
 {
     if (!IsOnPlayerSide(battler)) // Always the front sprite for the opponent.
     {
-        DecompressTrainerFrontPic(trainerPicId, battler);
-        SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+        if (isLinkPlayer)
+        {
+            u8 skinTone = gLinkPlayers[linkBattlerId].skinTone;
+            u8 hairColor = gLinkPlayers[linkBattlerId].hairColor;
+            DecompressLinkTrainerFrontPic(trainerPicId, battler, skinTone, hairColor, linkBattlerId);
+            SetMultiuseSpriteTemplateToLinkTrainerFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+        }
+        else
+        {
+            DecompressTrainerFrontPic(trainerPicId, battler);
+            SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+        } 
         if (subpriority == -1)
             subpriority = GetBattlerSpriteSubpriority(battler);
         gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                    xPos,
                                                    yPos,
                                                    subpriority);
-
-        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));
+        u16 tag = isLinkPlayer ? GetLinkTrainerPicTag(trainerPicId, TRUE, linkBattlerId) : GetTrainerPicTag(trainerPicId, TRUE);
+        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(tag);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = 2;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
+        if (isLinkPlayer)
+        {
+            u8 outfit = gLinkPlayers[linkBattlerId].outfit;
+            DecompressLinkTrainerClothesFrontPic(trainerPicId, battler, outfit, linkBattlerId);
+            SetMultiuseSpriteTemplateToLinkTrainerClothesFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+
+            gBattleStruct->trainerClothesSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
+                                                   xPos,
+                                                   yPos,
+                                                   subpriority);
+
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId));
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sSpeedX = 2;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.affineParam = trainerPicId;
+            if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSpawn;
+                else
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
+        }
+        else
+        {
+            gBattleStruct->trainerClothesSpriteIds[battler] = MAX_SPRITES;
+        }
     }
     else // Player's side
     {
+        bool8 isPlayerCharacter = trainerPicId == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
         if (isFrontPic)
         {
-            DecompressTrainerFrontPic(trainerPicId, battler);
-            SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+            if (isLinkPlayer)
+            {
+                u8 skinTone = gLinkPlayers[linkBattlerId].skinTone;
+                u8 hairColor = gLinkPlayers[linkBattlerId].hairColor;
+                DecompressLinkTrainerFrontPic(trainerPicId, battler, skinTone, hairColor, linkBattlerId);
+                SetMultiuseSpriteTemplateToLinkTrainerFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+            }
+            else
+            {
+                DecompressTrainerFrontPic(trainerPicId, battler);
+                SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+            }
             if (subpriority == -1)
                 subpriority = GetBattlerSpriteSubpriority(battler);
             gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                              xPos,
                                                              yPos,
                                                              subpriority);
-
-            gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));
+            u16 tag = isLinkPlayer ? GetLinkTrainerPicTag(trainerPicId, TRUE, linkBattlerId) : GetTrainerPicTag(trainerPicId, TRUE);
+            gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(tag);
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineMode = ST_OAM_AFFINE_OFF;
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].hFlip = 1;
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].y2 = 48;
+            if (isPlayerCharacter || isLinkPlayer)
+            {
+                const u16 *clothesPal;
+                if (!isLinkPlayer) {
+                    clothesPal = GetPlayerFrontPicClothesPalette(trainerPicId);
+                    DecompressPlayerClothesFrontPic(trainerPicId, battler);
+                    SetMultiuseSpriteTemplateToTrainerClothesFront(trainerPicId, GetBattlerPosition(battler));
+                }
+                else
+                {
+                    u8 outfit = gLinkPlayers[linkBattlerId].outfit;
+                    clothesPal = GetLinkOrCardPlayerFrontPicClothesPalette(trainerPicId, outfit);
+                    DecompressLinkTrainerClothesFrontPic(trainerPicId, battler, outfit, linkBattlerId);
+                    SetMultiuseSpriteTemplateToLinkTrainerClothesFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+                }
+                gBattleStruct->trainerClothesSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, xPos, yPos, subpriority > 0 ? subpriority - 1 : 0);
+                u16 clothesTag = (isLinkPlayer) ? GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId) : GetPlayerClothesPicTag(trainerPicId, TRUE);
+                LoadSpritePalette(&(struct SpritePalette){clothesPal, clothesTag});
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(clothesTag);
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.affineMode = ST_OAM_AFFINE_OFF;
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].hFlip = 1;
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].y2 = 48;
+
+                if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSpawn;
+                else
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
+            }
+            else
+            {
+                gBattleStruct->trainerClothesSpriteIds[battler] = MAX_SPRITES;
+            }
         }
         else
         {
-            LoadSpritePaletteWithTag(GetTrainerBackPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, FALSE));
-            SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(battler));
+            u16 tag;
+            if (isLinkPlayer)
+            {
+                u8 skinTone = gLinkPlayers[linkBattlerId].skinTone;
+                u8 hairColor = gLinkPlayers[linkBattlerId].hairColor;
+                tag = GetLinkTrainerPicTag(trainerPicId, FALSE, linkBattlerId);
+                LoadSpritePaletteWithTag(GetLinkTrainerBackPicPalette(trainerPicId, skinTone, hairColor), tag);
+                SetMultiuseSpriteTemplateToLinkTrainerBack(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+            }
+            else 
+            {
+                tag = GetTrainerPicTag(trainerPicId, FALSE);
+                LoadSpritePaletteWithTag(GetTrainerBackPicPalette(trainerPicId), tag);
+                SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(battler));
+            }
             if (subpriority == -1)
                 subpriority = GetBattlerSpriteSubpriority(battler);
             gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
@@ -2481,7 +2582,42 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
 
             // Sets sprite priority to 1 so mons don't remain in foreground
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
-            gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
+            gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(tag);
+
+            if (isPlayerCharacter || isLinkPlayer)
+            {
+                u16 clothesTag;
+                if (isLinkPlayer)
+                {
+                    u8 outfit = gLinkPlayers[linkBattlerId].outfit;
+                    clothesTag = GetLinkTrainerClothesPicTag(trainerPicId, FALSE, linkBattlerId);
+                    LoadSpritePaletteWithTag(GetPlayerCharacterClothesBackPicPalette(trainerPicId, outfit), clothesTag);
+                    SetMultiuseSpriteTemplateToLinkTrainerClothesBack(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+                }
+                else 
+                {
+                    clothesTag = GetPlayerClothesPicTag(trainerPicId, FALSE);
+                    LoadSpritePaletteWithTag(GetPlayerCharacterClothesBackPicPalette(trainerPicId, gSaveBlock2Ptr->outfit), clothesTag);
+                    SetMultiuseSpriteTemplateToTrainerClothesBack(trainerPicId, GetBattlerPosition(battler));
+                }
+                gBattleStruct->trainerClothesSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
+                    xPos,
+                    yPos,
+                    subpriority > 0 ? subpriority - 1 : 0);
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.priority = 1;
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(clothesTag);
+                if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSpawn;
+                else
+                    gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
+                
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x2 = DISPLAY_WIDTH;
+                gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sSpeedX = -2;
+            }
+            else
+            {
+                gBattleStruct->trainerClothesSpriteIds[battler] = MAX_SPRITES;
+            }
         }
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = DISPLAY_WIDTH;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = -2;
@@ -2494,34 +2630,108 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
     gBattlerControllerFuncs[battler] = Controller_WaitForTrainerPic;
 }
 
-void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID trainerPicId)
+void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID trainerPicId, bool8 isLinkPlayer, s32 linkBattlerId)
 {
+    bool8 isPlayerCharacter = trainerPicId == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
     if (IsOnPlayerSide(battler))
     {
-        LoadSpritePaletteWithTag(GetTrainerBackPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, FALSE));
-        SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(battler));
+        u16 tag;
+        if (isLinkPlayer)
+        {
+            u8 skinTone = gLinkPlayers[linkBattlerId].skinTone;
+            u8 hairColor = gLinkPlayers[linkBattlerId].hairColor;
+            tag = GetLinkTrainerPicTag(trainerPicId, FALSE, linkBattlerId);
+            LoadSpritePaletteWithTag(GetLinkTrainerBackPicPalette(trainerPicId, skinTone, hairColor), tag);
+            SetMultiuseSpriteTemplateToLinkTrainerBack(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+        }
+        else
+        {
+            tag = GetTrainerPicTag(trainerPicId, FALSE);
+            LoadSpritePaletteWithTag(GetTrainerBackPicPalette(trainerPicId), tag);
+            SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(battler));
+        }
+        const struct MonCoords *backPicCoords = (isLinkPlayer) ? GetLinkTrainerBackPicCoords(trainerPicId) : GetTrainerBackPicCoords(trainerPicId);
         gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                          80,
-                                                         (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80,
+                                                         (8 - backPicCoords->size) * 4 + 80,
                                                          30);
         if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
             gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
         // Sets sprite priority to 1 so mons don't remain in foreground
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
-        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
+        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(tag);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = -96;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = 2;
+        if (isPlayerCharacter || isLinkPlayer)
+        {
+            u16 clothesTag;
+            if (isLinkPlayer)
+            {
+                u8 outfit = gLinkPlayers[linkBattlerId].outfit;
+                clothesTag = GetLinkTrainerClothesPicTag(trainerPicId, FALSE, linkBattlerId);
+                LoadSpritePaletteWithTag(GetPlayerCharacterClothesBackPicPalette(trainerPicId, outfit), clothesTag);
+                SetMultiuseSpriteTemplateToLinkTrainerClothesBack(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+            }
+            else 
+            {
+                clothesTag = GetPlayerClothesPicTag(trainerPicId, FALSE);
+                LoadSpritePaletteWithTag(GetPlayerCharacterClothesBackPicPalette(trainerPicId, gSaveBlock2Ptr->outfit), clothesTag);
+                SetMultiuseSpriteTemplateToTrainerClothesBack(trainerPicId, GetBattlerPosition(battler));
+            }
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.priority = 1;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(clothesTag);
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x2 = -96;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sSpeedX = 2;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
+        }
+        else
+        {
+            gBattleStruct->trainerClothesSpriteIds[battler] = MAX_SPRITES;
+        }
     }
     else
     {
-        DecompressTrainerFrontPic(trainerPicId, battler);
-        SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+        u16 tag;
+        if (isLinkPlayer)
+        {
+            tag = GetLinkTrainerPicTag(trainerPicId, TRUE, linkBattlerId);
+            u8 skinTone = gLinkPlayers[linkBattlerId].skinTone;
+            u8 hairColor = gLinkPlayers[linkBattlerId].hairColor;
+            DecompressLinkTrainerFrontPic(trainerPicId, battler, skinTone, hairColor, linkBattlerId);
+            SetMultiuseSpriteTemplateToLinkTrainerFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+        }
+        else
+        {
+            tag = GetTrainerPicTag(trainerPicId, TRUE);
+            DecompressTrainerFrontPic(trainerPicId, battler);
+            SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+        }
         gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 176, 40, 0);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
-        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));
+        gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(tag);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = 96;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x += 32;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = -2;
+
+        if (isLinkPlayer)
+        {
+            u8 outfit = gLinkPlayers[linkBattlerId].outfit;
+            DecompressLinkTrainerClothesFrontPic(trainerPicId, battler, outfit, linkBattlerId);
+            SetMultiuseSpriteTemplateToLinkTrainerClothesFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
+            u16 clothesTag = GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId);
+
+            gBattleStruct->trainerClothesSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 176, 40, 0);
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.affineParam = trainerPicId;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(clothesTag);
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x2 = 96;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x += 32;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sSpeedX = -2;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
+        }
+        else
+        {
+            gBattleStruct->trainerClothesSpriteIds[battler] = MAX_SPRITES;
+        }
     }
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
 
@@ -2530,16 +2740,32 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
 
 #undef sSpeedX
 
-void BtlController_HandleTrainerSlideBack(enum BattlerId battler, s16 data0, bool32 startAnim)
+void BtlController_HandleTrainerSlideBack(enum BattlerId battler, s16 data0, bool32 startAnim, bool8 isLinkPlayer)
 {
+    bool8 isPlayerCharacter = (gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam 
+        == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION));
+
     SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[0] = data0;
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[2] = IsOnPlayerSide(battler) ? -40 : 280;
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[4] = gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].y;
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCallbackDummy);
+
+    if (isPlayerCharacter || isLinkPlayer)
+    {
+        SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]]);
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[0] = data0;
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[2] = IsOnPlayerSide(battler) ? -40 : 280;
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[4] = gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].y;
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = StartAnimLinearTranslation;
+        StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]], SpriteCallbackDummy);
+    }
     if (startAnim)
+    {
         StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], 1);
+        if (isPlayerCharacter || isLinkPlayer) StartSpriteAnim(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]], 1);
+    }
     gBattlerControllerFuncs[battler] = Controller_HandleTrainerSlideBack;
 }
 
@@ -2860,31 +3086,59 @@ void BtlController_HandleIntroTrainerBallThrow(enum BattlerId battler, u16 tagTr
 {
     u8 taskId;
     enum BattleSide side = GetBattlerSide(battler);
+    bool8 hasClothesSprite = gBattleStruct->trainerClothesSpriteIds[battler] < MAX_SPRITES;
 
     SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
+    if (hasClothesSprite) SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]]);
     if (side == B_SIDE_PLAYER)
     {
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[0] = 50;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[2] = -40;
+
+        if (hasClothesSprite)
+        {
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[0] = 50;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[2] = -40;
+        }
     }
     else
     {
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[0] = 35;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[2] = 280;
+
+        if (hasClothesSprite)
+        {
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[0] = 35;
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[2] = 280;
+        }
     }
 
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].data[4] = gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].y;
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback = StartAnimLinearTranslation;
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sBattlerId = battler;
 
+    if (hasClothesSprite)
+    {
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].data[4] = gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].y;
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].callback = StartAnimLinearTranslation;
+        gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sBattlerId = battler;
+    }
+
     if (side == B_SIDE_PLAYER)
     {
         StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
         StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], ShouldDoSlideInAnim(battler) ? 2 : 1);
+
+        if (hasClothesSprite)
+        {
+            StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]], SpriteCB_FreeClothesSprite);
+            StartSpriteAnim(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]], ShouldDoSlideInAnim(battler) ? 2 : 1);
+        }
     }
     else
     {
         StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCB_FreeOpponentSprite);
+        if (hasClothesSprite) StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]], SpriteCB_FreeClothesSprite);
     }
 
     taskId = CreateTask(Task_StartSendOutAnim, 5);
@@ -2970,6 +3224,14 @@ static void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite)
     // Load mon sprite
     BattleLoadMonSpriteGfx(GetBattlerMon(battler), battler);
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+}
+
+// TODO: figure out why this callback function is being used for other sprites
+static void SpriteCB_FreeClothesSprite(struct Sprite *sprite)
+{
+    FreeSpriteOamMatrix(sprite);
+    FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum));
+    DestroySprite(sprite);
 }
 
 static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite)

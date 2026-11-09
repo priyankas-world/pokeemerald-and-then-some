@@ -45,6 +45,9 @@ struct TrainerCard
              // which they use for a Wonder Card flag id instead (see CreateTrainerCardInBuffer)
     /*0x60*/ bool16 hasAllFrontierSymbols;
     /*0x62*/ u16 frontierBP;
+    /*0x64*/ u8 skinTone;
+    /*0x65*/ u8 hairColor;
+    /*0x66*/ u8 outfit;
 };
 
 extern struct TrainerCard gTrainerCards[4];

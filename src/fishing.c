@@ -388,9 +388,11 @@ static bool32 Fishing_StartEncounter(struct Task *task)
         if (!IsTextPrinterActiveOnWindow(0))
         {
             struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+            struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
 
             ObjectEventSetGraphicsId(playerObjEvent, task->tPlayerGfxId);
             ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
+            UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
             if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
                 SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, FALSE, 0);
             gSprites[gPlayerAvatar.spriteId].x2 = 0;
@@ -447,9 +449,11 @@ static bool32 Fishing_PutRodAway(struct Task *task)
     if (gSprites[gPlayerAvatar.spriteId].animEnded)
     {
         struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+        struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
 
         ObjectEventSetGraphicsId(playerObjEvent, task->tPlayerGfxId);
         ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
+        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
         if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
             SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, FALSE, 0);
         gSprites[gPlayerAvatar.spriteId].x2 = 0;

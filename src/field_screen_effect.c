@@ -1566,6 +1566,7 @@ static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offs
     u32 metatileBehavior;
     s32 direction;
     struct Sprite *sprite;
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
 
     PlayerGetDestCoords(&x, &y);
     metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
@@ -1575,6 +1576,7 @@ static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offs
         direction = DIR_EAST;
 
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceSlowMovementAction(direction));
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
     GetStairsMovementDirection(metatileBehavior, speedX, speedY);
     *offsetX = *speedX * 16;
     *offsetY = *speedY * 16;
@@ -1624,6 +1626,8 @@ static void Task_ExitStairs(u8 taskId)
 static void ForceStairsMovement(u32 metatileBehavior, s16 *speedX, s16 *speedY)
 {
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
     GetStairsMovementDirection(metatileBehavior, speedX, speedY);
     gObjectEvents[gPlayerAvatar.objectEventId].noShadow = TRUE;
 }
@@ -1645,6 +1649,7 @@ static void UpdateStairsMovement(s16 speedX, s16 speedY, s16 *offsetX, s16 *offs
 {
     struct Sprite *playerSprite = &gSprites[gPlayerAvatar.spriteId];
     struct ObjectEvent *playerObjectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
 
     if (speedY > 0 || *timer > 6)
         *offsetY += speedY;
@@ -1654,7 +1659,10 @@ static void UpdateStairsMovement(s16 speedX, s16 speedY, s16 *offsetX, s16 *offs
     playerSprite->x2 = *offsetX >> 5;
     playerSprite->y2 = *offsetY >> 5;
     if (playerObjectEvent->heldMovementFinished)
+    {
         ObjectEventForceSetHeldMovement(playerObjectEvent, GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
+        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
+    }
 }
 
 static void Task_StairWarp(u8 taskId)

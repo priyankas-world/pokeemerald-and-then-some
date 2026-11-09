@@ -700,7 +700,7 @@ static void OakOldManHandleDrawTrainerPic(enum BattlerId battler)
     else
         trainerPicId = TRAINER_PIC_OLD_MAN;
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE, 80, (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80, 30);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE, 80, (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80, 30, FALSE, -1);
 }
 
 static void OakOldManHandleTrainerSlide(enum BattlerId battler)
@@ -712,7 +712,7 @@ static void OakOldManHandleTrainerSlide(enum BattlerId battler)
     else
         trainerPicId = TRAINER_PIC_OLD_MAN;
 
-    BtlController_HandleTrainerSlide(battler, trainerPicId);
+    BtlController_HandleTrainerSlide(battler, trainerPicId, FALSE, -1);
 }
 
 static void OakOldManHandlePrintString(enum BattlerId battler)

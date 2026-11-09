@@ -273,9 +273,13 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
     s16 xPos;
     enum TrainerPicID trainerPicId;
     enum BattlerPosition position = GetBattlerPosition(battler);
+    bool8 isLinkPlayer = TRUE;
+    s32 linkBattlerId;
 
     if (TESTING)
     {
+        isLinkPlayer = FALSE;
+        linkBattlerId = -1;
         if (position == B_POSITION_OPPONENT_LEFT)
         {
             trainerPicId = TRAINER_PIC_LEAF;
@@ -299,6 +303,8 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
 
         if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
         {
+            isLinkPlayer = FALSE;
+            linkBattlerId = -1;
             if (position == B_POSITION_OPPONENT_LEFT)
                 trainerPicId = GetFrontierTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentA);
             else
@@ -306,6 +312,7 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
+            linkBattlerId = GetBattlerLinkPlayerId(battler);
             trainerPicId = PlayerGenderToFrontTrainerPicId(GetBattlerLinkPlayerGender(battler));
         }
     }
@@ -315,19 +322,24 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_UNION_ROOM)
         {
             trainerPicId = GetUnionRoomTrainerPic();
+            isLinkPlayer = FALSE; // uses NPC sprites, not player character sprites
+            linkBattlerId = -1;
         }
         else
         {
             trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[gRecordedBattleMultiplayerId ^ BIT_SIDE].gender);
+            linkBattlerId = gRecordedBattleMultiplayerId ^ BIT_SIDE;
         }
     }
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1, isLinkPlayer, linkBattlerId);
 }
 
 static void RecordedOpponentHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    bool8 isLinkPlayer = (TRAINER_BATTLE_PARAM.opponentA != TRAINER_UNION_ROOM) && 
+        ((gBattleTypeFlags & BATTLE_TYPE_LINK) || (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK));
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, isLinkPlayer);
 }
 
 static void RecordedOpponentHandleChooseAction(enum BattlerId battler)
