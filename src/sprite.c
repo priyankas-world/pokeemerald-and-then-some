@@ -1978,12 +1978,12 @@ static void FillSpriteRect(u32 spriteId, u32 left, u32 top, u32 width, u32 heigh
         width = UpdateFillSpanX(spriteId, spriteWidth, left, width);
     }
 
-    u32 remainingWidth = width;
+    s32 remainingWidth = width; // needs to be signed so that it doesn't underflow
     u32 currStart = left;
     u32 *tiles = (u32 *)((OBJ_VRAM0) + gSprites[spriteId].oam.tileNum * TILE_SIZE_4BPP);
     while (remainingWidth > 0)
     {
-        u32 currWidth;
+        s32 currWidth;
         u32 srcMask;
         u32 dstMask;
         u32 currSpriteId = spriteId;

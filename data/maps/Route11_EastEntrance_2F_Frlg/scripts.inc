@@ -109,7 +109,7 @@ Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide::
 Route11_EastEntrance_2F_Text_ExplainItemfinder::
 	.string "There are items on the ground that\n"
 	.string "may be hidden from view.\p"
-	.string "Use the ITEMFINDER to detect any\n"
+	.string "Use the Dowsing Machine to detect any\n"
 	.string "hidden items close to you.\p"
 	.string "The machine is a bit limited.\n"
 	.string "It can't pinpoint item locations.\p"
