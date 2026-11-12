@@ -2,8 +2,18 @@ SSAnne_Kitchen_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_Kitchen_EventScript_Chef1::
-	msgbox SSAnne_Kitchen_Text_BusyOutOfTheWay, MSGBOX_NPC
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, SSAnne_Kitchen_EventScript_French_Chef_M
+	call_if_eq VAR_RESULT, FEMALE, SSAnne_Kitchen_EventScript_French_Chef_F
+	release
 	end
+
+SSAnne_Kitchen_EventScript_French_Chef_M::
+	msgbox SSAnne_Kitchen_Text_BusyOutOfTheWay, MSGBOX_NPC
+	return 
+
+SSAnne_Kitchen_EventScript_French_Chef_F::
+	msgbox SSAnne_Kitchen_Text_BusyOutOfTheWay_F, MSGBOX_NPC
 
 SSAnne_Kitchen_EventScript_Chef2::
 	msgbox SSAnne_Kitchen_Text_SawOddBerryInTrash, MSGBOX_NPC
@@ -51,6 +61,11 @@ SSAnne_Kitchen_EventScript_Chef7::
 
 SSAnne_Kitchen_Text_BusyOutOfTheWay::
 	.string "You, mon petit!\n"
+	.string "We're busy here!\l"
+	.string "Out of the way!$"
+
+SSAnne_Kitchen_Text_BusyOutOfTheWay_F::
+	.string "You, ma petite!\n"
 	.string "We're busy here!\l"
 	.string "Out of the way!$"
 
