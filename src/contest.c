@@ -13,6 +13,7 @@
 #include "m4a.h"
 #include "main.h"
 #include "menu.h"
+
 #include "overworld.h"
 #include "palette.h"
 #include "random.h"
@@ -673,8 +674,61 @@ static const u16 sText_Pal[] = INCGFX_U16("graphics/contest/text.pal", ".gbapal"
 
 #include "data/contest_text_tables.h"
 
+
 const struct ContestCategory gContestCategoryInfo[CONTEST_CATEGORIES_COUNT + 1] =
 {
+    #if TEXT_DECAP
+    [CONTEST_CATEGORY_COOL] =
+    {
+        .name = COMPOUND_STRING("Cool"),
+        .condition = COMPOUND_STRING("coolness"),
+        .generic = COMPOUND_STRING("Cool Move"),
+        .negativeTrait = COMPOUND_STRING("shyness"),
+        .palette = 13,
+        .tile = 0x4040,
+    },
+
+    [CONTEST_CATEGORY_BEAUTY] =
+    {
+        .name = COMPOUND_STRING("Beauty"),
+        .condition = COMPOUND_STRING("beauty"),
+        .generic = COMPOUND_STRING("Beauty Move"),
+        .negativeTrait = COMPOUND_STRING("anxiety"),
+        .palette = 14,
+        .tile = 0x4045,
+    },
+
+    [CONTEST_CATEGORY_CUTE] =
+    {
+        .name = COMPOUND_STRING("Cute"),
+        .condition = COMPOUND_STRING("cuteness"),
+        .generic = COMPOUND_STRING("Cute Move"),
+        .negativeTrait = COMPOUND_STRING("laziness"),
+        .palette = 14,
+        .tile = 0x404A,
+    },
+
+    [CONTEST_CATEGORY_SMART] =
+    {
+        .name = COMPOUND_STRING("Smart"),
+        .condition = COMPOUND_STRING("smartness"),
+        .generic = COMPOUND_STRING("Smart Move"),
+        .negativeTrait = COMPOUND_STRING("hesitancy"),
+        .palette = 15,
+        .tile = 0x406A,
+    },
+
+    [CONTEST_CATEGORY_TOUGH] =
+    {
+        .name = COMPOUND_STRING("Tough"),
+        .condition = COMPOUND_STRING("toughness"),
+        .generic = COMPOUND_STRING("Tough Move"),
+        .negativeTrait = COMPOUND_STRING("fear"),
+        .palette = 13,
+        .tile = 0x408A,
+    },
+
+    #else
     [CONTEST_CATEGORY_COOL] =
     {
         .name = COMPOUND_STRING("COOL"),
@@ -724,12 +778,13 @@ const struct ContestCategory gContestCategoryInfo[CONTEST_CATEGORIES_COUNT + 1] 
         .palette = 13,
         .tile = 0x408A,
     },
-
+    #endif // TEXT_DECAP
     [CONTEST_CATEGORIES_COUNT] =
     {
         .generic = COMPOUND_STRING("???"),
     },
 };
+
 
 // Takes the .attentionLevel of a contestant as an index.
 static const u8 *const sRoundResultTexts[] =

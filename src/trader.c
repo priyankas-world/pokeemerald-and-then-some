@@ -15,12 +15,21 @@
 #include "task.h"
 #include "script_menu.h"
 
+
+
 static const u8 *const sDefaultTraderNames[NUM_TRADER_ITEMS] =
 {
+    #if TEXT_DECAP
+    COMPOUND_STRING("Tristan"),
+    COMPOUND_STRING("Philip"),
+    COMPOUND_STRING("Dennis"),
+    COMPOUND_STRING("Roberto"),
+    #else
     COMPOUND_STRING("TRISTAN"),
     COMPOUND_STRING("PHILIP"),
     COMPOUND_STRING("DENNIS"),
     COMPOUND_STRING("ROBERTO"),
+    #endif
 };
 
 static const u8 sDefaultTraderDecorations[NUM_TRADER_ITEMS] =

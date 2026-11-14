@@ -560,6 +560,9 @@ extern const u8 BattleFrontier_Lounge7_Text_FirePunchDesc[];
 
 extern const u8 gText_YourPartnerHasRetired[];
 
+extern const u8 gText_Record[];
+
+
 extern const u8 gText_MoveRelearnerPkmnLearnedMove[];
 extern const u8 gText_MoveRelearnerPkmnTryingToLearnMove[];
 extern const u8 gText_MoveRelearnerWhichMoveToForget[];
@@ -721,6 +724,7 @@ extern const u8 gText_DexSearchColorPurple[];
 extern const u8 gText_DexSearchColorGray[];
 extern const u8 gText_DexSearchColorWhite[];
 extern const u8 gText_DexSearchColorPink[];
+extern const u8 gText_ColorSepia[];
 extern const u8 gText_DexHoennDescription[];
 extern const u8 gText_DexNatDescription[];
 extern const u8 gText_DexSortNumericalDescription[];

@@ -24,6 +24,7 @@
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 
+
 #define GFXTAG_CURSOR 7
 #define GFXTAG_TRAINER_PIC 8
 #define PALTAG_CURSOR 12
@@ -202,12 +203,20 @@ static const struct WindowTemplate sMatchCallInfoBoxWindowTemplate =
     .baseBlock = 38
 };
 
+
 static const u8 *const sMatchCallOptionTexts[MATCH_CALL_OPTION_COUNT] =
 {
+    #if TEXT_DECAP
+    [MATCH_CALL_OPTION_CALL]   = COMPOUND_STRING("Call"),
+    [MATCH_CALL_OPTION_CHECK]  = COMPOUND_STRING("Check"),
+    [MATCH_CALL_OPTION_CANCEL] = COMPOUND_STRING("Cancel")
+    #else
     [MATCH_CALL_OPTION_CALL]   = COMPOUND_STRING("CALL"),
     [MATCH_CALL_OPTION_CHECK]  = COMPOUND_STRING("CHECK"),
     [MATCH_CALL_OPTION_CANCEL] = COMPOUND_STRING("CANCEL")
+    #endif
 };
+
 
 // The series of 5 dots that appear when someone is called with Match Call
 static const u8 sText_CallingDots[] = _("·{PAUSE 4}·{PAUSE 4}·{PAUSE 4}·{PAUSE 4}·\p");

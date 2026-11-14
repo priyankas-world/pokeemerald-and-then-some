@@ -41,6 +41,7 @@
 #include "window.h"
 #include "mystery_gift_menu.h"
 
+
 /*
  * Main menu state machine
  * -----------------------
@@ -477,6 +478,53 @@ static const struct MenuAction sMenuActions_Gender[] = {
     {gText_Girl, {NULL}}
 };
 
+#if TEXT_DECAP
+static const u8 *const sMalePresetNames[] = {
+    COMPOUND_STRING("Stu"),
+    COMPOUND_STRING("Milton"),
+    COMPOUND_STRING("Tom"),
+    COMPOUND_STRING("Kenny"),
+    COMPOUND_STRING("Reid"),
+    COMPOUND_STRING("Jude"),
+    COMPOUND_STRING("Jaxson"),
+    COMPOUND_STRING("Easton"),
+    COMPOUND_STRING("Walker"),
+    COMPOUND_STRING("Teru"),
+    COMPOUND_STRING("Johnny"),
+    COMPOUND_STRING("Brett"),
+    COMPOUND_STRING("Seth"),
+    COMPOUND_STRING("Terry"),
+    COMPOUND_STRING("Casey"),
+    COMPOUND_STRING("Darren"),
+    COMPOUND_STRING("Landon"),
+    COMPOUND_STRING("Collin"),
+    COMPOUND_STRING("Stanley"),
+    COMPOUND_STRING("Quincy")
+};
+
+static const u8 *const sFemalePresetNames[] = {
+    COMPOUND_STRING("Kimmy"),
+    COMPOUND_STRING("Tiara"),
+    COMPOUND_STRING("Bella"),
+    COMPOUND_STRING("Jayla"),
+    COMPOUND_STRING("Allie"),
+    COMPOUND_STRING("Lianna"),
+    COMPOUND_STRING("Sara"),
+    COMPOUND_STRING("Monica"),
+    COMPOUND_STRING("Camila"),
+    COMPOUND_STRING("Aubree"),
+    COMPOUND_STRING("Ruthee"),
+    COMPOUND_STRING("Hazel"),
+    COMPOUND_STRING("Nadine"),
+    COMPOUND_STRING("Tanja"),
+    COMPOUND_STRING("Yasmin"),
+    COMPOUND_STRING("Nicola"),
+    COMPOUND_STRING("Lillie"),
+    COMPOUND_STRING("Terra"),
+    COMPOUND_STRING("Lucy"),
+    COMPOUND_STRING("Halie")
+};
+#else
 static const u8 *const sMalePresetNames[] = {
     COMPOUND_STRING("STU"),
     COMPOUND_STRING("MILTON"),
@@ -522,6 +570,8 @@ static const u8 *const sFemalePresetNames[] = {
     COMPOUND_STRING("LUCY"),
     COMPOUND_STRING("HALIE")
 };
+#endif // TEXT_DECAP
+
 
 // The number of male vs. female names is assumed to be the same.
 // If they aren't, the smaller of the two sizes will be used and any extra names will be ignored.

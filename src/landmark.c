@@ -2,6 +2,7 @@
 #include "event_data.h"
 #include "constants/region_map_sections.h"
 
+
 struct Landmark
 {
     const u8 *name;
@@ -15,6 +16,51 @@ struct LandmarkList
     const struct Landmark *const *landmarks;
 };
 
+#if TEXT_DECAP
+static const u8 LandmarkName_MagmaHideout[] = _("Magma Hideout"); //Unused
+
+static const struct Landmark Landmark_FlowerShop = {COMPOUND_STRING("Flower Shop"), FLAG_LANDMARK_FLOWER_SHOP};
+static const struct Landmark Landmark_PetalburgWoods = {COMPOUND_STRING("Petalburg Woods"), -1};
+static const struct Landmark Landmark_MrBrineysCottage = {COMPOUND_STRING("Mr. Briney's Cottage"), FLAG_LANDMARK_MR_BRINEY_HOUSE};
+static const struct Landmark Landmark_AbandonedShip = {COMPOUND_STRING("Abandoned Ship"), FLAG_LANDMARK_ABANDONED_SHIP};
+static const struct Landmark Landmark_SeashoreHouse = {COMPOUND_STRING("Seashore House"), FLAG_LANDMARK_SEASHORE_HOUSE};
+static const struct Landmark Landmark_SlateportBeach = {COMPOUND_STRING("Slateport Beach"), -1};
+static const struct Landmark Landmark_CyclingRoad = {COMPOUND_STRING("Cycling Road"), -1};
+static const struct Landmark Landmark_NewMauville = {COMPOUND_STRING("New Mauville"), FLAG_LANDMARK_NEW_MAUVILLE};
+static const struct Landmark Landmark_TrickHouse = {COMPOUND_STRING("Trick House"), FLAG_LANDMARK_TRICK_HOUSE};
+static const struct Landmark Landmark_OldLadysRestShop = {COMPOUND_STRING("Old Lady's Rest Stop"), FLAG_LANDMARK_OLD_LADY_REST_SHOP};
+static const struct Landmark Landmark_Desert = {COMPOUND_STRING("Desert"), -1};
+static const struct Landmark Landmark_WinstrateFamily = {COMPOUND_STRING("The Winstrate Family"), FLAG_LANDMARK_WINSTRATE_FAMILY};
+static const struct Landmark Landmark_CableCar = {COMPOUND_STRING("Cable Car"), -1};
+static const struct Landmark Landmark_GlassWorkshop = {COMPOUND_STRING("Glass Workshop"), FLAG_LANDMARK_GLASS_WORKSHOP};
+static const struct Landmark Landmark_WeatherInstitute = {COMPOUND_STRING("Weather Institute"), -1};
+static const struct Landmark Landmark_MeteorFalls = {COMPOUND_STRING("Meteor Falls"), -1};
+static const struct Landmark Landmark_TunnelersRestHouse = {COMPOUND_STRING("Tunneler's Resthouse"), FLAG_LANDMARK_TUNNELERS_REST_HOUSE};
+static const struct Landmark Landmark_RusturfTunnel = {COMPOUND_STRING("Rusturf Tunnel"), -1};
+static const struct Landmark Landmark_PokemonDayCare = {COMPOUND_STRING("Pokémon Day Care"), FLAG_LANDMARK_POKEMON_DAYCARE};
+static const struct Landmark Landmark_SafariZoneEntrance = {COMPOUND_STRING("Safari Zone Entrance"), -1};
+static const struct Landmark Landmark_MtPyre = {COMPOUND_STRING("Mt. Pyre"), -1};
+static const struct Landmark Landmark_ShoalCave = {COMPOUND_STRING("Shoal Cave"), -1};
+static const struct Landmark Landmark_SeafloorCavern = {COMPOUND_STRING("Seafloor Cavern"), FLAG_LANDMARK_SEAFLOOR_CAVERN};
+static const struct Landmark Landmark_GraniteCave = {COMPOUND_STRING("Granite Cave"), -1};
+static const struct Landmark Landmark_OceanCurrent = {COMPOUND_STRING("Ocean Current"), -1};
+static const struct Landmark Landmark_LanettesHouse = {COMPOUND_STRING("Lanette's House"), FLAG_LANDMARK_LANETTES_HOUSE};
+static const struct Landmark Landmark_FieryPath = {COMPOUND_STRING("Fiery Path"), FLAG_LANDMARK_FIERY_PATH};
+static const struct Landmark Landmark_JaggedPass = {COMPOUND_STRING("Jagged Pass"), -1};
+static const struct Landmark Landmark_BerryMastersHouse = {COMPOUND_STRING("Berry Master's House"), FLAG_LANDMARK_BERRY_MASTERS_HOUSE};
+static const struct Landmark Landmark_IslandCave = {COMPOUND_STRING("Island Cave"), FLAG_LANDMARK_ISLAND_CAVE};
+static const struct Landmark Landmark_DesertRuins = {COMPOUND_STRING("Desert Ruins"), FLAG_LANDMARK_DESERT_RUINS};
+static const struct Landmark Landmark_ScorchedSlab = {COMPOUND_STRING("Scorched Slab"), FLAG_LANDMARK_SCORCHED_SLAB};
+static const struct Landmark Landmark_AncientTomb = {COMPOUND_STRING("Ancient Tomb"), FLAG_LANDMARK_ANCIENT_TOMB};
+static const struct Landmark Landmark_SealedChamber = {COMPOUND_STRING("Sealed Chamber"), FLAG_LANDMARK_SEALED_CHAMBER};
+static const struct Landmark Landmark_FossilManiacsHouse = {COMPOUND_STRING("Fossil Maniac's House"), FLAG_LANDMARK_FOSSIL_MANIACS_HOUSE};
+static const struct Landmark Landmark_HuntersHouse = {COMPOUND_STRING("Hunter's House"), FLAG_LANDMARK_HUNTERS_HOUSE};
+static const struct Landmark Landmark_SkyPillar = {COMPOUND_STRING("Sky Pillar"), FLAG_LANDMARK_SKY_PILLAR};
+static const struct Landmark Landmark_MirageTower = {COMPOUND_STRING("Mirage Tower"), FLAG_LANDMARK_MIRAGE_TOWER};
+static const struct Landmark Landmark_AlteringCave = {COMPOUND_STRING("Altering Cave"), FLAG_LANDMARK_ALTERING_CAVE};
+static const struct Landmark Landmark_DesertUnderpass = {COMPOUND_STRING("Desert Underpass"), FLAG_LANDMARK_DESERT_UNDERPASS};
+static const struct Landmark Landmark_TrainerHill = {COMPOUND_STRING("Trainer Hill"), FLAG_LANDMARK_TRAINER_HILL};
+#else
 static const u8 LandmarkName_MagmaHideout[] = _("MAGMA HIDEOUT"); //Unused
 
 static const struct Landmark Landmark_FlowerShop = {COMPOUND_STRING("FLOWER SHOP"), FLAG_LANDMARK_FLOWER_SHOP};
@@ -58,6 +104,7 @@ static const struct Landmark Landmark_MirageTower = {COMPOUND_STRING("MIRAGE TOW
 static const struct Landmark Landmark_AlteringCave = {COMPOUND_STRING("ALTERING CAVE"), FLAG_LANDMARK_ALTERING_CAVE};
 static const struct Landmark Landmark_DesertUnderpass = {COMPOUND_STRING("DESERT UNDERPASS"), FLAG_LANDMARK_DESERT_UNDERPASS};
 static const struct Landmark Landmark_TrainerHill = {COMPOUND_STRING("TRAINER HILL"), FLAG_LANDMARK_TRAINER_HILL};
+#endif // TEXT_DECAP
 
 static const struct Landmark *const Landmarks_Route103_2[]  =
 {

@@ -8,6 +8,7 @@
 #include "constants/characters.h"
 #include "constants/trainer_fan_club.h"
 
+
 struct TrainerFanClub
 {
     u8 timer:7;
@@ -279,8 +280,13 @@ void Script_BufferFanClubTrainerName(void)
 #endif //FREE_LINK_BATTLE_RECORDS
 }
 
+#if TEXT_DECAP
+static const u8 sText_LtSurge[] = _("Lt. Surge");
+static const u8 sText_Koga[] = _("Koga");
+#else
 static const u8 sText_LtSurge[] = _("LT. SURGE");
 static const u8 sText_Koga[] = _("KOGA");
+#endif
 
 #if FREE_LINK_BATTLE_RECORDS == FALSE
 static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)

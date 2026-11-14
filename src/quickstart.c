@@ -16,6 +16,7 @@
 #include "task.h"
 
 
+
 #define TAG_SKIP_INTRO 2000
 
 static const u32 gQuickstartHudGfx[] = INCGFX_U32("graphics/quickstart/quickstart_hud.png", ".4bpp.smol");
@@ -75,12 +76,23 @@ static inline enum Gender SetQuickstartPlayerGender()
 static void CB2_SkipToNewGame(void)
 {
 #if IS_FRLG
+#if TEXT_DECAP
+    static const u8 sText_PlayerMale[] = _("Red");
+    static const u8 sText_PlayerFemale[] = _("Leaf");
+    static const u8 sText_Rival[] = _("Blue");
+#else
     static const u8 sText_PlayerMale[] = _("RED");
     static const u8 sText_PlayerFemale[] = _("LEAF");
     static const u8 sText_Rival[] = _("BLUE");
+#endif  // TEXT_DECAP
+#else
+#if TEXT_DECAP
+    static const u8 sText_PlayerMale[] = _("Brendan");
+    static const u8 sText_PlayerFemale[] = _("May");
 #else
     static const u8 sText_PlayerMale[] = _("BRENDAN");
     static const u8 sText_PlayerFemale[] = _("MAY");
+#endif  // TEXT_DECAP
 #endif  // IS_FRLG
 
     if (!UpdatePaletteFade())

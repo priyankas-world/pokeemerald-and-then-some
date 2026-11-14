@@ -13,6 +13,7 @@
 #include "menu.h"
 #include "dma3.h"
 
+
 struct Pokenav_MainMenu
 {
     void (*loopTask)(u32);
@@ -85,8 +86,25 @@ static const struct WindowTemplate sHelpBarWindowTemplate[] =
     DUMMY_WIN_TEMPLATE
 };
 
+
 static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
 {
+    #if TEXT_DECAP
+    [HELPBAR_NONE]                  = COMPOUND_STRING("{CLEAR 0x80}"),
+    [HELPBAR_MAP_ZOOMED_OUT]        = COMPOUND_STRING("{A_BUTTON}Zoom {B_BUTTON}Cancel"),
+    [HELPBAR_MAP_ZOOMED_IN]         = COMPOUND_STRING("{A_BUTTON}Full {B_BUTTON}Cancel"),
+    [HELPBAR_MAP_ZOOMED_OUT_CANFLY] = COMPOUND_STRING("{A_BUTTON}Zoom {B_BUTTON}CANCEL {R_BUTTON}Fly"),
+    [HELPBAR_MAP_ZOOMED_IN_CANFLY]  = COMPOUND_STRING("{A_BUTTON}Full {B_BUTTON}CANCEL {R_BUTTON}Fly"),
+    [HELPBAR_CONDITION_MON_LIST]    = COMPOUND_STRING("{A_BUTTON}Condition {B_BUTTON}Cancel"),
+    [HELPBAR_CONDITION_MON_STATUS]  = COMPOUND_STRING("{A_BUTTON}Markings {B_BUTTON}Cancel"),
+    [HELPBAR_CONDITION_MARKINGS]    = COMPOUND_STRING("{A_BUTTON}Select MARK {B_BUTTON}Cancel"),
+    [HELPBAR_MC_TRAINER_LIST]       = COMPOUND_STRING("{A_BUTTON}Menu {B_BUTTON}Cancel"),
+    [HELPBAR_MC_CALL_MENU]          = COMPOUND_STRING("{A_BUTTON}Ok {B_BUTTON}Cancel"),
+    [HELPBAR_MC_CHECK_PAGE]         = COMPOUND_STRING("{B_BUTTON}Cancel"),
+    [HELPBAR_RIBBONS_MON_LIST]      = COMPOUND_STRING("{A_BUTTON}Ribbons {B_BUTTON}Cancel"),
+    [HELPBAR_RIBBONS_LIST]          = COMPOUND_STRING("{A_BUTTON}Check {B_BUTTON}Cancel"),
+    [HELPBAR_RIBBONS_CHECK]         = COMPOUND_STRING("{B_BUTTON}Cancel"),
+    #else
     [HELPBAR_NONE]                  = COMPOUND_STRING("{CLEAR 0x80}"),
     [HELPBAR_MAP_ZOOMED_OUT]        = COMPOUND_STRING("{A_BUTTON}ZOOM {B_BUTTON}CANCEL"),
     [HELPBAR_MAP_ZOOMED_IN]         = COMPOUND_STRING("{A_BUTTON}FULL {B_BUTTON}CANCEL"),
@@ -101,6 +119,7 @@ static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
     [HELPBAR_RIBBONS_MON_LIST]      = COMPOUND_STRING("{A_BUTTON}RIBBONS {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_LIST]          = COMPOUND_STRING("{A_BUTTON}CHECK {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_CHECK]         = COMPOUND_STRING("{B_BUTTON}CANCEL"),
+    #endif // TEXT_DECAP
 };
 
 static const u8 sHelpBarTextColors[3] =

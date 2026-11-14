@@ -46,6 +46,7 @@
 #include "constants/moves.h"
 #include "constants/region_map_sections.h"
 
+
 #define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
 
 #define rbernoulli(num, den) BernoulliTrial(0xFFFF * (num) / (den))
@@ -183,9 +184,13 @@ static const u8 sText_Excellent[] = _("Excellent");
 static const u8 sText_SoSo[] = _("So-so");
 static const u8 sText_Bad[] = _("Bad");
 static const u8 sText_TheWorst[] = _("The worst");
-
+#if TEXT_DECAP
+static const u8 sText_Slots[] = _("Slots");
+static const u8 sText_Roulette[] = _("Roulette");
+#else
 static const u8 sText_Slots[] = _("SLOTS");
 static const u8 sText_Roulette[] = _("ROULETTE");
+#endif
 static const u8 sText_Jackpot[] = _("jackpot");
 
 static const struct {

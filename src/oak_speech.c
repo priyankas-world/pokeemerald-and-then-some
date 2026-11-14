@@ -7,6 +7,7 @@
 #include "malloc.h"
 #include "math_util.h"
 #include "menu.h"
+
 #include "naming_screen.h"
 #include "overworld.h"
 #include "palette.h"

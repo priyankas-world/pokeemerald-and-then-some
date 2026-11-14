@@ -15,6 +15,7 @@
 #include "decompress.h"
 #include "constants/rgb.h"
 
+
 enum {
     WIN_TITLE,          // "Berry Program Update" header on the first screen
     WIN_MSG_BODY,
@@ -38,6 +39,20 @@ static void BerryFix_HideScene(void);
 static const u8 sText_BerryProgramUpdate[] = _("Berry Program Update");
 static const u8 sText_RubySapphire[] = _("Ruby/Sapphire");
 static const u8 sText_Emerald[] = _("Emerald");
+
+#if TEXT_DECAP
+static const u8 sText_BerryProgramWillBeUpdatedPressA[] = _("The Berry Program on your Pokémon\n"
+                                                            "Ruby/Sapphire Game Pak will be updated.\n"
+                                                            "{COLOR RED}{SHADOW LIGHT_RED}Press the A Button.");
+static const u8 sText_EnsureGBAConnectionMatches[] = _("Please ensure the connection of your\n"
+                                                       "Game Boy Advance system matches this.\n"
+                                                       "{COLOR RED}{SHADOW LIGHT_RED}Yes: Press the A Button.\n"
+                                                       "No: Turn off the power and try again.");
+static const u8 sText_TurnOffPowerHoldingStartSelect[] = _("Please turn on the power of Pokémon\n"
+                                                           "Ruby/Sapphire while holding Start and\n"
+                                                           "Select simultaneously. Then, ensure\n"
+                                                           "the picture above appears.");
+#else
 static const u8 sText_BerryProgramWillBeUpdatedPressA[] = _("The Berry Program on your POKéMON\n"
                                                             "Ruby/Sapphire Game Pak will be updated.\n"
                                                             "{COLOR RED}{SHADOW LIGHT_RED}Press the A Button.");
@@ -49,6 +64,7 @@ static const u8 sText_TurnOffPowerHoldingStartSelect[] = _("Please turn on the p
                                                            "Ruby/Sapphire while holding START and\n"
                                                            "SELECT simultaneously. Then, ensure\n"
                                                            "the picture above appears.");
+#endif
 static const u8 sText_TransmittingPleaseWait[] = _("Transmitting. Please wait.\n"
                                                    "{COLOR RED}{SHADOW LIGHT_RED}Please do not turn off the power or\n"
                                                    "unplug the Game Boy Advance Game\nLink Cable.");

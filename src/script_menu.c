@@ -22,8 +22,8 @@
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
-
 #include "data/script_menu.h"
+
 
 struct DynamicListMenuEventArgs
 {
@@ -1200,7 +1200,11 @@ bool8 CloseMuseumFossilPic(void)
     return TRUE;
 }
 
+#if TEXT_DECAP
+static const u8 sText_Other[] = _("Other");
+#else
 static const u8 sText_Other[] = _("OTHER");
+#endif
 
 void DrawSeagallopDestinationMenu(void)
 {

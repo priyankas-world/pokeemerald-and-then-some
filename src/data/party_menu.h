@@ -755,7 +755,11 @@ static const u8 *const sActionStringTable[] =
     [PARTY_MSG_ALREADY_HOLDING_ONE]    = gText_AlreadyHoldingOne,
     [PARTY_MSG_WHICH_APPLIANCE]        = gText_WhichAppliance,
     [PARTY_MSG_CHOOSE_SECOND_FUSION]   = gText_NextFusionMon,
+#if TEXT_DECAP
+    [PARTY_MSG_NO_POKEMON]             = COMPOUND_STRING("You have no Pokémon."),
+#else
     [PARTY_MSG_NO_POKEMON]             = COMPOUND_STRING("You have no POKéMON."),
+#endif
     [PARTY_MSG_CHOOSE_MON_FOR_BOX]     = gText_SendWhichMonToPC,
     [PARTY_MSG_MOVE_ITEM_WHERE]        = gText_MoveItemWhere,
 };
@@ -785,7 +789,33 @@ static const u16 sUnusedData[] =
     0x0121, 0x013b, 0x000f, 0x0013, 0x0039, 0x0046, 0x0094, 0x00f9, 0x007f, 0x0123,
 };
 
+#if TEXT_DECAP
+static const u8 sText_Trade4[] = _("Trade");
+static const u8 sText_Item[] = _("Item");
+static const u8 sText_Take[] = _("Take");
+static const u8 sText_Move[] = _("Move");
+static const u8 sText_Mail[] = _("Mail");
+static const u8 sText_Take2[] = _("Take");
+static const u8 sText_Read[] = _("Read");
+static const u8 sText_Shift[] = _("Shift");
+static const u8 sText_SendOut[] = _("Send Out");
+static const u8 sText_Enter[] = _("Enter");
+static const u8 sText_NoEntry[] = _("No Entry");
+static const u8 sText_Store[] = _("Store");
+#else
 static const u8 sText_Trade4[] = _("TRADE");
+static const u8 sText_Item[] = _("ITEM");
+static const u8 sText_Take[] = _("TAKE");
+static const u8 sText_Move[] = _("MOVE");
+static const u8 sText_Mail[] = _("MAIL");
+static const u8 sText_Take2[] = _("TAKE");
+static const u8 sText_Read[] = _("READ");
+static const u8 sText_Shift[] = _("SHIFT");
+static const u8 sText_SendOut[] = _("SEND OUT");
+static const u8 sText_Enter[] = _("ENTER");
+static const u8 sText_NoEntry[] = _("NO ENTRY");
+static const u8 sText_Store[] = _("STORE");
+#endif
 
 struct
 {
@@ -793,22 +823,22 @@ struct
     TaskFunc func;
 } static const sCursorOptions[MENU_FIELD_MOVES] =
 {
-    [MENU_SUMMARY]         = {COMPOUND_STRING("SUMMARY"),         CursorCb_Summary},
-    [MENU_SWITCH]          = {COMPOUND_STRING("SWITCH"),          CursorCb_Switch},
+    [MENU_SUMMARY]         = {gText_Summary,                      CursorCb_Summary},
+    [MENU_SWITCH]          = {gText_Switch,                       CursorCb_Switch},
     [MENU_CANCEL1]         = {gText_Cancel2,                      CursorCb_Cancel1},
-    [MENU_ITEM]            = {COMPOUND_STRING("ITEM"),            CursorCb_Item},
+    [MENU_ITEM]            = {sText_Item,                         CursorCb_Item},
     [MENU_GIVE]            = {gMenuText_Give,                     CursorCb_Give},
-    [MENU_TAKE_ITEM]       = {COMPOUND_STRING("TAKE"),            CursorCb_TakeItem},
-    [MENU_MOVE_ITEM]       = {COMPOUND_STRING("MOVE"),            CursorCb_MoveItem},
-    [MENU_MAIL]            = {COMPOUND_STRING("MAIL"),            CursorCb_Mail},
-    [MENU_TAKE_MAIL]       = {COMPOUND_STRING("TAKE"),            CursorCb_TakeMail},
-    [MENU_READ]            = {COMPOUND_STRING("READ"),            CursorCb_Read},
+    [MENU_TAKE_ITEM]       = {sText_Take,                         CursorCb_TakeItem},
+    [MENU_MOVE_ITEM]       = {sText_Move,                         CursorCb_MoveItem},
+    [MENU_MAIL]            = {sText_Mail,                         CursorCb_Mail},
+    [MENU_TAKE_MAIL]       = {sText_Take2,                        CursorCb_TakeMail},
+    [MENU_READ]            = {sText_Read,                         CursorCb_Read},
     [MENU_CANCEL2]         = {gText_Cancel2,                      CursorCb_Cancel2},
-    [MENU_SHIFT]           = {COMPOUND_STRING("SHIFT"),           CursorCb_SendMon},
-    [MENU_SEND_OUT]        = {COMPOUND_STRING("SEND OUT"),        CursorCb_SendMon},
-    [MENU_ENTER]           = {COMPOUND_STRING("ENTER"),           CursorCb_Enter},
-    [MENU_NO_ENTRY]        = {COMPOUND_STRING("NO ENTRY"),        CursorCb_NoEntry},
-    [MENU_STORE]           = {COMPOUND_STRING("STORE"),           CursorCb_Store},
+    [MENU_SHIFT]           = {sText_Shift,                        CursorCb_SendMon},
+    [MENU_SEND_OUT]        = {sText_SendOut,                      CursorCb_SendMon},
+    [MENU_ENTER]           = {sText_Enter,                        CursorCb_Enter},
+    [MENU_NO_ENTRY]        = {sText_NoEntry,                      CursorCb_NoEntry},
+    [MENU_STORE]           = {sText_Store,                        CursorCb_Store},
     [MENU_REGISTER]        = {gText_Register,                     CursorCb_Register},
     [MENU_TRADE1]          = {sText_Trade4,                       CursorCb_Trade1},
     [MENU_TRADE2]          = {sText_Trade4,                       CursorCb_Trade2},

@@ -33,6 +33,7 @@
 #include "constants/songs.h"
 #include "constants/rgb.h"
 
+
 #define MAX_MENU_ITEMS 9
 #define MENU_MIDPOINT (MAX_MENU_ITEMS / 2)
 
@@ -130,7 +131,11 @@ static void ReturnToPokeblockCaseOnField(void);
 static void CreateTossPokeblockYesNoMenu(u8);
 static void TossPokeblock(u8);
 
+#if TEXT_DECAP
+static const u8 sText_StowCase[] = _("Stow Case.");
+#else
 static const u8 sText_StowCase[] = _("Stow CASE.");
+#endif
 static const u8 sText_LvVar1[] = _("{LV}{STR_VAR_1}");
 static const u8 sText_ThrowAwayVar1[] = _("Throw away this\n{STR_VAR_1}?");
 static const u8 sText_Var1ThrownAway[] = _("The {STR_VAR_1}\nwas thrown away.");
@@ -202,6 +207,22 @@ static const struct BgTemplate sBgTemplatesForPokeblockMenu[] =
 const u8 *const gPokeblockNames[] =
 {
     [PBLOCK_CLR_NONE]      = NULL,
+#if TEXT_DECAP
+    [PBLOCK_CLR_RED]       = COMPOUND_STRING("Red {POKEBLOCK}"),
+    [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("Blue {POKEBLOCK}"),
+    [PBLOCK_CLR_PINK]      = COMPOUND_STRING("Pink {POKEBLOCK}"),
+    [PBLOCK_CLR_GREEN]     = COMPOUND_STRING("Green {POKEBLOCK}"),
+    [PBLOCK_CLR_YELLOW]    = COMPOUND_STRING("Yellow {POKEBLOCK}"),
+    [PBLOCK_CLR_PURPLE]    = COMPOUND_STRING("Purple {POKEBLOCK}"),
+    [PBLOCK_CLR_INDIGO]    = COMPOUND_STRING("Indigo {POKEBLOCK}"),
+    [PBLOCK_CLR_BROWN]     = COMPOUND_STRING("Brown {POKEBLOCK}"),
+    [PBLOCK_CLR_LITE_BLUE] = COMPOUND_STRING("Light Blue {POKEBLOCK}"),
+    [PBLOCK_CLR_OLIVE]     = COMPOUND_STRING("Olive {POKEBLOCK}"),
+    [PBLOCK_CLR_GRAY]      = COMPOUND_STRING("Gray {POKEBLOCK}"),
+    [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("Black {POKEBLOCK}"),
+    [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("White {POKEBLOCK}"),
+    [PBLOCK_CLR_GOLD]      = COMPOUND_STRING("Gold {POKEBLOCK}")
+#else
     [PBLOCK_CLR_RED]       = COMPOUND_STRING("RED {POKEBLOCK}"),
     [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("BLUE {POKEBLOCK}"),
     [PBLOCK_CLR_PINK]      = COMPOUND_STRING("PINK {POKEBLOCK}"),
@@ -216,6 +237,7 @@ const u8 *const gPokeblockNames[] =
     [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("BLACK {POKEBLOCK}"),
     [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("WHITE {POKEBLOCK}"),
     [PBLOCK_CLR_GOLD]      = COMPOUND_STRING("GOLD {POKEBLOCK}")
+#endif
 };
 
 static const struct MenuAction sPokeblockMenuActions[] =

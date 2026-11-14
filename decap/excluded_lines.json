@@ -1,0 +1,11 @@
+{
+    "data/maps/SaffronCity_CopycatsHouse_2F_Frlg/scripts.inc": [102, 103],
+    "data/maps/CeladonCity_Condominiums_Roof_Frlg/scripts.inc": [9],
+    "data/maps/Route110_TrickHousePuzzle5/scripts.inc": [906, 907, 908, 909, 910, 913, 918, 923, 928, 929, 932, 933, 936, 937, 940, 943, 944, 945, 946, 949, 954, 959, 964, 965, 966, 969, 974, 979, 984, 985, 986, 989, 994, 999, 1004, 1005, 1006, 1007, 1010, 1015, 1020],
+    "data/maps/Route110_TrickHouseEntrance/scripts.inc": [798, 799, 800, 801, 802, 805, 808, 809],
+    "data/maps/AbandonedShip_Corridors_B1F/scripts.inc": [76],
+    "data/scripts/gift_trainer.inc": [32, 33],
+    "data/scripts/follower.inc": [8],
+    "data/text/save.inc": [17],
+    "data/text/match_call.inc": [2929, 2936]
+}

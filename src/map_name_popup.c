@@ -315,6 +315,16 @@ static const u8 sRegionMapSectionId_To_PopUpThemeIdMapping_BW[] =
     [MAPSEC_TRAINER_HILL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
 };
 
+#if TEXT_DECAP
+static const u8 sText_PyramidFloor1[] = _("Pyramid Floor 1");
+static const u8 sText_PyramidFloor2[] = _("Pyramid Floor 2");
+static const u8 sText_PyramidFloor3[] = _("Pyramid Floor 3");
+static const u8 sText_PyramidFloor4[] = _("Pyramid Floor 4");
+static const u8 sText_PyramidFloor5[] = _("Pyramid Floor 5");
+static const u8 sText_PyramidFloor6[] = _("Pyramid Floor 6");
+static const u8 sText_PyramidFloor7[] = _("Pyramid Floor 7");
+static const u8 sText_Pyramid[] = _("Pyramid");
+#else
 static const u8 sText_PyramidFloor1[] = _("PYRAMID FLOOR 1");
 static const u8 sText_PyramidFloor2[] = _("PYRAMID FLOOR 2");
 static const u8 sText_PyramidFloor3[] = _("PYRAMID FLOOR 3");
@@ -323,6 +333,7 @@ static const u8 sText_PyramidFloor5[] = _("PYRAMID FLOOR 5");
 static const u8 sText_PyramidFloor6[] = _("PYRAMID FLOOR 6");
 static const u8 sText_PyramidFloor7[] = _("PYRAMID FLOOR 7");
 static const u8 sText_Pyramid[] = _("PYRAMID");
+#endif // TEXT_DECAP
 
 static const u8 *const sBattlePyramid_MapHeaderStrings[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {
@@ -563,7 +574,12 @@ static bool32 IsCeladonDeptStore(const struct MapHeader *mapHeader)
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
     if (IsCeladonDeptStore(mapHeader))
-        StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
+    {
+        if (TEXT_DECAP)
+            StringCopy(dest, COMPOUND_STRING("Celadon Dept."));
+        else
+            StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
+    }
     else
         GetMapName(dest, mapHeader->regionMapSectionId, 0);
     if (mapHeader->floorNumber == 0)

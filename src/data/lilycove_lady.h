@@ -39,35 +39,55 @@ static const struct LilycoveContestLadyValues sContestLadyValues[] =
     [CONTEST_CATEGORY_COOL] = {
         .monGfxId = OBJ_EVENT_GFX_ZIGZAGOON_1,
         .monSpecies = SPECIES_ZIGZAGOON,
+#if TEXT_DECAP
+        .monName = COMPOUND_STRING("Handsome"),
+#else
         .monName = COMPOUND_STRING("HANDSOME"),
+#endif
         .categoryName = COMPOUND_STRING("coolness"),
         .contestName = gText_CoolnessContest,
     },
     [CONTEST_CATEGORY_BEAUTY] = {
         .monGfxId = OBJ_EVENT_GFX_SKITTY,
         .monSpecies = SPECIES_SKITTY,
+#if TEXT_DECAP
+        .monName = COMPOUND_STRING("Vinny"),
+#else
         .monName = COMPOUND_STRING("VINNY"),
+#endif        
         .categoryName = COMPOUND_STRING("beauty"),
         .contestName = gText_BeautyContest,
     },
     [CONTEST_CATEGORY_CUTE] = {
         .monGfxId = OBJ_EVENT_GFX_POOCHYENA,
         .monSpecies = SPECIES_POOCHYENA,
+#if TEXT_DECAP
+        .monName = COMPOUND_STRING("Moreme"),
+#else
         .monName = COMPOUND_STRING("MOREME"),
+#endif
         .categoryName = COMPOUND_STRING("cuteness"),
         .contestName = gText_CutenessContest,
     },
     [CONTEST_CATEGORY_SMART] = {
         .monGfxId = OBJ_EVENT_GFX_KECLEON,
         .monSpecies = SPECIES_KECLEON,
+#if TEXT_DECAP
+        .monName = COMPOUND_STRING("IronHard"),
+#else
         .monName = COMPOUND_STRING("IRONHARD"),
+#endif
         .categoryName = COMPOUND_STRING("smartness"),
         .contestName = gText_SmartnessContest,
     },
     [CONTEST_CATEGORY_TOUGH] = {
         .monGfxId = OBJ_EVENT_GFX_PIKACHU,
         .monSpecies = SPECIES_PIKACHU,
+#if TEXT_DECAP
+        .monName = COMPOUND_STRING("Muscle"),
+#else
         .monName = COMPOUND_STRING("MUSCLE"),
+#endif        
         .categoryName = COMPOUND_STRING("toughness"),
         .contestName = gText_ToughnessContest,
     },
