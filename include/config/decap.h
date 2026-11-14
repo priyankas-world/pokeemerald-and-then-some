@@ -3,7 +3,7 @@
 #ifndef GUARD_CONFIG_MISC_H
 #define GUARD_CONFIG_MISC_H
 
-#define TEXT_DECAP TRUE // All uppercase text will be shown with proper capitalization
+#define TEXT_DECAP FALSE // All uppercase text will be shown with proper capitalization
                          // after running `python3 decap/text_decap.py` from the root directory,
                          // which also sets this flag to TRUE if it is currently false.
                          // If using the HGSS Pokedex, its decap flag can be toggled at

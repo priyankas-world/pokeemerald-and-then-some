@@ -83,6 +83,7 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "config/misc_prefs.h"
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -194,6 +195,7 @@ static bool8 MapLdr_Credits(void);
 static void CameraCB_CreditsPan(struct CameraObject *camera);
 static void Task_OvwldCredits_FadeOut(u8 taskId);
 static void Task_OvwldCredits_WaitFade(u8 taskId);
+static void SetRunningShoes(void);
 
 static void *sUnusedOverworldCallback;
 static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
@@ -1924,6 +1926,16 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
+static void SetRunningShoes(void)
+{
+    if (ENABLE_RUNNING_SHOES_FRLG)
+    {
+        FlagSet(FLAG_SYS_B_DASH);
+        FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+    }
+}
+
+
 void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1934,6 +1946,8 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
+    if (IS_FRLG)
+        SetRunningShoes();
     if (IS_FRLG)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else

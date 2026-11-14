@@ -51,7 +51,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
-#include "config/misc_prefs.h"
+
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -115,11 +115,6 @@ static void ClearPokedexFlags(void)
     memset(&gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
 }
 
-static void SetRunningShoes(void)
-{
-    if (ENABLE_RUNNING_SHOES_FRLG)
-        FlagSet(FLAG_SYS_B_DASH);
-}
 
 void ClearAllContestWinnerPics(void)
 {
@@ -225,7 +220,6 @@ void NewGameInitData(void)
         RunScriptImmediately(EventScript_ResetAllMapFlags);
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
-        SetRunningShoes();
 #endif
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();

@@ -1,3 +1,23 @@
+# About `pokeemerald-and-then-some
+
+This is a fork of a [fork](https://github.com/friend-safari) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because they only allow human contributions, and I intend to do the same. This branch has mostly optional features that can be toggled on or off, and a few fixes for Fire Red and Leaf Green.
+
+## Features in this branch
+- Text Decap Script: for more info and how to run, check out the [README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
+- Fire Red and Leaf Green background music now plays on the start screen and during trainer encounters (previously, Ruby/Sapphire/Emerald music was played)
+- Window menu frames from Fire Red and Leaf Green - there are now 28 frames to choose from
+- Roaming Johto legendary spawns in the Fire Red/Leaf Green post game (Entei if player chose Bulbasaur, Raikou if player chose Squirtle, Suicune if player chose Charmander, just like the originals)
+- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/misc_prefs.h`)
+- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/misc_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
+- A flag to skip Professor Oak's text during the first battle against the rival
+- Replaced remaining instances of "Item Finder" text with updated "Dowsing Machine" 
+- Koga's daughter is correctly named Janine in the Fame Checker (how did that make it into the original games?)
+- Changed "loto" to "lotto" because I'm pretty sure it's "lotto" (as in lottery ticket)
+- Changed "Winstrate's House" to "Winstrates' House" ...because the family lives there, not just one
+- Fixed the French spoken by one of the sailors on the S.S. Anne; he now refers to the female player as "ma petite" (feminine) instead of "mon petit" (masculine)
+- A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases, which I discovered when I was poking around the code
+
+
 # About `pokeemerald-expansion`
 
 <!--
