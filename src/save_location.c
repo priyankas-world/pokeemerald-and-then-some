@@ -1,6 +1,6 @@
 #include "global.h"
 #include "save_location.h"
-#include "misc.h"
+#include "config/misc_prefs.h"
 
 #define LIST_END 0xFFFF
 
@@ -130,7 +130,7 @@ void SetUnlockedPokedexFlags(void)
         gSaveBlock2Ptr->gcnLinkFlags |= (1 << 0);
         gSaveBlock2Ptr->gcnLinkFlags |= (1 << 4);
         gSaveBlock2Ptr->gcnLinkFlags |= (1 << 5);
-        if (DISABLE_FRLG_LINK_LOCK == TRUE)
+        if (DISABLE_FRLG_LINK_LOCK)
         {
             gSaveBlock2Ptr->gcnLinkFlags |= (1 << 1);
             gSaveBlock2Ptr->gcnLinkFlags |= (1 << 2);
