@@ -69,7 +69,6 @@ static void PrintAppearanceMenuHeader(void);
 static void DrawAppearanceMenuBg(void);
 static void LoadAppearanceMenuItemNames(void);
 static void UpdateSettingSelectionDisplay(u16 selection);
-static void DisplayPlayerIcon(u8 skinTone, u8 hairColor);
 
 // Data Definitions
 static const struct WindowTemplate sAppearanceMenuWinTemplates[] =
@@ -161,7 +160,28 @@ static const u8 *const sHairColorOptions[HAIR_COLOR_COUNT] =
     gText_HairColorBlackthorn,
     gText_HairColorNewBark,
     gText_HairColorMahogany,
-    gText_HairColorDefault,
+    gText_HairColorLittleRoot,
+    gText_HairColorAshBrown,
+    gText_HairColorGoldenrod,
+    gText_HairColorEcruteak,
+    gText_HairColorAshBlonde,
+    gText_HairColorSaffron,
+    gText_HairColorVermilion,
+    gText_HairColorCerulean,
+    gText_HairColorFuchsia,
+    gText_HairColorViridian,
+    gText_HairColorLavender,
+    gText_HairColorCinnabar,
+    gText_HairColorCeladon
+};
+
+static const u8 *const sHairColorOptionsFrlg[HAIR_COLOR_COUNT] =
+{
+    gText_HairColorPewter,
+    gText_HairColorBlackthorn,
+    gText_HairColorNewBark,
+    gText_HairColorMahogany,
+    gText_HairColorPallet,
     gText_HairColorAshBrown,
     gText_HairColorGoldenrod,
     gText_HairColorEcruteak,
@@ -391,7 +411,6 @@ static void Task_AppearanceMenu(u8 taskId)
             break;
         case 3:
             UpdateSettingSelectionDisplay(sAppearanceMenuPtr->cursorPos);
-            DisplayPlayerIcon(sAppearanceMenuPtr->option[MENUITEM_SKINTONE], sAppearanceMenuPtr->option[MENUITEM_HAIRCOLOR]);
             break;
         case 4:
             DisplayAppearanceMenuString(sAppearanceMenuPtr->cursorPos);
@@ -462,23 +481,6 @@ static u8 AppearanceMenu_ProcessInput(void)
     }
 }
 
-static void DisplayPlayerIcon(u8 skinTone, u8 hairColor)
-{
-    u16 playerGfxId;
-    u16 playerClothesGfxId;
-
-    playerGfxId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gSaveBlock2Ptr->playerGender);
-    playerClothesGfxId = GetPlayerAvatarClothesGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gSaveBlock2Ptr->playerGender);
-    spriteId = CreateObjectGraphicsSprite(playerGfxId, SpriteCallbackDummy, 56, 37, 0);
-    clothesSpriteId = CreateObjectGraphicsSprite(playerClothesGfxId, SpriteCallbackDummy, 56, 37, 0);
-    gSprites[spriteId].oam.priority = 3;
-    gSprites[clothesSpriteId].oam.priority = 3;
-    gSprites[spriteId].oam.paletteNum = *GetPlayerSkinHairPalette(gSaveBlock2Ptr->playerGender);
-    gSprites[clothesSpriteId].oam.paletteNum = *GetPlayerClothesPalette(gSaveBlock2Ptr->playerGender);
-    StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
-    StartSpriteAnim(&gSprites[clothesSpriteId], ANIM_STD_GO_SOUTH);
-}
-
 static void DisplayAppearanceMenuString(u8 selection)
 {
     u8 dst[3];
@@ -487,7 +489,7 @@ static void DisplayAppearanceMenuString(u8 selection)
     memcpy(dst, sAppearanceMenuTextColor, 3);
     x = 0x72;
     y = ((GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) - 1) * selection) + 2;
-    FillWindowPixelRect(1, 1, x, y, 0x60, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT));
+    FillWindowPixelRect(1, 1, x, y, 0x64, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT));
 
     switch (selection)
     {
@@ -495,7 +497,10 @@ static void DisplayAppearanceMenuString(u8 selection)
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sSkinToneOptions[sAppearanceMenuPtr->option[selection]]);
         break;
     case MENUITEM_HAIRCOLOR:
-        AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptions[sAppearanceMenuPtr->option[selection]]);
+        if (IS_FRLG)
+            AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptionsFrlg[sAppearanceMenuPtr->option[selection]]);
+        else
+            AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptions[sAppearanceMenuPtr->option[selection]]);
         break;
     case MENUITEM_OUTFIT:
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sOutfits[sAppearanceMenuPtr->option[selection]]);

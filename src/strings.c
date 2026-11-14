@@ -1177,6 +1177,44 @@ const u8 gText_Earthbadge[] = _("Earth Badge");
 const u8 gText_OakImportantToGetToKnowPokemonThroughly[] = _("Oak: It's important to get to know\nyour Pokémon thoroughly.\p");
 const u8 gText_OakThisIsListOfPokemon[] = _("This is a list of your Pokémon,\n{PLAYER}.\pOpen this to check the skills\nand moves of your Pokémon.\pYou also choose Pokémon here if\nyou want to use an item on one.{PAUSE_UNTIL_PRESS}");
 
+// appearance menu text
+const u8 gText_Appearance[] = _("Style");
+const u8 gText_SkinTone[] = _("Skin Tone");
+const u8 gText_HairColor[] = _("Hair Color");
+const u8 gText_Outfit[] = _("Outfit");
+const u8 gText_OptionMenuCancel[] = _("Cancel");
+ALIGNED(4) const u8 gText_PickSwitchCancel[] = _("{DPAD_UPDOWN}Pick {DPAD_LEFTRIGHT}Switch {A_BUTTON}{B_BUTTON}Cancel");
+
+const u8 gText_SkinToneLight[] = _("Light");
+const u8 gText_SkinToneLightMedium[] = _("Light-Medium");
+const u8 gText_SkinToneMedium[] = _("Medium");
+const u8 gText_SkinToneMediumDeep[] = _("Medium-Deep");
+const u8 gText_SkinToneDeep[] = _("Deep");
+
+const u8 gText_HairColorPewter[] =     _("Pewter Black");
+const u8 gText_HairColorBlackthorn[] = _("Blackthorn Black");
+const u8 gText_HairColorNewBark[] =    _("New Bark Brown");
+const u8 gText_HairColorPallet[] =     _("Pallet Brown");
+const u8 gText_HairColorLittleroot[] = _("Littleroot Brown");
+const u8 gText_HairColorDefault[] =    _("Default");
+const u8 gText_HairColorGoldenrod[] =  _("Goldenrod Blonde");
+const u8 gText_HairColorEcruteak[] =   _("Ecruteak Blonde");
+const u8 gText_HairColorSaffron[] =    _("Saffron Ginger");
+const u8 gText_HairColorVermilion[] =  _("Vermilion Auburn");
+const u8 gText_HairColorAshBlonde[] =  _("Ash Blonde");
+const u8 gText_HairColorAshBrown[] =   _("Ash Brown");
+const u8 gText_HairColorMahogany[] =   _("Mahogany Brown");
+const u8 gText_HairColorCerulean[] =   _("Cerulean");
+const u8 gText_HairColorFuchsia[] =    _("Fuschia");
+const u8 gText_HairColorViridian[] =   _("Viridian");
+const u8 gText_HairColorLavender[] =   _("Lavender");
+const u8 gText_HairColorCinnabar[] =   _("Cinnabar");
+const u8 gText_HairColorCeladon[] =    _("Celadon");
+
+const u8 gText_Outfit1[] = _("Outfit 1");
+const u8 gText_Outfit2[] = _("Outfit 2");
+const u8 gText_Outfit3[] = _("Outfit 3");
+
 #else
 const u8 gText_ExpandedPlaceholder_Sapphire[] = _("SAPPHIRE");
 const u8 gText_ExpandedPlaceholder_Ruby[] = _("RUBY");
@@ -1620,10 +1658,6 @@ const u8 gText_DexNational[] = _("NATIONAL");
 const u8 gText_PokedexDiploma[] = _("PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK");
 const u8 gText_Hoenn[] = _("HOENN");
 const u8 gText_Kanto[] = _("KANTO");
-const u8 gText_XWillBeSentToY[] = _("{STR_VAR_2} will be\nsent to {STR_VAR_1}.");
-const u8 gText_ByeByeVar1[] = _("Bye-bye, {STR_VAR_2}!");
-const u8 gText_XSentOverY[] = _("{STR_VAR_1} sent over {STR_VAR_3}.");
-const u8 gText_TakeGoodCareOfX[] = _("Take good care of {STR_VAR_3}!");
 
 // appearance menu text
 const u8 gText_Appearance[] = _("STYLE");
@@ -1644,7 +1678,8 @@ const u8 gText_HairColorPewter[] =     _("PEWTER BLACK");
 const u8 gText_HairColorBlackthorn[] = _("BLACKTHORN BLACK");
 const u8 gText_HairColorNewBark[] =    _("NEW BARK BROWN");
 const u8 gText_HairColorPallet[] =     _("PALLET BROWN");
-const u8 gText_HairColorDefault[] =  ("DEFAULT");
+const u8 gText_HairColorPallet[] =     _("LITTLEROOT BROWN");
+const u8 gText_HairColorDefault[] =    _("DEFAULT");
 const u8 gText_HairColorGoldenrod[] =  _("GOLDENROD BLONDE");
 const u8 gText_HairColorEcruteak[] =   _("ECRUTEAK BLONDE");
 const u8 gText_HairColorSaffron[] =    _("SAFFRON GINGER");
