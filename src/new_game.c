@@ -100,7 +100,7 @@ static void InitPlayerTrainerId(void)
 static void SetDefaultAppearance(void)
 {
     gSaveBlock2Ptr->skinTone = SKIN_TONE_LIGHT;
-    gSaveBlock2Ptr->hairColor = HAIR_COLOR_PALLET_BROWN;
+    gSaveBlock2Ptr->hairColor = HAIR_COLOR_DEFAULT;
     gSaveBlock2Ptr->outfit = OUTFIT_1;
 }
 

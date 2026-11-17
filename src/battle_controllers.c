@@ -3086,7 +3086,7 @@ void BtlController_HandleIntroTrainerBallThrow(enum BattlerId battler, u16 tagTr
 {
     u8 taskId;
     enum BattleSide side = GetBattlerSide(battler);
-    bool8 hasClothesSprite = gBattleStruct->trainerClothesSpriteIds[battler] < MAX_SPRITES;
+    bool32 hasClothesSprite = gBattleStruct->trainerClothesSpriteIds[battler] < MAX_SPRITES;
 
     SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
     if (hasClothesSprite) SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattleStruct->trainerClothesSpriteIds[battler]]);
@@ -3226,7 +3226,6 @@ static void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite)
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
 }
 
-// TODO: figure out why this callback function is being used for other sprites
 static void SpriteCB_FreeClothesSprite(struct Sprite *sprite)
 {
     FreeSpriteOamMatrix(sprite);

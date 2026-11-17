@@ -3382,13 +3382,13 @@ u8 LoadPlayerHairSkinPalette(enum Gender gender)
     u16 tag;
     switch (gender)
     {
-        default:
-        case MALE:
-            tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED : OBJ_EVENT_PAL_TAG_BRENDAN;
-            break;
-        case FEMALE:
-            tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN : OBJ_EVENT_PAL_TAG_MAY;
-            break;
+    default:
+    case MALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED : OBJ_EVENT_PAL_TAG_BRENDAN;
+        break;
+    case FEMALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN : OBJ_EVENT_PAL_TAG_MAY;
+        break;
     }
 
     u8 paletteNum = IndexOfSpritePaletteTag(tag);
@@ -3403,13 +3403,13 @@ u8 LoadPlayerClothesPalette(enum Gender gender)
     u16 tag;
     switch (gender)
     {
-        default:
-        case MALE:
-            tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED_CLOTHES : OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES;
-            break;
-        case FEMALE:
-            tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLOTHES: OBJ_EVENT_PAL_TAG_MAY_CLOTHES;
-            break;
+    default:
+    case MALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED_CLOTHES : OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES;
+        break;
+    case FEMALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLOTHES: OBJ_EVENT_PAL_TAG_MAY_CLOTHES;
+        break;
     }
 
     u8 paletteNum = IndexOfSpritePaletteTag(tag);
@@ -3421,7 +3421,7 @@ u8 LoadPlayerClothesPalette(enum Gender gender)
 
 const u16 *GetClothesPaletteByGenderAndVersion(enum Gender gender, enum GameVersion version, u8 outfit)
 {
-    if (outfit >= OUTFIT_COUNT) outfit = 0;
+    if (outfit >= OUTFIT_COUNT) outfit = OUTFIT_1;
     return (version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN) ? 
         sPlayerFrlgOutfitPalettes[gender][outfit] : sPlayerOutfitPalettes[gender][outfit];
 
@@ -3503,41 +3503,50 @@ const u16 *GetPlayerSkinHairPalette(enum Gender gender)
 
 static const u16 *GetCurrentPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender)
 {
-    if (skinTone  >= SKIN_TONE_COUNT)  skinTone = SKIN_TONE_LIGHT;
-    if (hairColor >= HAIR_COLOR_COUNT) hairColor = HAIR_COLOR_PALLET_BROWN; // default hair color; text says littleroot brown in emerald.
+    if (skinTone  >= SKIN_TONE_COUNT)  
+        skinTone = SKIN_TONE_LIGHT;
+    if (hairColor >= HAIR_COLOR_COUNT) 
+        hairColor = HAIR_COLOR_DEFAULT; 
 
-    if (IS_FRLG) return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
+    if (IS_FRLG) 
+        return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
+    
     switch (gender)
     {
-        default:
-        case MALE:
-            return sBrendanSkinHairPalettes[skinTone][hairColor];
-        case FEMALE:
-            return sMaySkinHairPalettes[skinTone][hairColor];
+    default:
+    case MALE:
+        return sBrendanSkinHairPalettes[skinTone][hairColor];
+    case FEMALE:
+        return sMaySkinHairPalettes[skinTone][hairColor];
     }
 }
 
 const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender, enum GameVersion version)
 {
-    if (skinTone  >= SKIN_TONE_COUNT)  skinTone = SKIN_TONE_LIGHT;
-    if (hairColor >= HAIR_COLOR_COUNT) hairColor = HAIR_COLOR_PALLET_BROWN;
+    if (skinTone  >= SKIN_TONE_COUNT)  
+        skinTone = SKIN_TONE_LIGHT;
+    if (hairColor >= HAIR_COLOR_COUNT) 
+        hairColor = HAIR_COLOR_DEFAULT;
+
     switch (version)
     {
-        case VERSION_FIRE_RED:
-        case VERSION_LEAF_GREEN:
-            return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
-        case VERSION_RUBY:
-        case VERSION_SAPPHIRE:
-        case VERSION_EMERALD:
-        default:
-            return (gender == MALE) ? sBrendanSkinHairPalettes[skinTone][hairColor] : sMaySkinHairPalettes[skinTone][hairColor];            
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
+    case VERSION_RUBY:
+    case VERSION_SAPPHIRE:
+    case VERSION_EMERALD:
+    default:
+        return (gender == MALE) ? sBrendanSkinHairPalettes[skinTone][hairColor] : sMaySkinHairPalettes[skinTone][hairColor];            
     }
 }
 
 const u16 *GetPlayerClothesPalette(enum Gender gender)
 {
     u8 outfit = gSaveBlock2Ptr->outfit;
-    if (outfit >= OUTFIT_COUNT) outfit = 0;
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
+    
     return (IS_FRLG) ? sPlayerFrlgOutfitPalettes[gender][outfit] : sPlayerOutfitPalettes[gender][outfit];
 }
 

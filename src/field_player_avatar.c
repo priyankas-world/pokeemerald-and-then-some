@@ -412,6 +412,7 @@ void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 prevA
         clothesSprite->animNum = playerSprite->animNum;
         frameChanged = TRUE;
     }
+
     if (clothesSprite->animCmdIndex != playerSprite->animCmdIndex)
         frameChanged = TRUE;
 
@@ -1718,12 +1719,12 @@ u16 GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(enum Gender gender, e
 {
     switch (version)
     {
-        case VERSION_FIRE_RED:
-        case VERSION_LEAF_GREEN:
-            return (gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL_CLOTHES : OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES;
-        case VERSION_EMERALD:
-        default:
-            return (gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL_CLOTHES : OBJ_EVENT_GFX_MAY_NORMAL_CLOTHES;
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return (gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL_CLOTHES : OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES;
+    case VERSION_EMERALD:
+    default:
+        return (gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL_CLOTHES : OBJ_EVENT_GFX_MAY_NORMAL_CLOTHES;
     }
 }
 

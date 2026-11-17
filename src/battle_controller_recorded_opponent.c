@@ -273,7 +273,7 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
     s16 xPos;
     enum TrainerPicID trainerPicId;
     enum BattlerPosition position = GetBattlerPosition(battler);
-    bool8 isLinkPlayer = TRUE;
+    bool32 isLinkPlayer = TRUE;
     s32 linkBattlerId;
 
     if (TESTING)

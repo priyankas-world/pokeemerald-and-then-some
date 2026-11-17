@@ -1,8 +1,6 @@
 #include "global.h"
 #include "bg.h"
-#include "field_player_avatar.h"
 #include "field_screen_effect.h"
-#include "event_object_movement.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
@@ -147,60 +145,43 @@ static const u8 *const sAppearanceMenuItemsNames[MENUITEM_COUNT] =
 
 static const u8 *const sSkinToneOptions[SKIN_TONE_COUNT] =
 {
-    gText_SkinToneLight,
-    gText_SkinToneLightMedium,
-    gText_SkinToneMedium,
-    gText_SkinToneMediumDeep,
-    gText_SkinToneDeep
+    [SKIN_TONE_LIGHT]        = gText_SkinToneLight,
+    [SKIN_TONE_LIGHT_MEDIUM] = gText_SkinToneLightMedium,
+    [SKIN_TONE_MEDIUM]       = gText_SkinToneMedium,
+    [SKIN_TONE_MEDIUM_DEEP]  = gText_SkinToneMediumDeep,
+    [SKIN_TONE_DEEP]         = gText_SkinToneDeep
 };
 
 static const u8 *const sHairColorOptions[HAIR_COLOR_COUNT] =
 {
-    gText_HairColorPewter,
-    gText_HairColorBlackthorn,
-    gText_HairColorNewBark,
-    gText_HairColorMahogany,
-    gText_HairColorLittleRoot,
-    gText_HairColorAshBrown,
-    gText_HairColorGoldenrod,
-    gText_HairColorEcruteak,
-    gText_HairColorAshBlonde,
-    gText_HairColorSaffron,
-    gText_HairColorVermilion,
-    gText_HairColorCerulean,
-    gText_HairColorFuchsia,
-    gText_HairColorViridian,
-    gText_HairColorLavender,
-    gText_HairColorCinnabar,
-    gText_HairColorCeladon
+    [HAIR_COLOR_PEWTER_BLACK]     = gText_HairColorPewter,
+    [HAIR_COLOR_BLACKTHORN_BLACK] = gText_HairColorBlackthorn,
+    [HAIR_COLOR_NEW_BARK_BROWN]   = gText_HairColorNewBark,
+    [HAIR_COLOR_MAHOGANY_BROWN]   = gText_HairColorMahogany,
+#if IS_FRLG
+    [HAIR_COLOR_DEFAULT]          = gText_HairColorPallet,
+#else
+    [HAIR_COLOR_DEFAULT]          = gText_HairColorLittleRoot,
+#endif
+    [HAIR_COLOR_ASH_BROWN]        = gText_HairColorAshBrown,
+    [HAIR_COLOR_GOLDENROD_BLONDE] = gText_HairColorGoldenrod,
+    [HAIR_COLOR_ECRUTEAK_BLONDE]  = gText_HairColorEcruteak,
+    [HAIR_COLOR_ASH_BLONDE]       = gText_HairColorAshBlonde,
+    [HAIR_COLOR_SAFFRON_GINGER]   = gText_HairColorSaffron,
+    [HAIR_COLOR_VERMILION_AUBURN] = gText_HairColorVermilion,
+    [HAIR_COLOR_CERULEAN]         = gText_HairColorCerulean,
+    [HAIR_COLOR_FUCHSIA]          = gText_HairColorFuchsia,
+    [HAIR_COLOR_VIRIDIAN]         = gText_HairColorViridian,
+    [HAIR_COLOR_LAVENDER]         = gText_HairColorLavender,
+    [HAIR_COLOR_CINNABAR]         = gText_HairColorCinnabar,
+    [HAIR_COLOR_CELADON]          = gText_HairColorCeladon
 };
 
-static const u8 *const sHairColorOptionsFrlg[HAIR_COLOR_COUNT] =
+static const u8 *const sOutfits[OUTFIT_COUNT] =
 {
-    gText_HairColorPewter,
-    gText_HairColorBlackthorn,
-    gText_HairColorNewBark,
-    gText_HairColorMahogany,
-    gText_HairColorPallet,
-    gText_HairColorAshBrown,
-    gText_HairColorGoldenrod,
-    gText_HairColorEcruteak,
-    gText_HairColorAshBlonde,
-    gText_HairColorSaffron,
-    gText_HairColorVermilion,
-    gText_HairColorCerulean,
-    gText_HairColorFuchsia,
-    gText_HairColorViridian,
-    gText_HairColorLavender,
-    gText_HairColorCinnabar,
-    gText_HairColorCeladon
-};
-
-static const u8 *const sOutfits[] =
-{
-    gText_Outfit1,
-    gText_Outfit2,
-    gText_Outfit3
+    [OUTFIT_1] = gText_Outfit1,
+    [OUTFIT_2] = gText_Outfit2,
+    [OUTFIT_3] = gText_Outfit3
 };
 
 static const u16 sAppearanceMenuItemCounts[MENUITEM_COUNT] = {SKIN_TONE_COUNT, HAIR_COLOR_COUNT, OUTFIT_COUNT, 0};
@@ -497,10 +478,7 @@ static void DisplayAppearanceMenuString(u8 selection)
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sSkinToneOptions[sAppearanceMenuPtr->option[selection]]);
         break;
     case MENUITEM_HAIRCOLOR:
-        if (IS_FRLG)
-            AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptionsFrlg[sAppearanceMenuPtr->option[selection]]);
-        else
-            AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptions[sAppearanceMenuPtr->option[selection]]);
+        AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sHairColorOptions[sAppearanceMenuPtr->option[selection]]);
         break;
     case MENUITEM_OUTFIT:
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sOutfits[sAppearanceMenuPtr->option[selection]]);
@@ -527,7 +505,7 @@ static void CloseAndSaveAppearanceMenu(u8 taskId)
 static void PrintAppearanceMenuHeader(void)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_TEXT_APPEARANCE, FONT_NORMAL, gText_Appearance, 8, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_TEXT_APPEARANCE, FONT_NORMAL, gText_MenuAppearance, 8, 1, TEXT_SKIP_DRAW, NULL);
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
 }

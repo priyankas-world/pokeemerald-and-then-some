@@ -92,9 +92,7 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
     reflectionSprite->sIsStillReflection = stillReflection;
     LoadObjectReflectionPalette(objectEvent, reflectionSprite);
     if (objectEvent->isPlayer)
-    {
         CreateClothesReflectionSprite(stillReflection);
-    }
 
     if (!stillReflection)
         reflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
@@ -103,21 +101,22 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
 static void CreateClothesReflectionSprite(bool8 stillReflection)
 {
     struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
-        u8 clothesReflectionSpriteId = CreateCopySpriteAt(clothesSprite, clothesSprite->x, clothesSprite->y, 152);
-        struct Sprite *clothesReflectionSprite = &gSprites[clothesReflectionSpriteId];
-        clothesReflectionSprite->callback = UpdateClothesReflectionSprite;
-        clothesReflectionSprite->oam.priority = 3;
-        clothesReflectionSprite->usingSheet = TRUE;
-        clothesReflectionSprite->anims = gDummySpriteAnimTable;
-        StartSpriteAnim(clothesReflectionSprite, 0);
-        clothesReflectionSprite->affineAnims = gDummySpriteAffineAnimTable;
-        clothesReflectionSprite->affineAnimBeginning = TRUE;
-        clothesReflectionSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-        clothesReflectionSprite->subspriteTableNum = 0;
-        clothesReflectionSprite->sIsStillReflection = stillReflection;
-        if (!stillReflection)
-            clothesReflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-        LoadPlayerClothesReflectionPalette(clothesReflectionSprite);
+    u8 clothesReflectionSpriteId = CreateCopySpriteAt(clothesSprite, clothesSprite->x, clothesSprite->y, 152);
+    struct Sprite *clothesReflectionSprite = &gSprites[clothesReflectionSpriteId];
+    clothesReflectionSprite->callback = UpdateClothesReflectionSprite;
+    clothesReflectionSprite->oam.priority = 3;
+    clothesReflectionSprite->usingSheet = TRUE;
+    clothesReflectionSprite->anims = gDummySpriteAnimTable;
+    StartSpriteAnim(clothesReflectionSprite, 0);
+    clothesReflectionSprite->affineAnims = gDummySpriteAffineAnimTable;
+    clothesReflectionSprite->affineAnimBeginning = TRUE;
+    clothesReflectionSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    clothesReflectionSprite->subspriteTableNum = 0;
+    clothesReflectionSprite->sIsStillReflection = stillReflection;
+    if (!stillReflection)
+        clothesReflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        
+    LoadPlayerClothesReflectionPalette(clothesReflectionSprite);
 }
 
 static s16 GetReflectionVerticalOffset(struct ObjectEvent *objectEvent)
@@ -258,6 +257,7 @@ static void LoadRegularPlayerClothesReflectionPalette(struct Sprite *clothesRefl
         paletteNum = LoadSpritePalette(&filteredPal);
         UpdateSpritePaletteWithWeather(paletteNum, TRUE);
     }
+
     clothesReflectionSprite->oam.paletteNum = paletteNum;
     clothesReflectionSprite->oam.objMode = ST_OAM_OBJ_BLEND;
 }
@@ -357,9 +357,8 @@ static void UpdateClothesReflectionSprite(struct Sprite *reflectionSprite)
 
     // Only filter palette if not using the high bridge blue palette
     if (IndexOfSpritePaletteTag(HIGH_BRIDGE_PAL_TAG) != reflectionSprite->oam.paletteNum)
-    {
         LoadPlayerClothesReflectionPalette(reflectionSprite);
-    }
+    
     SetReflectionSpriteProperties(reflectionSprite, clothesSprite, playerObjEvent);
 }
 

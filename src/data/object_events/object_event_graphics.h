@@ -294,139 +294,219 @@ const u16 gObjectEventPal_May_Clothes_2[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPal_May_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/may_clothes_3.pal", ".gbapal");
 
 static const u16 *const sBrendanSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
-    [0] = { // skin a
-        gObjectEventPal_Brendan_6a,  gObjectEventPal_Brendan_5a,
-        gObjectEventPal_Brendan_4a,  gObjectEventPal_Brendan_11a,
-        gObjectEventPal_Brendan_1a,  gObjectEventPal_Brendan_10a,
-        gObjectEventPal_Brendan_2a,  gObjectEventPal_Brendan_3a,
-        gObjectEventPal_Brendan_9a,  gObjectEventPal_Brendan_7a,
-        gObjectEventPal_Brendan_8a,  gObjectEventPal_Brendan_12a,
-        gObjectEventPal_Brendan_13a, gObjectEventPal_Brendan_14a,
-        gObjectEventPal_Brendan_15a, gObjectEventPal_Brendan_16a,
-        gObjectEventPal_Brendan_17a,
+    [SKIN_TONE_LIGHT] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Brendan_6a,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Brendan_5a,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Brendan_4a,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Brendan_11a,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Brendan_1a,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Brendan_10a,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Brendan_2a,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Brendan_3a,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Brendan_9a,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Brendan_7a,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Brendan_8a,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Brendan_12a,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Brendan_13a,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Brendan_14a,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Brendan_15a,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Brendan_16a,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Brendan_17a
     },
-    [1] = { // skin b
-        gObjectEventPal_Brendan_6b,  gObjectEventPal_Brendan_5b,
-        gObjectEventPal_Brendan_4b,  gObjectEventPal_Brendan_11b,
-        gObjectEventPal_Brendan_1b,  gObjectEventPal_Brendan_10b,
-        gObjectEventPal_Brendan_2b,  gObjectEventPal_Brendan_3b,
-        gObjectEventPal_Brendan_9b,  gObjectEventPal_Brendan_7b,
-        gObjectEventPal_Brendan_8b,  gObjectEventPal_Brendan_12b,
-        gObjectEventPal_Brendan_13b, gObjectEventPal_Brendan_14b,
-        gObjectEventPal_Brendan_15b, gObjectEventPal_Brendan_16b,
-        gObjectEventPal_Brendan_17b,
+    [SKIN_TONE_LIGHT_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Brendan_6b,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Brendan_5b,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Brendan_4b,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Brendan_11b,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Brendan_1b,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Brendan_10b,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Brendan_2b,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Brendan_3b,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Brendan_9b,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Brendan_7b,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Brendan_8b,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Brendan_12b,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Brendan_13b,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Brendan_14b,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Brendan_15b,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Brendan_16b,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Brendan_17b
     },
-    [2] = { // skin c
-        gObjectEventPal_Brendan_6c,  gObjectEventPal_Brendan_5c,
-        gObjectEventPal_Brendan_4c,  gObjectEventPal_Brendan_11c,
-        gObjectEventPal_Brendan_1c,  gObjectEventPal_Brendan_10c,
-        gObjectEventPal_Brendan_2c,  gObjectEventPal_Brendan_3c,
-        gObjectEventPal_Brendan_9c,  gObjectEventPal_Brendan_7c,
-        gObjectEventPal_Brendan_8c,  gObjectEventPal_Brendan_12c,
-        gObjectEventPal_Brendan_13c, gObjectEventPal_Brendan_14c,
-        gObjectEventPal_Brendan_15c, gObjectEventPal_Brendan_16c,
-        gObjectEventPal_Brendan_17c,
+    [SKIN_TONE_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Brendan_6c,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Brendan_5c,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Brendan_4c,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Brendan_11c,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Brendan_1c,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Brendan_10c,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Brendan_2c,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Brendan_3c,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Brendan_9c,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Brendan_7c,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Brendan_8c,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Brendan_12c,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Brendan_13c,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Brendan_14c,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Brendan_15c,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Brendan_16c,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Brendan_17c
     },
-    [3] = { // skin d
-        gObjectEventPal_Brendan_6d,  gObjectEventPal_Brendan_5d,
-        gObjectEventPal_Brendan_4d,  gObjectEventPal_Brendan_11d,
-        gObjectEventPal_Brendan_1d,  gObjectEventPal_Brendan_10d,
-        gObjectEventPal_Brendan_2d,  gObjectEventPal_Brendan_3d,
-        gObjectEventPal_Brendan_9d,  gObjectEventPal_Brendan_7d,
-        gObjectEventPal_Brendan_8d,  gObjectEventPal_Brendan_12d,
-        gObjectEventPal_Brendan_13d, gObjectEventPal_Brendan_14d,
-        gObjectEventPal_Brendan_15d, gObjectEventPal_Brendan_16d,
-        gObjectEventPal_Brendan_17d,
+    [SKIN_TONE_MEDIUM_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Brendan_6d,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Brendan_5d,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Brendan_4d,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Brendan_11d,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Brendan_1d,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Brendan_10d,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Brendan_2d,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Brendan_3d,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Brendan_9d,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Brendan_7d,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Brendan_8d,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Brendan_12d,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Brendan_13d,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Brendan_14d,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Brendan_15d,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Brendan_16d,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Brendan_17d
     },
-    [4] = { // skin e
-        gObjectEventPal_Brendan_6e,  gObjectEventPal_Brendan_5e,
-        gObjectEventPal_Brendan_4e,  gObjectEventPal_Brendan_11e,
-        gObjectEventPal_Brendan_1e,  gObjectEventPal_Brendan_10e,
-        gObjectEventPal_Brendan_2e,  gObjectEventPal_Brendan_3e,
-        gObjectEventPal_Brendan_9e,  gObjectEventPal_Brendan_7e,
-        gObjectEventPal_Brendan_8e,  gObjectEventPal_Brendan_12e,
-        gObjectEventPal_Brendan_13e, gObjectEventPal_Brendan_14e,
-        gObjectEventPal_Brendan_15e, gObjectEventPal_Brendan_16e,
-        gObjectEventPal_Brendan_17e,
+    [SKIN_TONE_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Brendan_6e,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Brendan_5e,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Brendan_4e,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Brendan_11e,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Brendan_1e,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Brendan_10e,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Brendan_2e,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Brendan_3e,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Brendan_9e,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Brendan_7e,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Brendan_8e,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Brendan_12e,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Brendan_13e,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Brendan_14e,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Brendan_15e,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Brendan_16e,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Brendan_17e
     }
 };
 
 static const u16 *const sMaySkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
-    [0] = { // skin a
-        gObjectEventPal_May_6a,  gObjectEventPal_May_5a,
-        gObjectEventPal_May_4a,  gObjectEventPal_May_11a,
-        gObjectEventPal_May_1a,  gObjectEventPal_May_10a,
-        gObjectEventPal_May_2a,  gObjectEventPal_May_3a,
-        gObjectEventPal_May_9a,  gObjectEventPal_May_7a,
-        gObjectEventPal_May_8a,  gObjectEventPal_May_12a,
-        gObjectEventPal_May_13a, gObjectEventPal_May_14a,
-        gObjectEventPal_May_15a, gObjectEventPal_May_16a,
-        gObjectEventPal_May_17a,
+    [SKIN_TONE_LIGHT] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_May_6a,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_May_5a,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_May_4a,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_May_11a,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_May_1a,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_May_10a,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_May_2a,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_May_3a,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_May_9a,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_May_7a,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_May_8a,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_May_12a,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_May_13a,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_May_14a,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_May_15a,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_May_16a,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_May_17a
     },
-    [1] = { // skin b
-        gObjectEventPal_May_6b,  gObjectEventPal_May_5b,
-        gObjectEventPal_May_4b,  gObjectEventPal_May_11b,
-        gObjectEventPal_May_1b,  gObjectEventPal_May_10b,
-        gObjectEventPal_May_2b,  gObjectEventPal_May_3b,
-        gObjectEventPal_May_9b,  gObjectEventPal_May_7b,
-        gObjectEventPal_May_8b,  gObjectEventPal_May_12b,
-        gObjectEventPal_May_13b, gObjectEventPal_May_14b,
-        gObjectEventPal_May_15b, gObjectEventPal_May_16b,
-        gObjectEventPal_May_17b,
+    [SKIN_TONE_LIGHT_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_May_6b,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_May_5b,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_May_4b,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_May_11b,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_May_1b,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_May_10b,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_May_2b,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_May_3b,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_May_9b,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_May_7b,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_May_8b,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_May_12b,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_May_13b,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_May_14b,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_May_15b,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_May_16b,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_May_17b
     },
-    [2] = { // skin c
-        gObjectEventPal_May_6c,  gObjectEventPal_May_5c,
-        gObjectEventPal_May_4c,  gObjectEventPal_May_11c,
-        gObjectEventPal_May_1c,  gObjectEventPal_May_10c,
-        gObjectEventPal_May_2c,  gObjectEventPal_May_3c,
-        gObjectEventPal_May_9c,  gObjectEventPal_May_7c,
-        gObjectEventPal_May_8c,  gObjectEventPal_May_12c,
-        gObjectEventPal_May_13c, gObjectEventPal_May_14c,
-        gObjectEventPal_May_15c, gObjectEventPal_May_16c,
-        gObjectEventPal_May_17c,
+    [SKIN_TONE_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_May_6c,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_May_5c,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_May_4c,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_May_11c,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_May_1c,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_May_10c,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_May_2c,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_May_3c,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_May_9c,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_May_7c,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_May_8c,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_May_12c,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_May_13c,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_May_14c,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_May_15c,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_May_16c,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_May_17c
     },
-    [3] = { // skin d
-        gObjectEventPal_May_6d,  gObjectEventPal_May_5d,
-        gObjectEventPal_May_4d,  gObjectEventPal_May_11d,
-        gObjectEventPal_May_1d,  gObjectEventPal_May_10d,
-        gObjectEventPal_May_2d,  gObjectEventPal_May_3d,
-        gObjectEventPal_May_9d,  gObjectEventPal_May_7d,
-        gObjectEventPal_May_8d,  gObjectEventPal_May_12d,
-        gObjectEventPal_May_13d, gObjectEventPal_May_14d,
-        gObjectEventPal_May_15d, gObjectEventPal_May_16d,
-        gObjectEventPal_May_17d,
+    [SKIN_TONE_MEDIUM_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_May_6d,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_May_5d,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_May_4d,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_May_11d,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_May_1d,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_May_10d,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_May_2d,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_May_3d,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_May_9d,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_May_7d,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_May_8d,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_May_12d,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_May_13d,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_May_14d,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_May_15d,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_May_16d,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_May_17d
     },
-    [4] = { // skin e
-        gObjectEventPal_May_6e,  gObjectEventPal_May_5e,
-        gObjectEventPal_May_4e,  gObjectEventPal_May_11e,
-        gObjectEventPal_May_1e,  gObjectEventPal_May_10e,
-        gObjectEventPal_May_2e,  gObjectEventPal_May_3e,
-        gObjectEventPal_May_9e,  gObjectEventPal_May_7e,
-        gObjectEventPal_May_8e,  gObjectEventPal_May_12e,
-        gObjectEventPal_May_13e, gObjectEventPal_May_14e,
-        gObjectEventPal_May_15e, gObjectEventPal_May_16e,
-        gObjectEventPal_May_17e,
+    [SKIN_TONE_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_May_6e,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_May_5e,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_May_4e,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_May_11e,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_May_1e,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_May_10e,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_May_2e,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_May_3e,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_May_9e,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_May_7e,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_May_8e,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_May_12e,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_May_13e,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_May_14e,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_May_15e,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_May_16e,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_May_17e
     }
 };
 
 static const u16 *const sPlayerUnderwaterPalettes[SKIN_TONE_COUNT] = {
-    gObjectEventPal_PlayerUnderwater_A,
-    gObjectEventPal_PlayerUnderwater_B,
-    gObjectEventPal_PlayerUnderwater_C,
-    gObjectEventPal_PlayerUnderwater_D,
-    gObjectEventPal_PlayerUnderwater_E
+    [SKIN_TONE_LIGHT]        = gObjectEventPal_PlayerUnderwater_A,
+    [SKIN_TONE_LIGHT_MEDIUM] = gObjectEventPal_PlayerUnderwater_B,
+    [SKIN_TONE_MEDIUM]       = gObjectEventPal_PlayerUnderwater_C,
+    [SKIN_TONE_MEDIUM_DEEP]  = gObjectEventPal_PlayerUnderwater_D,
+    [SKIN_TONE_DEEP]         = gObjectEventPal_PlayerUnderwater_E
 };
 
 static const u16 *const sPlayerOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT] = {
     [MALE] = {
-        gObjectEventPal_Brendan_Clothes_Default,
-        gObjectEventPal_Brendan_Clothes_2,
-        gObjectEventPal_Brendan_Clothes_3
+        [OUTFIT_1] = gObjectEventPal_Brendan_Clothes_Default,
+        [OUTFIT_2] = gObjectEventPal_Brendan_Clothes_2,
+        [OUTFIT_3] = gObjectEventPal_Brendan_Clothes_3
     },
     [FEMALE] = {
-        gObjectEventPal_May_Clothes_Default,
-        gObjectEventPal_May_Clothes_2,
-        gObjectEventPal_May_Clothes_3
+        [OUTFIT_1] = gObjectEventPal_May_Clothes_Default,
+        [OUTFIT_2] = gObjectEventPal_May_Clothes_2,
+        [OUTFIT_3] = gObjectEventPal_May_Clothes_3
     }
 };
 
@@ -933,84 +1013,125 @@ const u16 gObjectEventPal_Leaf_Clothes_2[] = INCGFX_U16("graphics/object_events/
 const u16 gObjectEventPal_Leaf_Clothes_3[] = INCGFX_U16("graphics/object_events/palettes/leaf_clothes_3.pal", ".gbapal");
 
 static const u16 *const sPlayerFrlgSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
-    [0] = { // skin a
-        gObjectEventPal_Player_Frlg_6a,  gObjectEventPal_Player_Frlg_5a,
-        gObjectEventPal_Player_Frlg_4a,  gObjectEventPal_Player_Frlg_11a,
-        gObjectEventPal_Player_Frlg_1a,  gObjectEventPal_Player_Frlg_10a,
-        gObjectEventPal_Player_Frlg_2a,  gObjectEventPal_Player_Frlg_3a,
-        gObjectEventPal_Player_Frlg_9a,  gObjectEventPal_Player_Frlg_7a,
-        gObjectEventPal_Player_Frlg_8a,  gObjectEventPal_Player_Frlg_12a,
-        gObjectEventPal_Player_Frlg_13a, gObjectEventPal_Player_Frlg_14a,
-        gObjectEventPal_Player_Frlg_15a, gObjectEventPal_Player_Frlg_16a,
-        gObjectEventPal_Player_Frlg_17a,
+    [SKIN_TONE_LIGHT] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Player_Frlg_6a,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Player_Frlg_5a,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Player_Frlg_4a,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Player_Frlg_11a,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Player_Frlg_1a,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Player_Frlg_10a,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Player_Frlg_2a,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Player_Frlg_3a,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Player_Frlg_9a,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Player_Frlg_7a,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Player_Frlg_8a,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Player_Frlg_12a,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Player_Frlg_13a,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Player_Frlg_14a,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Player_Frlg_15a,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Player_Frlg_16a,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Player_Frlg_17a
     },
-    [1] = { // skin b
-        gObjectEventPal_Player_Frlg_6b,  gObjectEventPal_Player_Frlg_5b,
-        gObjectEventPal_Player_Frlg_4b,  gObjectEventPal_Player_Frlg_11b,
-        gObjectEventPal_Player_Frlg_1b,  gObjectEventPal_Player_Frlg_10b,
-        gObjectEventPal_Player_Frlg_2b,  gObjectEventPal_Player_Frlg_3b,
-        gObjectEventPal_Player_Frlg_9b,  gObjectEventPal_Player_Frlg_7b,
-        gObjectEventPal_Player_Frlg_8b,  gObjectEventPal_Player_Frlg_12b,
-        gObjectEventPal_Player_Frlg_13b, gObjectEventPal_Player_Frlg_14b,
-        gObjectEventPal_Player_Frlg_15b, gObjectEventPal_Player_Frlg_16b,
-        gObjectEventPal_Player_Frlg_17b,
+    [SKIN_TONE_LIGHT_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Player_Frlg_6b,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Player_Frlg_5b,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Player_Frlg_4b,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Player_Frlg_11b,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Player_Frlg_1b,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Player_Frlg_10b,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Player_Frlg_2b,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Player_Frlg_3b,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Player_Frlg_9b,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Player_Frlg_7b,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Player_Frlg_8b,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Player_Frlg_12b,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Player_Frlg_13b,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Player_Frlg_14b,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Player_Frlg_15b,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Player_Frlg_16b,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Player_Frlg_17b
     },
-    [2] = { // skin c
-        gObjectEventPal_Player_Frlg_6c,  gObjectEventPal_Player_Frlg_5c,
-        gObjectEventPal_Player_Frlg_4c,  gObjectEventPal_Player_Frlg_11c,
-        gObjectEventPal_Player_Frlg_1c,  gObjectEventPal_Player_Frlg_10c,
-        gObjectEventPal_Player_Frlg_2c,  gObjectEventPal_Player_Frlg_3c,
-        gObjectEventPal_Player_Frlg_9c,  gObjectEventPal_Player_Frlg_7c,
-        gObjectEventPal_Player_Frlg_8c,  gObjectEventPal_Player_Frlg_12c,
-        gObjectEventPal_Player_Frlg_13c, gObjectEventPal_Player_Frlg_14c,
-        gObjectEventPal_Player_Frlg_15c, gObjectEventPal_Player_Frlg_16c,
-        gObjectEventPal_Player_Frlg_17c,
+    [SKIN_TONE_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Player_Frlg_6c,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Player_Frlg_5c,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Player_Frlg_4c,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Player_Frlg_11c,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Player_Frlg_1c,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Player_Frlg_10c,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Player_Frlg_2c,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Player_Frlg_3c,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Player_Frlg_9c,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Player_Frlg_7c,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Player_Frlg_8c,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Player_Frlg_12c,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Player_Frlg_13c,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Player_Frlg_14c,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Player_Frlg_15c,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Player_Frlg_16c,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Player_Frlg_17c
     },
-    [3] = { // skin d
-        gObjectEventPal_Player_Frlg_6d,  gObjectEventPal_Player_Frlg_5d,
-        gObjectEventPal_Player_Frlg_4d,  gObjectEventPal_Player_Frlg_11d,
-        gObjectEventPal_Player_Frlg_1d,  gObjectEventPal_Player_Frlg_10d,
-        gObjectEventPal_Player_Frlg_2d,  gObjectEventPal_Player_Frlg_3d,
-        gObjectEventPal_Player_Frlg_9d,  gObjectEventPal_Player_Frlg_7d,
-        gObjectEventPal_Player_Frlg_8d,  gObjectEventPal_Player_Frlg_12d,
-        gObjectEventPal_Player_Frlg_13d, gObjectEventPal_Player_Frlg_14d,
-        gObjectEventPal_Player_Frlg_15d, gObjectEventPal_Player_Frlg_16d,
-        gObjectEventPal_Player_Frlg_17d,
+    [SKIN_TONE_MEDIUM_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Player_Frlg_6d,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Player_Frlg_5d,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Player_Frlg_4d,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Player_Frlg_11d,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Player_Frlg_1d,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Player_Frlg_10d,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Player_Frlg_2d,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Player_Frlg_3d,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Player_Frlg_9d,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Player_Frlg_7d,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Player_Frlg_8d,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Player_Frlg_12d,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Player_Frlg_13d,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Player_Frlg_14d,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Player_Frlg_15d,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Player_Frlg_16d,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Player_Frlg_17d
     },
-    [4] = { // skin e
-        gObjectEventPal_Player_Frlg_6e,  gObjectEventPal_Player_Frlg_5e,
-        gObjectEventPal_Player_Frlg_4e,  gObjectEventPal_Player_Frlg_11e,
-        gObjectEventPal_Player_Frlg_1e,  gObjectEventPal_Player_Frlg_10e,
-        gObjectEventPal_Player_Frlg_2e,  gObjectEventPal_Player_Frlg_3e,
-        gObjectEventPal_Player_Frlg_9e,  gObjectEventPal_Player_Frlg_7e,
-        gObjectEventPal_Player_Frlg_8e,  gObjectEventPal_Player_Frlg_12e,
-        gObjectEventPal_Player_Frlg_13e, gObjectEventPal_Player_Frlg_14e,
-        gObjectEventPal_Player_Frlg_15e, gObjectEventPal_Player_Frlg_16e,
-        gObjectEventPal_Player_Frlg_17e,
+    [SKIN_TONE_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = gObjectEventPal_Player_Frlg_6e,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = gObjectEventPal_Player_Frlg_5e,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = gObjectEventPal_Player_Frlg_4e,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = gObjectEventPal_Player_Frlg_11e,
+        [HAIR_COLOR_DEFAULT]          = gObjectEventPal_Player_Frlg_1e,
+        [HAIR_COLOR_ASH_BROWN]        = gObjectEventPal_Player_Frlg_10e,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = gObjectEventPal_Player_Frlg_2e,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = gObjectEventPal_Player_Frlg_3e,
+        [HAIR_COLOR_ASH_BLONDE]       = gObjectEventPal_Player_Frlg_9e,
+        [HAIR_COLOR_SAFFRON_GINGER]   = gObjectEventPal_Player_Frlg_7e,
+        [HAIR_COLOR_VERMILION_AUBURN] = gObjectEventPal_Player_Frlg_8e,
+        [HAIR_COLOR_CERULEAN]         = gObjectEventPal_Player_Frlg_12e,
+        [HAIR_COLOR_FUCHSIA]          = gObjectEventPal_Player_Frlg_13e,
+        [HAIR_COLOR_VIRIDIAN]         = gObjectEventPal_Player_Frlg_14e,
+        [HAIR_COLOR_LAVENDER]         = gObjectEventPal_Player_Frlg_15e,
+        [HAIR_COLOR_CINNABAR]         = gObjectEventPal_Player_Frlg_16e,
+        [HAIR_COLOR_CELADON]          = gObjectEventPal_Player_Frlg_17e
     }
 };
 
 static const u16 *const sPlayerFrlgOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT] = {
     [MALE] = {
-        gObjectEventPal_Red_Clothes_Default,
-        gObjectEventPal_Red_Clothes_2,
-        gObjectEventPal_Red_Clothes_3
+        [OUTFIT_1] = gObjectEventPal_Red_Clothes_Default,
+        [OUTFIT_2] = gObjectEventPal_Red_Clothes_2,
+        [OUTFIT_3] = gObjectEventPal_Red_Clothes_3
     },
     [FEMALE] = {
-        gObjectEventPal_Leaf_Clothes_Default,
-        gObjectEventPal_Leaf_Clothes_2,
-        gObjectEventPal_Leaf_Clothes_3
+        [OUTFIT_1] = gObjectEventPal_Leaf_Clothes_Default,
+        [OUTFIT_2] = gObjectEventPal_Leaf_Clothes_2,
+        [OUTFIT_3] = gObjectEventPal_Leaf_Clothes_3
     }
 };
 
-#if IS_FRLG
-
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+#if IS_FRLG
+
+const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");

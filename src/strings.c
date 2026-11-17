@@ -1178,7 +1178,7 @@ const u8 gText_OakImportantToGetToKnowPokemonThroughly[] = _("Oak: It's importan
 const u8 gText_OakThisIsListOfPokemon[] = _("This is a list of your Pokémon,\n{PLAYER}.\pOpen this to check the skills\nand moves of your Pokémon.\pYou also choose Pokémon here if\nyou want to use an item on one.{PAUSE_UNTIL_PRESS}");
 
 // appearance menu text
-const u8 gText_Appearance[] = _("Style");
+const u8 gText_MenuAppearance[] = _("Style");
 const u8 gText_SkinTone[] = _("Skin Tone");
 const u8 gText_HairColor[] = _("Hair Color");
 const u8 gText_Outfit[] = _("Outfit");
@@ -1660,7 +1660,7 @@ const u8 gText_Hoenn[] = _("HOENN");
 const u8 gText_Kanto[] = _("KANTO");
 
 // appearance menu text
-const u8 gText_Appearance[] = _("STYLE");
+const u8 gText_MenuAppearance[] = _("STYLE");
 const u8 gText_SkinTone[] = _("SKIN TONE");
 const u8 gText_HairColor[] = _("HAIR COLOR");
 const u8 gText_Outfit[] = _("OUTFIT");
@@ -1674,15 +1674,14 @@ const u8 gText_SkinToneMediumDeep[] = _("MEDIUM-DEEP");
 const u8 gText_SkinToneDeep[] = _("DEEP");
 
 
-const u8 gText_HairColorPewter[] =     _("PEWTER BLACK");
+const u8 gText_HairColorPewter[]     = _("PEWTER BLACK");
 const u8 gText_HairColorBlackthorn[] = _("BLACKTHORN BLACK");
-const u8 gText_HairColorNewBark[] =    _("NEW BARK BROWN");
-const u8 gText_HairColorPallet[] =     _("PALLET BROWN");
-const u8 gText_HairColorPallet[] =     _("LITTLEROOT BROWN");
-const u8 gText_HairColorDefault[] =    _("DEFAULT");
+const u8 gText_HairColorNewBark[]    = _("NEW BARK BROWN");
+const u8 gText_HairColorPallet[]     = _("PALLET BROWN");
+const u8 gText_HairColorLittleRoot[] = _("LITTLEROOT BROWN");
 const u8 gText_HairColorGoldenrod[] =  _("GOLDENROD BLONDE");
 const u8 gText_HairColorEcruteak[] =   _("ECRUTEAK BLONDE");
-const u8 gText_HairColorSaffron[] =    _("SAFFRON GINGER");
+const u8 gText_HairColorSaffron[]    = _("SAFFRON GINGER");
 const u8 gText_HairColorVermilion[] =  _("VERMILION AUBURN");
 const u8 gText_HairColorAshBlonde[] =  _("ASH BLONDE");
 const u8 gText_HairColorAshBrown[] =   _("ASH BROWN");
@@ -1698,7 +1697,6 @@ const u8 gText_Outfit1[] = _("OUTFIT 1");
 const u8 gText_Outfit2[] = _("OUTFIT 2");
 const u8 gText_Outfit3[] = _("OUTFIT 3");
 
-const u8 gText_ThreeQuestionMarks[] = _("???");
 const u8 gText_MaxHP[] = _("MAX. HP");
 const u8 gText_Attack[] = _("ATTACK");
 const u8 gText_Defense[] = _("DEFENSE");

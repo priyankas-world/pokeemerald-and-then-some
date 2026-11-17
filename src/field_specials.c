@@ -640,7 +640,9 @@ void SpawnLinkPartnerObjectEvent(void)
             }
             SpawnSpecialObjectEventParameterized(linkSpriteId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
             LoadLinkPartnerObjectEventSpritePalette(linkSpriteId, LOCALID_BERRY_BLENDER_PLAYER_END - i, i);
-            LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j]);
+            if (version == VERSION_EMERALD || version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN)
+                LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j]);
+                
             j++;
             if (j == MAX_LINK_PLAYERS)
                 j = 0;
