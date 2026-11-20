@@ -174,7 +174,8 @@ static enum Species SampleResortGorgeousMon(void);
 static u16 SampleResortGorgeousReward(void);
 static void Task_ShakeScreen(u8 taskId);
 static void Task_EndScreenShake(u8 taskId);
-static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType);
+static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId);
+static void SpriteCB_MirrorLinkPlayer(struct Sprite *sprite);
 
 static const u8 sText_BigGuy[] = _("Big guy");
 static const u8 sText_BigGirl[] = _("Big girl");
@@ -638,11 +639,11 @@ void SpawnLinkPartnerObjectEvent(void)
                     linkSpriteId = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
                 break;
             }
-            SpawnSpecialObjectEventParameterized(linkSpriteId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
+            u8 objEventId = SpawnSpecialObjectEventParameterized(linkSpriteId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
             LoadLinkPartnerObjectEventSpritePalette(linkSpriteId, LOCALID_BERRY_BLENDER_PLAYER_END - i, i);
             if (version == VERSION_EMERALD || version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN)
-                LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j]);
-                
+                LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j], objEventId);
+
             j++;
             if (j == MAX_LINK_PLAYERS)
                 j = 0;
@@ -650,21 +651,42 @@ void SpawnLinkPartnerObjectEvent(void)
     }
 }
 
-static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType)
+static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId)
 {
     const u16 *palette;
     enum GameVersion version = (u8)gLinkPlayers[linkPlayerNumber].version;
     enum Gender gender = (u8) gLinkPlayers[linkPlayerNumber].gender;
     u8 outfit = gLinkPlayers[linkPlayerNumber].outfit;
     u16 playerClothesGfxId = GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(gender, version);
-    u8 playerClothesSpriteId = CreateObjectGraphicsSprite(playerClothesGfxId, SpriteCallbackDummy, x, y, 0);
+    u8 playerClothesSpriteId = CreateObjectGraphicsSprite(playerClothesGfxId, SpriteCB_MirrorLinkPlayer, x, y, 0);
     palette = GetClothesPaletteByGenderAndVersion(gender, version, outfit);
     u8 adjustedPaletteNum = linkPlayerNumber + 6 + MAX_LINK_PLAYERS;
     LoadPalette(palette, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
     gSprites[playerClothesSpriteId].oam.paletteNum = adjustedPaletteNum;
+    gSprites[playerClothesSpriteId].data[0] = gSprites[gObjectEvents[playerObjEventId].spriteId].data[0];
+    gObjectEvents[playerObjEventId].clothesSpriteId = playerClothesSpriteId;
 
     StartSpriteAnim(&gSprites[playerClothesSpriteId], GetFaceDirectionAnimNum(movementType));
     SeekSpriteAnim(&gSprites[playerClothesSpriteId], 0);
+}
+
+static void SpriteCB_MirrorLinkPlayer(struct Sprite *sprite)
+{
+    u8 playerSpriteId = gObjectEvents[sprite->data[0]].spriteId;
+    struct Sprite *playerSprite = &gSprites[playerSpriteId];
+
+    sprite->x = playerSprite->x;
+    sprite->y = playerSprite->y;
+    sprite->x2 = playerSprite->x2;
+    sprite->y2 = playerSprite->y2;
+    sprite->centerToCornerVecX = playerSprite->centerToCornerVecX;
+    sprite->centerToCornerVecY = playerSprite->centerToCornerVecY;
+    sprite->oam.priority = playerSprite->oam.priority;
+    sprite->subpriority = playerSprite->subpriority > 0 ? playerSprite->subpriority - 1 : 0;
+    sprite->invisible = playerSprite->invisible;
+    sprite->coordOffsetEnabled = playerSprite->coordOffsetEnabled;
+    sprite->hFlip = playerSprite->hFlip;
+    sprite->vFlip = playerSprite->vFlip;
 }
 
 static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEventId, u8 paletteNum)

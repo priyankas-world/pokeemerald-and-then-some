@@ -3591,8 +3591,6 @@ static void FlyOutFieldEffect_FieldMovePose(struct Task *task)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-        struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
-        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
         task->tState++;
     }
 }
@@ -3632,8 +3630,6 @@ static void FlyOutFieldEffect_WaitBirdLeave(struct Task *task)
         task->tTimer = 16;
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], MOVEMENT_ACTION_FACE_LEFT);
-        struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
-        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
     }
 }
 
@@ -3655,10 +3651,11 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
         struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         StartSpriteAnim(&gSprites[objectEvent->spriteId], ANIM_GET_ON_OFF_POKEMON_WEST);
+        StartSpriteAnim(clothesSprite, ANIM_GET_ON_OFF_POKEMON_WEST);
         objectEvent->inanimate = TRUE;
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT);
-        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
             DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
@@ -3793,11 +3790,19 @@ static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite)
     if (sprite->sPlayerSpriteId != MAX_SPRITES)
     {
         struct Sprite *sprite1 = &gSprites[sprite->sPlayerSpriteId];
+        struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
         sprite1->coordOffsetEnabled = FALSE;
-        sprite1->x = sprite->x + sprite->x2;
-        sprite1->y = sprite->y + sprite->y2 - 8;
+        clothesSprite->coordOffsetEnabled = FALSE;
+        s16 currX = sprite->x;
+        s16 currY = sprite->y;
+        sprite1->x = currX + sprite->x2;
+        clothesSprite->x = currX + sprite->x2;
+        sprite1->y = currY + sprite->y2 - 8;
+        clothesSprite->y = currY + sprite->y2;
         sprite1->x2 = 0;
         sprite1->y2 = 0;
+        clothesSprite->x2 = 0;
+        clothesSprite->y2 = 0;
     }
     if (sprite->data[2] >= 0x80)
     {
@@ -3894,10 +3899,12 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
             SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_NONE);
         }
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         CameraObjectFreeze();
         ObjectEventTurn(objectEvent, DIR_WEST);
+        TurnClothesSprite(clothesSprite, DIR_WEST);
         StartSpriteAnim(&gSprites[objectEvent->spriteId], ANIM_GET_ON_OFF_POKEMON_WEST);
-        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+        StartSpriteAnim(clothesSprite, ANIM_GET_ON_OFF_POKEMON_WEST);
         objectEvent->invisible = FALSE;
         objectEvent->noShadow = TRUE;
         task->tBirdSpriteId = CreateFlyBirdSprite();
@@ -3910,15 +3917,23 @@ static void FlyInFieldEffect_FlyInWithBird(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
+    struct Sprite *clothesSprite;
     if (task->tTimer == 0 || (--task->tTimer) == 0)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         sprite = &gSprites[objectEvent->spriteId];
+        clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+        clothesSprite->x = sprite->x;
+        clothesSprite->y = sprite->y;
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, MAX_SPRITES);
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
+        clothesSprite->x += sprite->x2;
+        clothesSprite->y += sprite->y2;
         sprite->x2 = 0;
         sprite->y2 = 0;
+        clothesSprite->x2 = 0;
+        clothesSprite->y2 = 0;
         task->tState++;
         task->tTimer = 0;
     }
@@ -3947,7 +3962,9 @@ static void FlyInFieldEffect_JumpOffBird(struct Task *task)
         8
     };
     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
     sprite->y2 = sYPositions[task->tTimer];
+    clothesSprite->y2 = sYPositions[task->tTimer];
 
     if ((++task->tTimer) >= (int)ARRAY_COUNT(sYPositions))
         task->tState++;
@@ -3957,19 +3974,24 @@ static void FlyInFieldEffect_FieldMovePose(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
+    struct Sprite *clothesSprite;
     if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         sprite = &gSprites[objectEvent->spriteId];
+        clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
         objectEvent->inanimate = FALSE;
-        MoveObjectEventToMapCoords(objectEvent, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+        s16 currX = objectEvent->currentCoords.x;
+        s16 currY = objectEvent->currentCoords.y;
+        MoveObjectEventToMapCoords(objectEvent, currX, currY);
         sprite->x2 = 0;
         sprite->y2 = 0;
         sprite->coordOffsetEnabled = TRUE;
+        clothesSprite->x2 = 0;
+        clothesSprite->y2 = 0;
+        clothesSprite->coordOffsetEnabled = TRUE;
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-        struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
-        UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByCurrentState());
         task->tState++;
     }
 }
@@ -4009,8 +4031,9 @@ static void FlyInFieldEffect_End(struct Task *task)
             SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
         }
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(state));
-        ObjectEventTurn(objectEvent, DIR_SOUTH);
         UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(state));
+        ObjectEventTurn(objectEvent, DIR_SOUTH);
+        TurnClothesSprite(clothesSprite, DIR_SOUTH);
         gPlayerAvatar.flags = task->tAvatarFlags;
         gPlayerAvatar.preventStep = FALSE;
         FieldEffectActiveListRemove(FLDEFF_FLY_IN);

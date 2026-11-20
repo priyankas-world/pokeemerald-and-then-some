@@ -1127,13 +1127,13 @@ const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_RedNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenNormalClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
-
-#if IS_FRLG
-
 const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenSurfRunClothes[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+#if IS_FRLG
+
 const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedItemClothes[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_item_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");

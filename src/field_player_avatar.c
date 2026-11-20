@@ -292,7 +292,7 @@ static const u16 sPlayerAvatarClothesGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_MACH_BIKE]  = {PLAYER_AVATAR_GFX_MALE_MACH_BIKE_CLOTHES,  PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE_CLOTHES},
     [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {PLAYER_AVATAR_GFX_MALE_ACRO_BIKE_CLOTHES,  PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE_CLOTHES},
     [PLAYER_AVATAR_STATE_SURFING]    = {PLAYER_AVATAR_GFX_MALE_SURFING_CLOTHES,    PLAYER_AVATAR_GFX_FEMALE_SURFING_CLOTHES},
-    [PLAYER_AVATAR_STATE_UNDERWATER] = {PLAYER_AVATAR_GFX_MALE_UNDERWATER, PLAYER_AVATAR_GFX_FEMALE_UNDERWATER},
+    [PLAYER_AVATAR_STATE_UNDERWATER] = {PLAYER_AVATAR_GFX_MALE_UNDERWATER,         PLAYER_AVATAR_GFX_FEMALE_UNDERWATER},
     [PLAYER_AVATAR_STATE_FIELD_MOVE] = {PLAYER_AVATAR_GFX_MALE_FIELD_MOVE_CLOTHES, PLAYER_AVATAR_GFX_FEMALE_FIELD_MOVE_CLOTHES},
     [PLAYER_AVATAR_STATE_FISHING]    = {PLAYER_AVATAR_GFX_MALE_FISHING_CLOTHES,    PLAYER_AVATAR_GFX_FEMALE_FISHING_CLOTHES},
     [PLAYER_AVATAR_STATE_WATERING]   = {PLAYER_AVATAR_GFX_MALE_WATERING_CLOTHES,   PLAYER_AVATAR_GFX_FEMALE_WATERING_CLOTHES},
@@ -301,7 +301,7 @@ static const u16 sPlayerAvatarClothesGfxIds[][GENDER_COUNT] =
 
 static const u16 sFRLGAvatarGfxIds[GENDER_COUNT][2] =
 {
-    [MALE]   = {OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_RED_NORMAL_CLOTHES},
+    [MALE]   = {OBJ_EVENT_GFX_RED_NORMAL,   OBJ_EVENT_GFX_RED_NORMAL_CLOTHES},
     [FEMALE] = {OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES}
 };
 
@@ -314,7 +314,7 @@ static const u16 sRSAvatarGfxIds[GENDER_COUNT] =
 static const u16 sLinkAvatarGfxIds[GENDER_COUNT][2] =
 {
     [MALE]   = {OBJ_EVENT_GFX_LINK_BRENDAN, OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES},
-    [FEMALE] = {OBJ_EVENT_GFX_LINK_MAY, OBJ_EVENT_GFX_LINK_MAY_CLOTHES}
+    [FEMALE] = {OBJ_EVENT_GFX_LINK_MAY,     OBJ_EVENT_GFX_LINK_MAY_CLOTHES}
 };
 
 static const struct PACKED
@@ -396,13 +396,15 @@ static bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct Obj
 void MovementType_Player(struct Sprite *sprite)
 {
     u8 prevAnimNum = sprite->animNum;
-    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, (bool8 (*)(struct ObjectEvent *, struct Sprite *))ObjectEventCB2_NoMovement2);
-    UpdateClothesSpriteWithPlayerMovement(sprite, prevAnimNum);
+    struct ObjectEvent *playerObjEvent = &gObjectEvents[sprite->data[0]];
+    UpdateObjectEventCurrentMovement(playerObjEvent, sprite, (bool8 (*)(struct ObjectEvent *, struct Sprite *))ObjectEventCB2_NoMovement2);
+    UpdateClothesSpriteWithPlayerMovement(sprite, playerObjEvent->clothesSpriteId, prevAnimNum);
 }
 
-void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 prevAnimNum)
+// animation coordination - must be in MovementType_Player instead of SpriteCB_MirrorPlayer, or else the clothes animation is a frame out of sync
+void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 clothesSpriteId, u8 prevAnimNum)
 {
-    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    struct Sprite *clothesSprite = &gSprites[clothesSpriteId];
     clothesSprite->anims = playerSprite->anims;
     clothesSprite->animPaused = playerSprite->animPaused;
 
@@ -1893,6 +1895,7 @@ static void InitPlayerAvatarPalettesAndClothes(enum Gender gender, struct Object
         playerClothesGfxId, SpriteCB_MirrorPlayer, objectEvent->currentCoords.x, objectEvent->currentCoords.y, 0);
     u8 playerClothesPaletteNum = LoadPlayerClothesPalette(gender);
     gPlayerAvatar.clothesSpriteId = playerClothesSpriteId;
+    objectEvent->clothesSpriteId = playerClothesSpriteId;
     gSprites[playerClothesSpriteId].oam.paletteNum = playerClothesPaletteNum;
 }
 
@@ -1913,9 +1916,10 @@ void ReloadPlayerClothesSprite(void)
     u8 clothesSpriteId = CreateSpriteAtEnd(&spriteTemplate, playerObjEvent->currentCoords.x, playerObjEvent->currentCoords.y, 0);
     u8 paletteNum = LoadPlayerClothesPalette(gSaveBlock2Ptr->playerGender);
     gPlayerAvatar.clothesSpriteId = clothesSpriteId;
+    playerObjEvent->clothesSpriteId = clothesSpriteId;
     gSprites[clothesSpriteId].oam.paletteNum = paletteNum;
     gSprites[clothesSpriteId].inUse = TRUE;
-    StartSpriteAnim(&gSprites[clothesSpriteId], GetFaceDirectionAnimNum(playerObjEvent->facingDirection));
+    StartSpriteAnimIfDifferent(&gSprites[clothesSpriteId], GetFaceDirectionAnimNum(playerObjEvent->facingDirection));
 }
 
 void SetPlayerInvisibility(bool8 invisible)
@@ -1931,6 +1935,7 @@ void SetPlayerAvatarFieldMove(void)
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE));
     UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], ANIM_FIELD_MOVE);
+    StartSpriteAnim(&gSprites[gPlayerAvatar.clothesSpriteId], ANIM_FIELD_MOVE);
 }
 
 void SetPlayerAvatarFishing(enum Direction direction)

@@ -211,7 +211,7 @@ extern const u8 gText_HairColorPewter[];
 extern const u8 gText_HairColorBlackthorn[];
 extern const u8 gText_HairColorNewBark[];
 extern const u8 gText_HairColorPallet[];
-extern const u8 gText_HairColorDefault[];
+extern const u8 gText_HairColorLittleRoot[];
 extern const u8 gText_HairColorGoldenrod[];
 extern const u8 gText_HairColorEcruteak[];
 extern const u8 gText_HairColorSaffron[];

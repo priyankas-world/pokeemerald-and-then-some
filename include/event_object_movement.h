@@ -570,10 +570,11 @@ u8 MovementType_OverworldWildEncounter_Despawn_Step11(struct ObjectEvent *object
 
 u8 LoadPlayerHairSkinPalette(enum Gender gender);
 u8 LoadPlayerClothesPalette(enum Gender gender);
-u8 LoadLinkPlayerHairSkinPalette(u8 skinTone, u8 hairColor, enum Gender gender);
-u8 LoadLinkPlayerClothesPalette(u8 outfit, enum Gender gender);
-void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 prevAnimNum);
+void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 clothesSpriteId, u8 prevAnimNum);
 void UpdateClothesSpriteGraphics(struct Sprite *sprite, u16 graphicsId);
+void FreezePlayerClothesSpriteIfNecessary(struct Sprite *sprite);
+void TurnClothesSprite(struct Sprite *sprite, enum Direction direction);
+void MoveClothesSpriteToMapCoords(struct Sprite *sprite, s16 x, s16 y);
 const u16 *GetPlayerSkinHairPalette(enum Gender gender);
 const u16 *GetPlayerClothesPalette(enum Gender gender);
 const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender, enum GameVersion version);

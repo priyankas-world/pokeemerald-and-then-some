@@ -1892,6 +1892,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     if (!objectEvent->inanimate)
         StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
+    objectEvent->clothesSpriteId = MAX_SPRITES;
     SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
     UpdateObjectEventVisibility(objectEvent, sprite);
     return objectEventId;
@@ -3111,6 +3112,12 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
     return UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
 }
 
+void TurnClothesSprite(struct Sprite *sprite, enum Direction direction)
+{
+    StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
+    SeekSpriteAnim(sprite, 0);
+}
+
 void UpdateClothesSpriteGraphics(struct Sprite *sprite, u16 graphicsId)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
@@ -3621,6 +3628,17 @@ void MoveObjectEventToMapCoords(struct ObjectEvent *objectEvent, s16 x, s16 y)
     ResetObjectEventFldEffData(objectEvent);
     if (objectEvent->trackedByCamera)
         CameraObjectReset();
+}
+
+void MoveClothesSpriteToMapCoords(struct Sprite *sprite, s16 x, s16 y)
+{
+    u16 graphicsId = GetPlayerAvatarClothesGraphicsIdByCurrentState();
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+    SetSpritePosToMapCoords(x, y, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
 }
 
 void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
@@ -10736,8 +10754,16 @@ bool8 FreezeObjectEvent(struct ObjectEvent *objectEvent)
         objectEvent->spriteAffineAnimPausedBackup = gSprites[objectEvent->spriteId].affineAnimPaused;
         gSprites[objectEvent->spriteId].animPaused = TRUE;
         gSprites[objectEvent->spriteId].affineAnimPaused = TRUE;
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+            FreezePlayerClothesSpriteIfNecessary(&gSprites[objectEvent->clothesSpriteId]);
         return FALSE;
     }
+}
+
+void FreezePlayerClothesSpriteIfNecessary(struct Sprite *sprite)
+{
+    sprite->animPaused = TRUE;
+    sprite->affineAnimPaused = TRUE;
 }
 
 void FreezeObjectEvents(void)
@@ -10763,6 +10789,11 @@ void UnfreezeObjectEvent(struct ObjectEvent *objectEvent)
         objectEvent->frozen = 0;
         gSprites[objectEvent->spriteId].animPaused = objectEvent->spriteAnimPausedBackup;
         gSprites[objectEvent->spriteId].affineAnimPaused = objectEvent->spriteAffineAnimPausedBackup;
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+        {
+            gSprites[objectEvent->clothesSpriteId].animPaused = objectEvent->spriteAnimPausedBackup;
+            gSprites[objectEvent->clothesSpriteId].affineAnimPaused = objectEvent->spriteAffineAnimPausedBackup;
+        }
     }
 }
 
