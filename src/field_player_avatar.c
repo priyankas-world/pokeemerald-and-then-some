@@ -425,9 +425,8 @@ void UpdateClothesSpriteWithPlayerMovement(struct Sprite *playerSprite, u8 cloth
     if (frameChanged)
     {
         // update clothes imageValue for the current frame
-        u32 imageValue = clothesSprite->anims[clothesSprite->animNum][clothesSprite->animCmdIndex].frame.imageValue;
-        const struct SpriteFrameImage *image = &clothesSprite->images[imageValue];
-        RequestSpriteCopy(image->data, (u8 *)OBJ_VRAM0 + clothesSprite->oam.tileNum * TILE_SIZE_4BPP, image->size);
+        u16 imageValue = clothesSprite->anims[clothesSprite->animNum][clothesSprite->animCmdIndex].frame.imageValue;
+        RequestSpriteFrameImageCopy(imageValue, clothesSprite->oam.tileNum, clothesSprite->images);
     }
 }
 
@@ -1225,6 +1224,7 @@ static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent, struct S
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
+    TurnClothesSprite(clothesSprite, objEvent->movementDirection);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
 }
 
@@ -1233,6 +1233,7 @@ static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent, struct
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE));
+    TurnClothesSprite(clothesSprite, objEvent->movementDirection);
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
@@ -1245,6 +1246,7 @@ static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent, struct
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+    TurnClothesSprite(clothesSprite, objEvent->movementDirection);
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
@@ -1260,6 +1262,7 @@ static void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent, struct 
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     UpdateClothesSpriteGraphics(clothesSprite, GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+    TurnClothesSprite(clothesSprite, objEvent->movementDirection);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
     gFieldEffectArguments[1] = objEvent->currentCoords.y;
@@ -1944,6 +1947,7 @@ void SetPlayerAvatarFishing(enum Direction direction)
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FISHING));
     UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_FISHING));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingDirectionAnimNum(direction));
+    StartSpriteAnim(&gSprites[gPlayerAvatar.clothesSpriteId], GetFishingDirectionAnimNum(direction));
 }
 
 void PlayerUseAcroBikeOnBumpySlope(enum Direction direction)
@@ -1951,7 +1955,9 @@ void PlayerUseAcroBikeOnBumpySlope(enum Direction direction)
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetAcroWheelieDirectionAnimNum(direction));
+    StartSpriteAnim(&gSprites[gPlayerAvatar.clothesSpriteId], GetAcroWheelieDirectionAnimNum(direction));
     SeekSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 1);
+    SeekSpriteAnim(&gSprites[gPlayerAvatar.clothesSpriteId], 1);
 }
 
 void SetPlayerAvatarWatering(enum Direction direction)
@@ -1960,6 +1966,7 @@ void SetPlayerAvatarWatering(enum Direction direction)
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_WATERING));
     UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByStateId(PLAYER_AVATAR_STATE_WATERING));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFaceDirectionAnimNum(direction));
+    StartSpriteAnim(&gSprites[gPlayerAvatar.clothesSpriteId], GetFaceDirectionAnimNum(direction));
 }
 
 static void HideShowWarpArrow(struct ObjectEvent *objectEvent)

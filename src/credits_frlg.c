@@ -142,6 +142,7 @@ enum CreditsMap
 enum {
     GFXTAG_CHARACTER = 0x2000, // Player/Rival
     GFXTAG_GROUND,
+    GFXTAG_CLOTHES,
 };
 
 struct CreditsResources
@@ -188,6 +189,8 @@ struct CreditsTaskData
     u8 spriteMoveCmd;
     u8 characterSpriteId; // Player or rival
     u16 characterTilesTag;
+    u8 clothesSpriteId;
+    u16 characterClothesTag;
     u16 characterPalTag;
     u8 groundSpriteId;
     u16 groundTilesTag;
@@ -573,10 +576,13 @@ static const struct WindowTemplate sCreditsWindowTemplate = {
     .baseBlock = 0x008
 };
 
-static const u16 sPlayerMale_Pal[]     = INCGFX_U16("graphics/credits_frlg/player_male.png", ".gbapal");
-static const u32 sPlayerMale_Tiles[]   = INCGFX_U32("graphics/credits_frlg/player_male.png", ".4bpp.smol");
-static const u16 sPlayerFemale_Pal[]   = INCGFX_U16("graphics/credits_frlg/player_female.png", ".gbapal");
-static const u32 sPlayerFemale_Tiles[] = INCGFX_U32("graphics/credits_frlg/player_female.png", ".4bpp.smol");
+
+
+static const u16 sPlayerClothes_Pal   = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_clothes.pal", ".gbapal");
+static const u32 sRedHairSkin_Tiles[]   = INCGFX_U32("graphics/credits_frlg/red_hairskin.png", ".4bpp.smol");
+static const u32 sLeafHairSkin_Tiles[]   = INCGFX_U32("graphics/credits_frlg/leaf_hairskin.png", ".4bpp.smol");
+static const u32 sRedClothes_Tiles[]   = INCGFX_U32("graphics/credits_frlg/red_clothes.png", ".4bpp.smol");
+static const u32 sLeafClothes_Tiles[]   = INCGFX_U32("graphics/credits_frlg/leaf_clothes.png", ".4bpp.smol");
 static const u16 sRival_Pal[]          = INCGFX_U16("graphics/credits_frlg/rival.png", ".gbapal");
 static const u32 sRival_Tiles[]        = INCGFX_U32("graphics/credits_frlg/rival.png", ".4bpp.smol");
 static const u16 sGround_Grass_Pal[]   = INCGFX_U16("graphics/credits_frlg/ground_grass.png", ".gbapal");
@@ -585,6 +591,200 @@ static const u16 sGround_Dirt_Pal[]    = INCGFX_U16("graphics/credits_frlg/groun
 static const u32 sGround_Dirt_Tiles[]  = INCGFX_U32("graphics/credits_frlg/ground_dirt.png", ".4bpp.smol");
 static const u16 sGround_City_Pal[]    = INCGFX_U16("graphics/credits_frlg/ground_city.png", ".gbapal");
 static const u32 sGround_City_Tiles[]  = INCGFX_U32("graphics/credits_frlg/ground_city.png", ".4bpp.smol");
+
+static const u16 sPlayerPal_1a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_1a.pal", ".gbapal");
+static const u16 sPlayerPal_1b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_1b.pal", ".gbapal");
+static const u16 sPlayerPal_1c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_1c.pal", ".gbapal");
+static const u16 sPlayerPal_1d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_1d.pal", ".gbapal");
+static const u16 sPlayerPal_1e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_1e.pal", ".gbapal");
+static const u16 sPlayerPal_2a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_2a.pal", ".gbapal");
+static const u16 sPlayerPal_2b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_2b.pal", ".gbapal");
+static const u16 sPlayerPal_2c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_2c.pal", ".gbapal");
+static const u16 sPlayerPal_2d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_2d.pal", ".gbapal");
+static const u16 sPlayerPal_2e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_2e.pal", ".gbapal");
+static const u16 sPlayerPal_3a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_3a.pal", ".gbapal");
+static const u16 sPlayerPal_3b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_3b.pal", ".gbapal");
+static const u16 sPlayerPal_3c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_3c.pal", ".gbapal");
+static const u16 sPlayerPal_3d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_3d.pal", ".gbapal");
+static const u16 sPlayerPal_3e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_3e.pal", ".gbapal");
+static const u16 sPlayerPal_4a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_4a.pal", ".gbapal");
+static const u16 sPlayerPal_4b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_4b.pal", ".gbapal");
+static const u16 sPlayerPal_4c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_4c.pal", ".gbapal");
+static const u16 sPlayerPal_4d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_4d.pal", ".gbapal");
+static const u16 sPlayerPal_4e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_4e.pal", ".gbapal");
+static const u16 sPlayerPal_5a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_5a.pal", ".gbapal");
+static const u16 sPlayerPal_5b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_5b.pal", ".gbapal");
+static const u16 sPlayerPal_5c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_5c.pal", ".gbapal");
+static const u16 sPlayerPal_5d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_5d.pal", ".gbapal");
+static const u16 sPlayerPal_5e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_5e.pal", ".gbapal");
+static const u16 sPlayerPal_6a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_6a.pal", ".gbapal");
+static const u16 sPlayerPal_6b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_6b.pal", ".gbapal");
+static const u16 sPlayerPal_6c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_6c.pal", ".gbapal");
+static const u16 sPlayerPal_6d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_6d.pal", ".gbapal");
+static const u16 sPlayerPal_6e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_6e.pal", ".gbapal");
+static const u16 sPlayerPal_7a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_7a.pal", ".gbapal");
+static const u16 sPlayerPal_7b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_7b.pal", ".gbapal");
+static const u16 sPlayerPal_7c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_7c.pal", ".gbapal");
+static const u16 sPlayerPal_7d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_7d.pal", ".gbapal");
+static const u16 sPlayerPal_7e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_7e.pal", ".gbapal");
+static const u16 sPlayerPal_8a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_8a.pal", ".gbapal");
+static const u16 sPlayerPal_8b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_8b.pal", ".gbapal");
+static const u16 sPlayerPal_8c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_8c.pal", ".gbapal");
+static const u16 sPlayerPal_8d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_8d.pal", ".gbapal");
+static const u16 sPlayerPal_8e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_8e.pal", ".gbapal");
+static const u16 sPlayerPal_9a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_9a.pal", ".gbapal");
+static const u16 sPlayerPal_9b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_9b.pal", ".gbapal");
+static const u16 sPlayerPal_9c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_9c.pal", ".gbapal");
+static const u16 sPlayerPal_9d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_9d.pal", ".gbapal");
+static const u16 sPlayerPal_9e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_9e.pal", ".gbapal");
+static const u16 sPlayerPal_10a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_10a.pal", ".gbapal");
+static const u16 sPlayerPal_10b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_10b.pal", ".gbapal");
+static const u16 sPlayerPal_10c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_10c.pal", ".gbapal");
+static const u16 sPlayerPal_10d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_10d.pal", ".gbapal");
+static const u16 sPlayerPal_10e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_10e.pal", ".gbapal");
+static const u16 sPlayerPal_11a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_11a.pal", ".gbapal");
+static const u16 sPlayerPal_11b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_11b.pal", ".gbapal");
+static const u16 sPlayerPal_11c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_11c.pal", ".gbapal");
+static const u16 sPlayerPal_11d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_11d.pal", ".gbapal");
+static const u16 sPlayerPal_11e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_11e.pal", ".gbapal");
+static const u16 sPlayerPal_12a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_12a.pal", ".gbapal");
+static const u16 sPlayerPal_12b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_12b.pal", ".gbapal");
+static const u16 sPlayerPal_12c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_12c.pal", ".gbapal");
+static const u16 sPlayerPal_12d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_12d.pal", ".gbapal");
+static const u16 sPlayerPal_12e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_12e.pal", ".gbapal");
+static const u16 sPlayerPal_13a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_13a.pal", ".gbapal");
+static const u16 sPlayerPal_13b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_13b.pal", ".gbapal");
+static const u16 sPlayerPal_13c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_13c.pal", ".gbapal");
+static const u16 sPlayerPal_13d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_13d.pal", ".gbapal");
+static const u16 sPlayerPal_13e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_13e.pal", ".gbapal");
+static const u16 sPlayerPal_14a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_14a.pal", ".gbapal");
+static const u16 sPlayerPal_14b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_14b.pal", ".gbapal");
+static const u16 sPlayerPal_14c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_14c.pal", ".gbapal");
+static const u16 sPlayerPal_14d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_14d.pal", ".gbapal");
+static const u16 sPlayerPal_14e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_14e.pal", ".gbapal");
+static const u16 sPlayerPal_15a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_15a.pal", ".gbapal");
+static const u16 sPlayerPal_15b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_15b.pal", ".gbapal");
+static const u16 sPlayerPal_15c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_15c.pal", ".gbapal");
+static const u16 sPlayerPal_15d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_15d.pal", ".gbapal");
+static const u16 sPlayerPal_15e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_15e.pal", ".gbapal");
+static const u16 sPlayerPal_16a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_16a.pal", ".gbapal");
+static const u16 sPlayerPal_16b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_16b.pal", ".gbapal");
+static const u16 sPlayerPal_16c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_16c.pal", ".gbapal");
+static const u16 sPlayerPal_16d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_16d.pal", ".gbapal");
+static const u16 sPlayerPal_16e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_16e.pal", ".gbapal");
+static const u16 sPlayerPal_17a[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_17a.pal", ".gbapal");
+static const u16 sPlayerPal_17b[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_17b.pal", ".gbapal");
+static const u16 sPlayerPal_17c[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_17c.pal", ".gbapal");
+static const u16 sPlayerPal_17d[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_17d.pal", ".gbapal");
+static const u16 sPlayerPal_17e[] = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_17e.pal", ".gbapal");
+
+static const u16 *const sPlayerSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT] = {
+    [SKIN_TONE_LIGHT] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = sPlayerPal_6a,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = sPlayerPal_5a,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = sPlayerPal_4a,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = sPlayerPal_11a,
+        [HAIR_COLOR_DEFAULT]          = sPlayerPal_1a,
+        [HAIR_COLOR_ASH_BROWN]        = sPlayerPal_10a,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = sPlayerPal_2a,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = sPlayerPal_3a,
+        [HAIR_COLOR_ASH_BLONDE]       = sPlayerPal_9a,
+        [HAIR_COLOR_SAFFRON_GINGER]   = sPlayerPal_7a,
+        [HAIR_COLOR_VERMILION_AUBURN] = sPlayerPal_8a,
+        [HAIR_COLOR_CERULEAN]         = sPlayerPal_12a,
+        [HAIR_COLOR_FUCHSIA]          = sPlayerPal_13a,
+        [HAIR_COLOR_VIRIDIAN]         = sPlayerPal_14a,
+        [HAIR_COLOR_LAVENDER]         = sPlayerPal_15a,
+        [HAIR_COLOR_CINNABAR]         = sPlayerPal_16a,
+        [HAIR_COLOR_CELADON]          = sPlayerPal_17a
+    },
+    [SKIN_TONE_LIGHT_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = sPlayerPal_6b,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = sPlayerPal_5b,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = sPlayerPal_4b,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = sPlayerPal_11b,
+        [HAIR_COLOR_DEFAULT]          = sPlayerPal_1b,
+        [HAIR_COLOR_ASH_BROWN]        = sPlayerPal_10b,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = sPlayerPal_2b,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = sPlayerPal_3b,
+        [HAIR_COLOR_ASH_BLONDE]       = sPlayerPal_9b,
+        [HAIR_COLOR_SAFFRON_GINGER]   = sPlayerPal_7b,
+        [HAIR_COLOR_VERMILION_AUBURN] = sPlayerPal_8b,
+        [HAIR_COLOR_CERULEAN]         = sPlayerPal_12b,
+        [HAIR_COLOR_FUCHSIA]          = sPlayerPal_13b,
+        [HAIR_COLOR_VIRIDIAN]         = sPlayerPal_14b,
+        [HAIR_COLOR_LAVENDER]         = sPlayerPal_15b,
+        [HAIR_COLOR_CINNABAR]         = sPlayerPal_16b,
+        [HAIR_COLOR_CELADON]          = sPlayerPal_17b
+    },
+    [SKIN_TONE_MEDIUM] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = sPlayerPal_6c,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = sPlayerPal_5c,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = sPlayerPal_4c,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = sPlayerPal_11c,
+        [HAIR_COLOR_DEFAULT]          = sPlayerPal_1c,
+        [HAIR_COLOR_ASH_BROWN]        = sPlayerPal_10c,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = sPlayerPal_2c,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = sPlayerPal_3c,
+        [HAIR_COLOR_ASH_BLONDE]       = sPlayerPal_9c,
+        [HAIR_COLOR_SAFFRON_GINGER]   = sPlayerPal_7c,
+        [HAIR_COLOR_VERMILION_AUBURN] = sPlayerPal_8c,
+        [HAIR_COLOR_CERULEAN]         = sPlayerPal_12c,
+        [HAIR_COLOR_FUCHSIA]          = sPlayerPal_13c,
+        [HAIR_COLOR_VIRIDIAN]         = sPlayerPal_14c,
+        [HAIR_COLOR_LAVENDER]         = sPlayerPal_15c,
+        [HAIR_COLOR_CINNABAR]         = sPlayerPal_16c,
+        [HAIR_COLOR_CELADON]          = sPlayerPal_17c
+    },
+    [SKIN_TONE_MEDIUM_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = sPlayerPal_6d,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = sPlayerPal_5d,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = sPlayerPal_4d,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = sPlayerPal_11d,
+        [HAIR_COLOR_DEFAULT]          = sPlayerPal_1d,
+        [HAIR_COLOR_ASH_BROWN]        = sPlayerPal_10d,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = sPlayerPal_2d,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = sPlayerPal_3d,
+        [HAIR_COLOR_ASH_BLONDE]       = sPlayerPal_9d,
+        [HAIR_COLOR_SAFFRON_GINGER]   = sPlayerPal_7d,
+        [HAIR_COLOR_VERMILION_AUBURN] = sPlayerPal_8d,
+        [HAIR_COLOR_CERULEAN]         = sPlayerPal_12d,
+        [HAIR_COLOR_FUCHSIA]          = sPlayerPal_13d,
+        [HAIR_COLOR_VIRIDIAN]         = sPlayerPal_14d,
+        [HAIR_COLOR_LAVENDER]         = sPlayerPal_15d,
+        [HAIR_COLOR_CINNABAR]         = sPlayerPal_16d,
+        [HAIR_COLOR_CELADON]          = sPlayerPal_17d
+    },
+    [SKIN_TONE_DEEP] = {
+        [HAIR_COLOR_PEWTER_BLACK]     = sPlayerPal_6e,
+        [HAIR_COLOR_BLACKTHORN_BLACK] = sPlayerPal_5e,
+        [HAIR_COLOR_NEW_BARK_BROWN]   = sPlayerPal_4e,
+        [HAIR_COLOR_MAHOGANY_BROWN]   = sPlayerPal_11e,
+        [HAIR_COLOR_DEFAULT]          = sPlayerPal_1e,
+        [HAIR_COLOR_ASH_BROWN]        = sPlayerPal_10e,
+        [HAIR_COLOR_GOLDENROD_BLONDE] = sPlayerPal_2e,
+        [HAIR_COLOR_ECRUTEAK_BLONDE]  = sPlayerPal_3e,
+        [HAIR_COLOR_ASH_BLONDE]       = sPlayerPal_9e,
+        [HAIR_COLOR_SAFFRON_GINGER]   = sPlayerPal_7e,
+        [HAIR_COLOR_VERMILION_AUBURN] = sPlayerPal_8e,
+        [HAIR_COLOR_CERULEAN]         = sPlayerPal_12e,
+        [HAIR_COLOR_FUCHSIA]          = sPlayerPal_13e,
+        [HAIR_COLOR_VIRIDIAN]         = sPlayerPal_14e,
+        [HAIR_COLOR_LAVENDER]         = sPlayerPal_15e,
+        [HAIR_COLOR_CINNABAR]         = sPlayerPal_16e,
+        [HAIR_COLOR_CELADON]          = sPlayerPal_17e
+    }
+};
+
+static const u32 sPlayerTiles[GENDER_COUNT] = {
+    [MALE]   = sRedHairSkin_Tiles,
+    [FEMALE] = sLeafHairSkin_Tiles
+};
+
+static const u32 sPlayerClothesTiles[GENDER_COUNT] = {
+    [MALE]   = sRedClothes_Tiles,
+    [FEMALE] = sLeafClothes_Tiles
+};
 
 static const u16 sPlayerRivalSpriteParams[][3] = {
     { 0, 3, 1 },
@@ -1399,6 +1599,8 @@ static void Task_MovePlayerAndGroundSprites(u8 taskId)
         {
             gSprites[data->characterSpriteId].x--;
             gSprites[data->groundSpriteId].x--;
+            if (data->clothesSpriteId < MAX_SPRITES)
+                gSprites[data->clothesSpriteId].x--;
         }
         else
         {
@@ -1412,6 +1614,8 @@ static void Task_MovePlayerAndGroundSprites(u8 taskId)
             {
                 gSprites[data->characterSpriteId].y--;
                 gSprites[data->groundSpriteId].y--;
+                if (data->clothesSpriteId < MAX_SPRITES)
+                    gSprites[data->clothesSpriteId].y--;
             }
             else
             {
@@ -1424,6 +1628,8 @@ static void Task_MovePlayerAndGroundSprites(u8 taskId)
         {
             gSprites[data->characterSpriteId].x--;
             gSprites[data->groundSpriteId].x--;
+            if (data->clothesSpriteId < MAX_SPRITES)
+                gSprites[data->clothesSpriteId].x--;
         }
         break;
     }
@@ -1436,6 +1642,12 @@ static void DestroyPlayerOrRivalSprite(void)
         struct CreditsTaskData * data = (void *)gTasks[sCreditsMgr->taskId].data;
         FreeSpriteTilesByTag(data->characterTilesTag);
         DestroySprite(&gSprites[data->characterSpriteId]);
+        if (data->clothesSpriteId < MAX_SPRITES)
+        {
+            FreeSpriteTilesByTag(data->characterClothesTag);
+            DestroySprite(&gSprites[data->clothesSpriteId]);
+        }
+
         FreeSpriteTilesByTag(data->groundTilesTag);
         DestroySprite(&gSprites[data->groundSpriteId]);
         DestroyTask(sCreditsMgr->taskId);
@@ -1450,12 +1662,15 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
     s32 x, y;
     struct SpriteTemplate sprTemplate;
     struct CompressedSpriteSheet sprSheet;
+    struct SpriteTemplate sprTemplateClothes;
+    struct CompressedSpriteSheet sprSheetClothes;
 
     if (sCreditsMgr->taskId == TASK_NONE)
     {
         taskId = CreateTask(Task_MovePlayerAndGroundSprites, 0);
         data = (void *)gTasks[taskId].data;
         sCreditsMgr->taskId = taskId;
+        bool32 isPlayer = FALSE;
         switch (sPlayerRivalSpriteParams[whichScene][2])
         {
         default:
@@ -1474,30 +1689,30 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         }
         data->spriteMoveCmd = sPlayerRivalSpriteParams[whichScene][2];
         data->characterTilesTag = GFXTAG_CHARACTER;
+        data->characterClothesTag = GFXTAG_CLOTHES;
         data->characterPalTag = TAG_NONE;
         switch (sPlayerRivalSpriteParams[whichScene][0])
         {
         case 0:
             // Player
-            if (gSaveBlock2Ptr->playerGender == MALE)
-            {
-                sprSheet.data = sPlayerMale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerMale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerMale_Pal));
-            }
-            else
-            {
-                sprSheet.data = sPlayerFemale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerFemale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerFemale_Pal));
-            }
+            isPlayer = TRUE;
+            sprSheet.data = sPlayerTiles[gSaveBlock2Ptr->playerGender];
+            sprSheet.size = 0x3000;
+            sprSheet.tag = data->characterTilesTag;
+            LoadCompressedSpriteSheet(&sprSheet);
+            const u16 *palette = sPlayerSkinHairPalettes[gSaveBlock2Ptr->skinTone][gSaveBlock2Ptr->hairColor];
+            LoadPalette(palette, OBJ_PLTT_ID(15), sizeof(palette));
+        
+            sprSheetClothes.data = sPlayerClothesTiles[gSaveBlock2Ptr->playerGender];
+            sprSheetClothes.size = 0x3000;
+            sprSheetClothes.tag = data->characterClothesTag;
+            LoadCompressedSpriteSheet(&sprSheetClothes);
+            LoadPalette(sPlayerClothes_Pal, OBJ_PLTT_ID(13), sizeof(sPlayerClothes_Pal));
+            
             break;
         case 1:
             // Rival
+            isPlayer = FALSE;
             sprSheet.data = sRival_Tiles;
             sprSheet.size = 0x3000;
             sprSheet.tag = data->characterTilesTag;
@@ -1510,6 +1725,18 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         data->characterSpriteId = CreateSprite(&sprTemplate, x, y, 0);
         gSprites[data->characterSpriteId].oam.paletteNum = 15;
         gSprites[data->characterSpriteId].subpriority = 0;
+
+        if (isPlayer)
+        {
+            sprTemplateClothes = sPlayerOrRivalSpriteTemplate;
+            sprTemplateClothes.tileTag = data->characterTilesTag;
+            data->clothesSpriteId = CreateSprite(&sprTemplateClothes, x, y, 0);
+            gSprites[data->clothesSpriteId].oam.paletteNum = 13;
+            gSprites[data->clothesSpriteId].subpriority = 0;
+        }
+        else {
+            data->clothesSpriteId = MAX_SPRITES;
+        }
 
         data->groundTilesTag = GFXTAG_GROUND;
         data->groundPalTag = TAG_NONE;

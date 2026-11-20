@@ -56,6 +56,10 @@ const u32 gObjectEventPic_Brendan_Walking[] = INCGFX_U32("graphics/object_events
 const u32 gObjectEventPic_Brendan_Walking_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brendan_Running[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brendan_Running_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u32 gObjectEventPic_BrendanNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking_hairskin.4bpp", "graphics/object_events/pics/people/brendan/running_hairskin.4bpp");
+const u32 gObjectEventPic_BrendanNormalRunningClothes[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking_clothes.4bpp", "graphics/object_events/pics/people/brendan/running_clothes.4bpp");
+
 const u32 gObjectEventPic_Brendan_AcroBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_Brendan_AcroBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_Brendan_Decorating[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -184,10 +188,9 @@ const u32 gObjectEventPic_MayFieldMove_Rival[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_MayFishing_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayWatering_Rival[] = INCGFX_U32("graphics/object_events/pics/people/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
 
-const u32 gObjectEventPic_May_Walking[] = INCGFX_U32("graphics/object_events/pics/people/may/walking_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u32 gObjectEventPic_May_Walking_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/walking_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u32 gObjectEventPic_May_Running[] = INCGFX_U32("graphics/object_events/pics/people/may/running_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u32 gObjectEventPic_May_Running_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/running_clothes.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_MayNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may/walking_hairskin.4bpp", "graphics/object_events/pics/people/may/running_hairskin.4bpp");
+const u32 gObjectEventPic_MayNormalRunningClothes[] = INCBIN_U32("graphics/object_events/pics/people/may/walking_clothes.4bpp", "graphics/object_events/pics/people/may/running_clothes.4bpp");
+
 const u32 gObjectEventPic_May_AcroBike[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike_hairskin.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_May_AcroBike_Clothes[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike_clothes.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_May_Decorating[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating_hairskin.png", ".4bpp", "-mwidth 2 -mheight 4");

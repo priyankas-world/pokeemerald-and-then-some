@@ -1204,7 +1204,9 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(gSpritePalettes_Credits);
+            LoadSpritePalettes(gSpritePalettes_Credits_PlayerBrendan);
+            const u16 *playerPalette = sBrendanSkinHairPalettes[gSaveBlock2Ptr->skinTone][gSaveBlock2Ptr->hairColor];
+            LoadSpritePaletteWithTag(playerPalette, TAG_BRENDAN);
 
             spriteId = CreateIntroBrendanSprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;
@@ -1221,7 +1223,9 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(gSpritePalettes_Credits);
+            LoadSpritePalettes(gSpritePalettes_Credits_PlayerMay);
+            const u16 *playerPalette = sMaySkinHairPalettes[gSaveBlock2Ptr->skinTone][gSaveBlock2Ptr->hairColor];
+            LoadSpritePaletteWithTag(playerPalette, TAG_MAY);
 
             spriteId = CreateIntroMaySprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;

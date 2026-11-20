@@ -8,21 +8,6 @@
 #include "graphics.h"
 #include "constants/rgb.h"
 
-/*
-    The graphics here are used by both the second scene of the intro
-    and the credit sequence, where the player bikes along a grassy path.
-
-    These graphics are placed in graphics/intro/scene_2 to keep
-    all of the intro graphics files together, though it includes
-    the related graphics that are used only by the credits.
-*/
-
-#define TAG_BICYCLE 1001
-#define TAG_BRENDAN 1002
-#define TAG_MAY     1003
-#define TAG_FLYGON_LATIOS  1004
-#define TAG_FLYGON_LATIAS  1005
-
 // Used for the Clouds/Trees/Houses sprites that pass by in the background
 #define TAG_MOVING_SCENERY 2000
 
@@ -60,12 +45,14 @@ static const u32 sHouses_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/h
 static const u16 sHouseSilhouette_Pal[]   = INCGFX_U16("graphics/intro/scene_2/house_silhouette.png", ".gbapal");
 static const u32 sHouses_Tilemap[]        = INCGFX_U32("graphics/intro/scene_2/houses_map.bin", ".smolTM");
 static const u32 sHouseSilhouette_Gfx[]   = INCGFX_U32("graphics/intro/scene_2/house_silhouette.png", ".4bpp.smol");
-static const u16 sBrendanCredits_Pal[]    = INCGFX_U16("graphics/intro/scene_2/brendan_credits.png", ".gbapal");
+static const u16 sBrendanNPCCredits_Pal[] = INCGFX_U16("graphics/intro/scene_2/brendan_credits.png", ".gbapal");
 static const u32 sBrendanCredits_Gfx[]    = INCGFX_U32("graphics/intro/scene_2/brendan_credits.png", ".4bpp.smol");
-static const u16 sMayCredits_Pal[]        = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
+static const u16 sMayNPCCredits_Pal[]     = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
 static const u16 sUnused[0xF0]            = {0};
 static const u32 sMayCredits_Gfx[]        = INCGFX_U32("graphics/intro/scene_2/may_credits.png", ".4bpp.smol");
-static const u32 sBicycle_Gfx[]           = INCGFX_U32("graphics/intro/scene_2/bicycle.png", ".4bpp.smol");
+static const u32 sBicycle_Brendan_Gfx[]   = INCGFX_U32("graphics/intro/scene_2/brendan_bicycle.png", ".4bpp.smol");
+static const u32 sBicycle_May_Gfx[]       = INCGFX_U32("graphics/intro/scene_2/may_bicycle.png", ".4bpp.smol");
+static const u16 sBicycle_Pal[]           = INCGFX_U16("graphics/intro/scene_2/player_palettes/bike.pal", ".gbapal");
 static const u16 sLatios_Pal[]            = INCGFX_U16("graphics/intro/scene_2/latios.png", ".gbapal");
 static const u32 sLatios_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/latios.png", ".4bpp.smol");
 static const u16 sLatias_Pal[]            = INCGFX_U16("graphics/intro/scene_2/latias.png", ".gbapal");
@@ -499,10 +486,12 @@ static const union AnimCmd *const sAnims_Bicycle[] =
     sAnim_Bicycle
 };
 
+// Bicycle use the same palette. There are two bicycle images (one for Brendan, one for May)
+// that are indexed differently.
 static const struct SpriteTemplate sSpriteTemplate_BrendanBicycle =
 {
     .tileTag = TAG_BICYCLE,
-    .paletteTag = TAG_BRENDAN,
+    .paletteTag = TAG_BICYCLE,
     .oam = &sOamData_Bicycle,
     .anims = sAnims_Bicycle,
     .callback = SpriteCB_Bicycle
@@ -511,7 +500,7 @@ static const struct SpriteTemplate sSpriteTemplate_BrendanBicycle =
 static const struct SpriteTemplate sSpriteTemplate_MayBicycle =
 {
     .tileTag = TAG_BICYCLE,
-    .paletteTag = TAG_MAY,
+    .paletteTag = TAG_BICYCLE,
     .oam = &sOamData_Bicycle,
     .anims = sAnims_Bicycle,
     .callback = SpriteCB_Bicycle
@@ -584,7 +573,17 @@ const struct CompressedSpriteSheet gSpriteSheet_IntroMay[] =
 const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
 {
     {
-        .data = sBicycle_Gfx,
+        .data = sBicycle_Brendan_Gfx,
+        .size = 0x1000,
+        .tag = TAG_BICYCLE
+    },
+    {}
+};
+
+const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle_May[] =
+{
+    {
+        .data = sBicycle_May_Gfx,
         .size = 0x1000,
         .tag = TAG_BICYCLE
     },
@@ -644,7 +643,17 @@ const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] =
 const struct CompressedSpriteSheet gSpriteSheet_CreditsBicycle[] =
 {
     {
-        .data = sBicycle_Gfx,
+        .data = sBicycle_Brendan_Gfx,
+        .size = 0x1000,
+        .tag = TAG_BICYCLE
+    },
+    {}
+};
+
+const struct CompressedSpriteSheet gSpriteSheet_CreditsBicycle_May[] =
+{
+    {
+        .data = sBicycle_May_Gfx,
         .size = 0x1000,
         .tag = TAG_BICYCLE
     },
@@ -673,12 +682,22 @@ static const struct CompressedSpriteSheet sSpriteSheet_Latias[] =
     {}
 };
 
-const struct SpritePalette gSpritePalettes_Credits[] =
+
+const struct SpritePalette gSpritePalettes_Credits_PlayerBrendan[] =
 {
-    { .data = sBrendanCredits_Pal, .tag = TAG_BRENDAN },
-    { .data = sMayCredits_Pal,     .tag = TAG_MAY },
-    { .data = sLatios_Pal,         .tag = TAG_FLYGON_LATIOS },
-    { .data = sLatias_Pal,         .tag = TAG_FLYGON_LATIAS },
+    { .data = sMayNPCCredits_Pal,     .tag = TAG_MAY },
+    { .data = sBicycle_Pal,           .tag = TAG_BICYCLE },
+    { .data = sLatios_Pal,            .tag = TAG_FLYGON_LATIOS },
+    { .data = sLatias_Pal,            .tag = TAG_FLYGON_LATIAS },
+    {}
+};
+
+const struct SpritePalette gSpritePalettes_Credits_PlayerMay[] =
+{
+    { .data = sBrendanNPCCredits_Pal, .tag = TAG_BRENDAN },
+    { .data = sBicycle_Pal,           .tag = TAG_BICYCLE },
+    { .data = sLatios_Pal,            .tag = TAG_FLYGON_LATIOS },
+    { .data = sLatias_Pal,            .tag = TAG_FLYGON_LATIAS },
     {}
 };
 
