@@ -4,18 +4,27 @@ This is a fork of a [fork](https://github.com/friend-safari) of [pokeemerald-exp
 
 ## Features in this branch
 - Text Decap Script: for more info and how to run, check out the [README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
-- Fire Red and Leaf Green background music now plays on the start screen and during trainer encounters (previously, Ruby/Sapphire/Emerald music was played)
+
+## FRLG-specific additions
 - Window menu frames from Fire Red and Leaf Green - there are now 28 frames to choose from
 - Roaming Johto legendary spawns in the Fire Red/Leaf Green post game (Entei if player chose Bulbasaur, Raikou if player chose Squirtle, Suicune if player chose Charmander, just like the originals)
-- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/misc_prefs.h`)
-- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/misc_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
-- A flag to skip Professor Oak's text during the first battle against the rival
+- Fire Red and Leaf Green background music now plays on the start screen and during trainer encounters (previously, Ruby/Sapphire/Emerald music was played)
+
+## Fixes
+- A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases (which I discovered when I was poking around the code)
+- Updated fatal assertf condition from `> 0` to `>= 0` in `bg.c`/`BgTileAllocOp`. In `BgTileAllocOpUnchecked`, 0 is a valid return value for modes 1 and 2 when all tiles have been allocated, but because of the prior assert condition, the game crashed during scenarios that involved decompressing and loading specific BG tiles (such as the starter Pokémon scenes during the end credits). Do let me know if 0 is, in fact, an invalid return value in some cases and I will update accordingly.
+
+## Non-essential Tweaks
 - Replaced remaining instances of "Item Finder" text with updated "Dowsing Machine" 
 - Koga's daughter is correctly named Janine in the Fame Checker (how did that make it into the original games?)
 - Changed "loto" to "lotto" because I'm pretty sure it's "lotto" (as in lottery ticket)
 - Changed "Winstrate's House" to "Winstrates' House" ...because the family lives there, not just one
 - Fixed the French spoken by one of the sailors on the S.S. Anne; he now refers to the female player as "ma petite" (feminine) instead of "mon petit" (masculine)
-- A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases, which I discovered when I was poking around the code
+
+## Additional Flags
+- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/misc_prefs.h`)
+- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/misc_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
+- A flag to skip Professor Oak's text during the first battle against the rival
 
 
 # About `pokeemerald-expansion`
