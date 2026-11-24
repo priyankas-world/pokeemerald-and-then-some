@@ -189,12 +189,13 @@ struct CreditsTaskData
     u8 spriteMoveCmd;
     u8 characterSpriteId; // Player or rival
     u16 characterTilesTag;
-    u8 clothesSpriteId;
-    u16 characterClothesTag;
     u16 characterPalTag;
     u8 groundSpriteId;
     u16 groundTilesTag;
     u16 groundPalTag;
+    u8 clothesSpriteId;
+    u16 clothesTilesTag;
+    u16 clothesPalTag;
 };
 
 EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
@@ -206,6 +207,7 @@ static bool32 DoCreditsMonScene(void);
 static bool32 DoCopyrightOrTheEndGfxScene(void);
 static void DestroyPlayerOrRivalSprite(void);
 static void LoadPlayerOrRivalSprite(u8 a0);
+static const u16 *GetPlayerSkinHairPalette(u8 skinTone, u8 hairColor);
 
 static const struct BgTemplate sBgTemplates_MonSceneOrTheEnd[] = {
     {
@@ -578,11 +580,11 @@ static const struct WindowTemplate sCreditsWindowTemplate = {
 
 
 
-static const u16 sPlayerClothes_Pal   = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_clothes.pal", ".gbapal");
-static const u32 sRedHairSkin_Tiles[]   = INCGFX_U32("graphics/credits_frlg/red_hairskin.png", ".4bpp.smol");
-static const u32 sLeafHairSkin_Tiles[]   = INCGFX_U32("graphics/credits_frlg/leaf_hairskin.png", ".4bpp.smol");
+static const u16 sPlayerClothes_Pal[]  = INCGFX_U16("graphics/credits_frlg/player_palettes/player_credits_clothes.pal", ".gbapal");
+static const u32 sRedHairSkin_Tiles[]  = INCGFX_U32("graphics/credits_frlg/red_hairskin.png", ".4bpp.smol");
+static const u32 sLeafHairSkin_Tiles[] = INCGFX_U32("graphics/credits_frlg/leaf_hairskin.png", ".4bpp.smol");
 static const u32 sRedClothes_Tiles[]   = INCGFX_U32("graphics/credits_frlg/red_clothes.png", ".4bpp.smol");
-static const u32 sLeafClothes_Tiles[]   = INCGFX_U32("graphics/credits_frlg/leaf_clothes.png", ".4bpp.smol");
+static const u32 sLeafClothes_Tiles[]  = INCGFX_U32("graphics/credits_frlg/leaf_clothes.png", ".4bpp.smol");
 static const u16 sRival_Pal[]          = INCGFX_U16("graphics/credits_frlg/rival.png", ".gbapal");
 static const u32 sRival_Tiles[]        = INCGFX_U32("graphics/credits_frlg/rival.png", ".4bpp.smol");
 static const u16 sGround_Grass_Pal[]   = INCGFX_U16("graphics/credits_frlg/ground_grass.png", ".gbapal");
@@ -776,12 +778,12 @@ static const u16 *const sPlayerSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUN
     }
 };
 
-static const u32 sPlayerTiles[GENDER_COUNT] = {
+static const u32 *const sPlayerTiles[GENDER_COUNT] = {
     [MALE]   = sRedHairSkin_Tiles,
     [FEMALE] = sLeafHairSkin_Tiles
 };
 
-static const u32 sPlayerClothesTiles[GENDER_COUNT] = {
+static const u32 *const sPlayerClothesTiles[GENDER_COUNT] = {
     [MALE]   = sRedClothes_Tiles,
     [FEMALE] = sLeafClothes_Tiles
 };
@@ -806,6 +808,18 @@ static const struct OamData sOamData_PlayerOrRival = {
     .paletteNum = 15
 };
 
+static const struct OamData sOamData_PlayerClothes = {
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .mosaic = FALSE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = ST_OAM_SQUARE,
+    .size = ST_OAM_SIZE_3,
+    .tileNum = 0x000,
+    .priority = 0,
+    .paletteNum = 13
+};
+
 const union AnimCmd sAnimCmds_PlayerOrRival[] = {
     ANIMCMD_FRAME(0x000, 8),
     ANIMCMD_FRAME(0x040, 8),
@@ -822,6 +836,13 @@ const union AnimCmd *const sAnimCmdTable_PlayerOrRival[] = {
 
 static const struct SpriteTemplate sPlayerOrRivalSpriteTemplate = {
     .oam = &sOamData_PlayerOrRival,
+    .anims = sAnimCmdTable_PlayerOrRival,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sPlayerClothesSpriteTemplate = {
+    .oam = &sOamData_PlayerClothes,
     .anims = sAnimCmdTable_PlayerOrRival,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
@@ -866,6 +887,7 @@ const union AnimCmd *const sAnimCmdTable_GroundStatic[] = {
 
 static const struct SpriteTemplate sGroundSpriteTemplate_Running = {
     .oam = &sOamData_Ground,
+    .tileTag = GFXTAG_GROUND,
     .anims = sAnimCmdTable_GroundRunning,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
@@ -873,6 +895,7 @@ static const struct SpriteTemplate sGroundSpriteTemplate_Running = {
 
 static const struct SpriteTemplate sGroundSpriteTemplate_Static = {
     .oam = &sOamData_Ground,
+    .tileTag = GFXTAG_GROUND,
     .anims = sAnimCmdTable_GroundStatic,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
@@ -1205,7 +1228,7 @@ static s32 RollCredits(void)
         case CREDITSSCRCMD_MAPNEXT:
             sCreditsMgr->mainseqno = CREDITSSCENE_MAPNEXT_DESTROYWINDOW;
             sCreditsMgr->whichMon = sCreditsScript[sCreditsMgr->scrcmdidx].param;
-            FadeSelectedPals(1, 0, 0x3FFFFFFF);
+            FadeSelectedPals(1, 0, 0x0FFFFFFF);
             break;
         case CREDITSSCRCMD_MAP:
             sCreditsMgr->mainseqno = CREDITSSCENE_MAP_LOADMAP_CREATESPRITES;
@@ -1642,17 +1665,23 @@ static void DestroyPlayerOrRivalSprite(void)
         struct CreditsTaskData * data = (void *)gTasks[sCreditsMgr->taskId].data;
         FreeSpriteTilesByTag(data->characterTilesTag);
         DestroySprite(&gSprites[data->characterSpriteId]);
-        if (data->clothesSpriteId < MAX_SPRITES)
-        {
-            FreeSpriteTilesByTag(data->characterClothesTag);
-            DestroySprite(&gSprites[data->clothesSpriteId]);
-        }
-
+        FreeSpriteTilesByTag(data->clothesTilesTag);
+        DestroySprite(&gSprites[data->clothesSpriteId]);
         FreeSpriteTilesByTag(data->groundTilesTag);
         DestroySprite(&gSprites[data->groundSpriteId]);
         DestroyTask(sCreditsMgr->taskId);
         sCreditsMgr->taskId = TASK_NONE;
     }
+}
+
+static const u16 *GetPlayerSkinHairPalette(u8 skinTone, u8 hairColor)
+{
+    if (skinTone  >= SKIN_TONE_COUNT)  
+        skinTone = SKIN_TONE_LIGHT;
+    if (hairColor >= HAIR_COLOR_COUNT) 
+        hairColor = HAIR_COLOR_DEFAULT; 
+
+     return sPlayerSkinHairPalettes[skinTone][hairColor];
 }
 
 static void LoadPlayerOrRivalSprite(u8 whichScene)
@@ -1689,8 +1718,9 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         }
         data->spriteMoveCmd = sPlayerRivalSpriteParams[whichScene][2];
         data->characterTilesTag = GFXTAG_CHARACTER;
-        data->characterClothesTag = GFXTAG_CLOTHES;
+        data->clothesTilesTag = GFXTAG_CLOTHES;
         data->characterPalTag = TAG_NONE;
+        data->clothesPalTag = TAG_NONE;
         switch (sPlayerRivalSpriteParams[whichScene][0])
         {
         case 0:
@@ -1700,14 +1730,14 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
             sprSheet.size = 0x3000;
             sprSheet.tag = data->characterTilesTag;
             LoadCompressedSpriteSheet(&sprSheet);
-            const u16 *palette = sPlayerSkinHairPalettes[gSaveBlock2Ptr->skinTone][gSaveBlock2Ptr->hairColor];
-            LoadPalette(palette, OBJ_PLTT_ID(15), sizeof(palette));
+            const u16 *palette = GetPlayerSkinHairPalette(gSaveBlock2Ptr->skinTone, gSaveBlock2Ptr->hairColor);
+            LoadPalette(palette, OBJ_PLTT_ID(15), PLTT_SIZE_4BPP);
         
             sprSheetClothes.data = sPlayerClothesTiles[gSaveBlock2Ptr->playerGender];
             sprSheetClothes.size = 0x3000;
-            sprSheetClothes.tag = data->characterClothesTag;
+            sprSheetClothes.tag = data->clothesTilesTag;
             LoadCompressedSpriteSheet(&sprSheetClothes);
-            LoadPalette(sPlayerClothes_Pal, OBJ_PLTT_ID(13), sizeof(sPlayerClothes_Pal));
+            LoadPalette(sPlayerClothes_Pal, OBJ_PLTT_ID(14), sizeof(sPlayerClothes_Pal));
             
             break;
         case 1:
@@ -1725,17 +1755,15 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         data->characterSpriteId = CreateSprite(&sprTemplate, x, y, 0);
         gSprites[data->characterSpriteId].oam.paletteNum = 15;
         gSprites[data->characterSpriteId].subpriority = 0;
+        data->clothesSpriteId = MAX_SPRITES;
 
         if (isPlayer)
         {
-            sprTemplateClothes = sPlayerOrRivalSpriteTemplate;
-            sprTemplateClothes.tileTag = data->characterTilesTag;
+            sprTemplateClothes = sPlayerClothesSpriteTemplate;
+            sprTemplateClothes.tileTag = data->clothesTilesTag;
             data->clothesSpriteId = CreateSprite(&sprTemplateClothes, x, y, 0);
-            gSprites[data->clothesSpriteId].oam.paletteNum = 13;
+            gSprites[data->clothesSpriteId].oam.paletteNum = 14;
             gSprites[data->clothesSpriteId].subpriority = 0;
-        }
-        else {
-            data->clothesSpriteId = MAX_SPRITES;
         }
 
         data->groundTilesTag = GFXTAG_GROUND;
@@ -1744,40 +1772,40 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         {
         case 0:
             sprSheet.data = sGround_Grass_Tiles;
-            sprSheet.size = 0x3000;
+            sprSheet.size = 0x2000;
             sprSheet.tag = data->groundTilesTag;
             LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sGround_Grass_Pal, OBJ_PLTT_ID(14), sizeof(sGround_Grass_Pal));
+            LoadPalette(sGround_Grass_Pal, OBJ_PLTT_ID(13), sizeof(sGround_Grass_Pal));
             sprTemplate = sGroundSpriteTemplate_Running;
             break;
         case 1:
             sprSheet.data = sGround_Grass_Tiles;
-            sprSheet.size = 0x3000;
+            sprSheet.size = 0x2000;
             sprSheet.tag = data->groundTilesTag;
             LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sGround_Grass_Pal, OBJ_PLTT_ID(14), sizeof(sGround_Grass_Pal));
+            LoadPalette(sGround_Grass_Pal, OBJ_PLTT_ID(13), sizeof(sGround_Grass_Pal));
             sprTemplate = sGroundSpriteTemplate_Static;
             break;
         case 2:
             sprSheet.data = sGround_Dirt_Tiles;
-            sprSheet.size = 0x3000;
+            sprSheet.size = 0x2000;
             sprSheet.tag = data->groundTilesTag;
             LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sGround_Dirt_Pal, OBJ_PLTT_ID(14), sizeof(sGround_Dirt_Pal));
+            LoadPalette(sGround_Dirt_Pal, OBJ_PLTT_ID(13), sizeof(sGround_Dirt_Pal));
             sprTemplate = sGroundSpriteTemplate_Running;
             break;
         case 3:
             sprSheet.data = sGround_City_Tiles;
-            sprSheet.size = 0x3000;
+            sprSheet.size = 0x2000;
             sprSheet.tag = data->groundTilesTag;
             LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sGround_City_Pal, OBJ_PLTT_ID(14), sizeof(sGround_City_Pal));
+            LoadPalette(sGround_City_Pal, OBJ_PLTT_ID(13), sizeof(sGround_City_Pal));
             sprTemplate = sGroundSpriteTemplate_Running;
             break;
         }
         sprTemplate.tileTag = data->groundTilesTag;
         data->groundSpriteId = CreateSprite(&sprTemplate, x, y + 38, 0);
-        gSprites[data->groundSpriteId].oam.paletteNum = 14;
+        gSprites[data->groundSpriteId].oam.paletteNum = 13;
         gSprites[data->groundSpriteId].subpriority = 1;
     }
 }
