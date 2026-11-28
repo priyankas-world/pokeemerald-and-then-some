@@ -1,6 +1,7 @@
 #include "global.h"
 #include "berry_tag_screen.h"
 #include "berry.h"
+#include "berry_pouch.h"
 #include "decompress.h"
 #include "event_object_movement.h"
 #include "item_menu.h"
@@ -570,7 +571,8 @@ static void Task_HandleInput(u8 taskId)
 static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
 {
     s16 *data = gTasks[taskId].data;
-    s16 currPocketPosition = gBagPosition.scrollPosition[POCKET_BERRIES] + gBagPosition.cursorPosition[POCKET_BERRIES];
+    s16 currPocketPosition = IS_FRLG ? sBerryPouchPosition.listMenuScrollOffset + sBerryPouchPosition.listMenuSelectedRow 
+        : gBagPosition.scrollPosition[POCKET_BERRIES] + gBagPosition.cursorPosition[POCKET_BERRIES];
     u32 newPocketPosition = currPocketPosition + toMove;
     if (newPocketPosition < NUM_BERRIES && GetBagItemId(POCKET_BERRIES, newPocketPosition) != ITEM_NONE)
     {
@@ -588,8 +590,8 @@ static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
 
 static void HandleBagCursorPositionChange(s8 toMove)
 {
-    u16 *scrollPos = &gBagPosition.scrollPosition[POCKET_BERRIES];
-    u16 *cursorPos = &gBagPosition.cursorPosition[POCKET_BERRIES];
+    u16 *scrollPos = IS_FRLG ? &sBerryPouchPosition.listMenuScrollOffset : &gBagPosition.scrollPosition[POCKET_BERRIES];
+    u16 *cursorPos = IS_FRLG ? &sBerryPouchPosition.listMenuSelectedRow : &gBagPosition.cursorPosition[POCKET_BERRIES];
     if (toMove > 0)
     {
         if (*cursorPos < 4 || GetBagItemId(POCKET_BERRIES, *scrollPos + 8) == 0)

@@ -383,7 +383,7 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
     gMultiuseListMenuTemplate.windowId = windowId;
     gMultiuseListMenuTemplate.items = items;
     gMultiuseListMenuTemplate.totalItems = argc;
-    gMultiuseListMenuTemplate.maxShowed = maxBeforeScroll;
+    gMultiuseListMenuTemplate.maxShown = maxBeforeScroll;
     gMultiuseListMenuTemplate.moveCursorFunc = MultichoiceDynamic_MoveCursor;
 
     taskId = CreateTask(Task_HandleScrollingMultichoiceInput, 80);

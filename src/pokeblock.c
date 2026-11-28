@@ -68,7 +68,7 @@ struct PokeblockMenuStruct
     u8 numActions;
     u8 caseId;
     u8 itemsNo;
-    u8 maxShowed;
+    u8 maxShown;
     struct ListMenuItem items[POKEBLOCKS_COUNT + 1];
     u8 menuItemsStrings[POKEBLOCKS_COUNT + 1][32]; // + 1 because of STOW CASE item
     u8 pokeblockCaseSpriteId;
@@ -101,7 +101,7 @@ static bool8 InitPokeblockMenu(void);
 static bool8 LoadPokeblockMenuGfx(void);
 static void HandleInitBackgrounds(void);
 static void HandleInitWindows(void);
-static void SetMenuItemsCountAndMaxShowed(void);
+static void SetMenuItemsCountAndMaxShown(void);
 static void LimitMenuScrollAndRow(void);
 static void SetInitialScroll(void);
 static void UpdatePokeblockList(void);
@@ -451,7 +451,7 @@ static const struct ListMenuTemplate sPokeblockListMenuTemplate =
     .moveCursorFunc = MovePokeblockMenuCursor,
     .itemPrintFunc = NULL,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = WIN_LIST,
     .header_X = 0,
     .item_X = 1,
@@ -586,7 +586,7 @@ static bool8 InitPokeblockMenu(void)
         gMain.state++;
         break;
     case 8:
-        SetMenuItemsCountAndMaxShowed();
+        SetMenuItemsCountAndMaxShown();
         LimitMenuScrollAndRow();
         SetInitialScroll();
         gMain.state++;
@@ -755,7 +755,7 @@ static void UpdatePokeblockList(void)
     gMultiuseListMenuTemplate.fontId = FONT_NARROW;
     gMultiuseListMenuTemplate.totalItems = sPokeblockMenu->itemsNo;
     gMultiuseListMenuTemplate.items = sPokeblockMenu->items;
-    gMultiuseListMenuTemplate.maxShowed = sPokeblockMenu->maxShowed;
+    gMultiuseListMenuTemplate.maxShown = sPokeblockMenu->maxShown;
 }
 
 static void PutPokeblockListMenuString(u8 *dst, u16 pkblId)
@@ -891,7 +891,7 @@ void ResetPokeblockScrollPositions(void)
     sSavedPokeblockData.scrollOffset = 0;
 }
 
-static void SetMenuItemsCountAndMaxShowed(void)
+static void SetMenuItemsCountAndMaxShown(void)
 {
     u16 i;
 
@@ -906,17 +906,17 @@ static void SetMenuItemsCountAndMaxShowed(void)
     sPokeblockMenu->itemsNo++; // STOW CASE menu item
 
     if (sPokeblockMenu->itemsNo > MAX_MENU_ITEMS)
-        sPokeblockMenu->maxShowed = MAX_MENU_ITEMS;
+        sPokeblockMenu->maxShown = MAX_MENU_ITEMS;
     else
-        sPokeblockMenu->maxShowed = sPokeblockMenu->itemsNo;
+        sPokeblockMenu->maxShown = sPokeblockMenu->itemsNo;
 }
 
 static void LimitMenuScrollAndRow(void)
 {
     if (sSavedPokeblockData.scrollOffset != 0)
     {
-        if (sSavedPokeblockData.scrollOffset + sPokeblockMenu->maxShowed > sPokeblockMenu->itemsNo)
-            sSavedPokeblockData.scrollOffset = sPokeblockMenu->itemsNo - sPokeblockMenu->maxShowed;
+        if (sSavedPokeblockData.scrollOffset + sPokeblockMenu->maxShown > sPokeblockMenu->itemsNo)
+            sSavedPokeblockData.scrollOffset = sPokeblockMenu->itemsNo - sPokeblockMenu->maxShown;
     }
 
     if (sSavedPokeblockData.scrollOffset + sSavedPokeblockData.selectedRow >= sPokeblockMenu->itemsNo)
@@ -935,7 +935,7 @@ static void SetInitialScroll(void)
         u8 i;
 
         for (i = 0;
-             (i < sSavedPokeblockData.selectedRow - MENU_MIDPOINT) && (sSavedPokeblockData.scrollOffset + sPokeblockMenu->maxShowed != sPokeblockMenu->itemsNo);
+             (i < sSavedPokeblockData.selectedRow - MENU_MIDPOINT) && (sSavedPokeblockData.scrollOffset + sPokeblockMenu->maxShown != sPokeblockMenu->itemsNo);
              sSavedPokeblockData.selectedRow--, sSavedPokeblockData.scrollOffset++, i++);
     }
 }
@@ -944,7 +944,7 @@ static void CreateScrollArrows(void)
 {
     if (sPokeblockMenu->arrowTaskId == TASK_NONE)
     {
-        sPokeblockMenu->arrowTaskId = AddScrollIndicatorArrowPairParameterized(SCROLL_ARROW_UP, 0xB0, 8, 0x98, sPokeblockMenu->itemsNo - sPokeblockMenu->maxShowed,
+        sPokeblockMenu->arrowTaskId = AddScrollIndicatorArrowPairParameterized(SCROLL_ARROW_UP, 0xB0, 8, 0x98, sPokeblockMenu->itemsNo - sPokeblockMenu->maxShown,
                                                                                TAG_SCROLL_ARROW, TAG_SCROLL_ARROW, &sSavedPokeblockData.scrollOffset);
     }
 }
@@ -1258,7 +1258,7 @@ static void TossPokeblock(u8 taskId)
 
         DestroyListMenuTask(tListTaskId, scrollOffset, selectedRow);
         DrawPokeblockMenuHighlight(*selectedRow, TILE_HIGHLIGHT_NONE);
-        SetMenuItemsCountAndMaxShowed();
+        SetMenuItemsCountAndMaxShown();
         LimitMenuScrollAndRow();
         UpdatePokeblockList();
         tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollOffset, *selectedRow);

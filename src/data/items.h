@@ -19,6 +19,143 @@
 
 // Shared Item Description entries
 
+#if FRLG_BAG_GFX
+static const u8 sFullHealDesc[]       = _("Heals all the "
+                                          "status problems of "
+                                          "\none Pokémon.");
+
+static const u8 sPokeDollDesc[]       = _("Use to flee from "
+                                          "any battle with "
+                                          "\na wild Pokémon.");
+
+static const u8 sMaxReviveDesc[]      = _("Revives a fainted "
+                                          "Pokémon with\nall "
+                                          "its HP.");
+
+static const u8 sHealthFeatherDesc[]  = _("An item that raises "
+                                          "the base HP\nof "
+                                          "a Pokémon.");
+
+static const u8 sMuscleFeatherDesc[]  = _("An item that raises "
+                                          "the base\nAttack of "
+                                          "a Pokémon.");
+
+static const u8 sResistFeatherDesc[]  = _("An item that raises "
+                                          "the base\nDefense "
+                                          "of a Pokémon.");
+
+static const u8 sGeniusFeatherDesc[]  = _("An item that raises "
+                                          "the base Sp.\nAtk. "
+                                          "of a Pokémon.");
+
+static const u8 sCleverFeatherDesc[]  = _("An item that raises "
+                                          "the base Sp.\nDef. "
+                                          "of a Pokémon.");
+
+static const u8 sSwiftFeatherDesc[]   = _("An item that raises "
+                                          "the base\nSpeed of "
+                                          "a Pokémon.");
+
+static const u8 sBigMushroomDesc[]    = _("A rare mushroom "
+                                          "that would sell\nat a "
+                                          "high price.");
+
+static const u8 sShardsDesc[]         = _("A shard from an "
+                                          "ancient item. Can\n"
+                                          "be sold cheaply.");
+
+static const u8 sRootFossilDesc[]     = _("A fossil of an "
+                                          "ancient, seafloor-"
+                                          "\ndwelling Pokémon.");
+
+static const u8 sFossilizedFishDesc[] = _("A fossil of an "
+                                          "ancient, sea-"
+                                          "\ndwelling Pokémon.");
+
+static const u8 sBeadMailDesc[]       = _("Mail featuring a "
+                                          "sketch of the "
+                                          "\nholding Pokémon.");
+
+static const u8 sEvolutionStoneDesc[] = _("Makes certain "
+                                          "species of Pokémon\n"
+                                          "evolve.");
+
+static const u8 sNectarDesc[]         = _("Flower nectar that "
+                                          "changes the\nform "
+                                          "of certain Pokémon.");
+
+static const u8 sCharizarditeDesc[]   = _("This stone enables "
+                                          "Charizard to\nMega "
+                                          "Evolve in battle.");
+
+static const u8 sMewtwoniteDesc[]     = _("This stone enables "
+                                          "Mewtwo to Mega\n"
+                                          "Evolve in battle.");
+
+static const u8 sRaichuniteDesc[]     = _("This stone enables "
+                                          "Raichu to Mega\n"
+                                          "Evolve in battle.");
+
+static const u8 sAbsoliteDesc[]       = _("This stone enables "
+                                          "Absol to Mega "
+                                          "\nEvolve in battle.");
+
+static const u8 sGarchompiteDesc[]    = _("This stone enables "
+                                          "Garchomp to\nMega "
+                                          "Evolve in battle.");
+
+static const u8 sLucarioniteDesc[]    = _("This stone enables "
+                                          "Lucario to\nMega "
+                                          "Evolve in battle.");
+
+static const u8 sSeaIncenseDesc[]     = _("A hold item that "
+                                          "slightly boosts "
+                                          "\nWater-type moves.");
+
+static const u8 sOddIncenseDesc[]     = _("A hold item that "
+                                          "boosts Psychic-"
+                                          "\ntype moves.");
+
+static const u8 sRockIncenseDesc[]    = _("A hold item that "
+                                          "raises the power\nof "
+                                          "Rock-type moves.");
+
+static const u8 sFullIncenseDesc[]    = _("A held item that "
+                                          "makes the holder\n"
+                                          "move slower.");
+
+static const u8 sRoseIncenseDesc[]    = _("A hold item that "
+                                          "raises the power\nof "
+                                          "Grass-type moves.");
+
+static const u8 sLuckIncenseDesc[]    = _("Doubles money in "
+                                          "battle if the "
+                                          "\nholder takes part.");
+
+static const u8 sPureIncenseDesc[]    = _("A hold item that "
+                                          "helps repel wild\n"
+                                          "Pokémon.");
+
+static const u8 sKingsRockDesc[]      = _("A hold item that "
+                                          "may cause\nflinching "
+                                          "when the foe is hit.");
+
+static const u8 sFigyBerryDesc[]      = _("A hold item that "
+                                          "restores HP but "
+                                          "\nmay confuse.");
+
+static const u8 sKeyToRoomDesc[]      = _("A key that opens a "
+                                          "door inside\nthe "
+                                          "Abandoned Ship.");
+
+static const u8 sTeraShardDesc[]      = _("These shards may "
+                                          "form when a Tera\n"
+                                          "Pokémon faints.");
+
+static const u8 sGenericMulchDesc[]   = _("A fertilizer that "
+                                          "is unsuitable\nfor "
+                                          "local soil.");
+#else
 static const u8 sFullHealDesc[]       = _("Heals all the\n"
                                           "status problems of\n"
                                           "one Pokémon.");
@@ -143,10 +280,6 @@ static const u8 sFigyBerryDesc[]      = _("A hold item that\n"
                                           "restores HP but\n"
                                           "may confuse.");
 
-const u8 gQuestionMarksItemName[] = _("????????");
-
-static const u8 sQuestionMarksDesc[]  = _("?????");
-
 static const u8 sKeyToRoomDesc[]      = _("A key that opens a\n"
                                           "door inside the\n"
                                           "Abandoned Ship.");
@@ -158,6 +291,11 @@ static const u8 sTeraShardDesc[]      = _("These shards may\n"
 static const u8 sGenericMulchDesc[]   = _("A fertilizer that\n"
                                           "is unsuitable for\n"
                                           "local soil.");
+#endif
+
+const u8 gQuestionMarksItemName[] = _("????????");
+
+static const u8 sQuestionMarksDesc[]  = _("?????");
 
 const struct ItemInfo gItemsInfo[] =
 {
@@ -180,10 +318,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Strange Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An unusual Ball "
+            "warped through "
+            "\nspace and time."),
+        #else
         .description = COMPOUND_STRING(
             "An unusual Ball\n"
             "warped through\n"
             "space and time."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -196,10 +341,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Poké Ball"),
         .price = 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tool used for "
+            "catching wild "
+            "\nPokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A tool used for\n"
             "catching wild\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -212,10 +364,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Great Ball"),
         .price = 600,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A good Ball with a "
+            "higher catch\nrate "
+            "than a Poké Ball."),
+        #else
         .description = COMPOUND_STRING(
             "A good Ball with a\n"
             "higher catch rate\n"
             "than a Poké Ball."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -228,10 +387,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Ultra Ball"),
         .price = (I_PRICE >= GEN_7) ? 800 : 1200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A better Ball with "
+            "a higher catch\nrate "
+            "than a Great Ball."),
+        #else
         .description = COMPOUND_STRING(
             "A better Ball with\n"
             "a higher catch rate\n"
             "than a Great Ball."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -244,10 +410,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Master Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The best Ball that "
+            "catches a\nPokémon "
+            "without fail."),
+        #else
         .description = COMPOUND_STRING(
             "The best Ball that\n"
             "catches a Pokémon\n"
             "without fail."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -260,10 +433,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Premier Ball"),
         .price = (I_PRICE >= GEN_7) ? 20 : 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A rare Ball made "
+            "in commemoration\n"
+            "of some event."),
+        #else
         .description = COMPOUND_STRING(
             "A rare Ball made\n"
             "in commemoration\n"
             "of some event."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -276,10 +456,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Heal Ball"),
         .price = 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A remedial Ball "
+            "that restores "
+            "\ncaught Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A remedial Ball\n"
             "that restores\n"
             "caught Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -292,10 +479,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Net Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "well on Water-\nand "
+            "Bug-type Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "well on Water- and\n"
             "Bug-type Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -308,10 +502,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Nest Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "better on\nweaker "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on weaker\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -324,10 +525,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dive Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "better on\nPokémon "
+            "on the ocean floor."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on Pokémon\n"
             "on the ocean floor."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -340,10 +548,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dusk Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Works well if "
+            "used in a "
+            "dark\nplace."),
+        #else
         .description = COMPOUND_STRING(
             "Works well if\n"
             "used in a\n"
             "dark place."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -356,10 +571,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Timer Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that gains "
+            "power in\nbattles "
+            "taking many turns."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that gains\n"
             "power in battles\n"
             "taking many turns."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -372,10 +594,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Quick Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Works well if "
+            "used on the "
+            "first\nturn."),
+        #else
         .description = COMPOUND_STRING(
             "Works well if\n"
             "used on the\n"
             "first turn."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -388,10 +617,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Repeat Ball"),
         .price = 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "better on\nPokémon "
+            "caught before."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on Pokémon\n"
             "caught before."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -404,10 +640,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Luxury Ball"),
         .price = (I_PRICE >= GEN_8) ? 3000 : 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A cozy Ball that "
+            "makes Pokémon "
+            "\nmore friendly."),
+        #else
         .description = COMPOUND_STRING(
             "A cozy Ball that\n"
             "makes Pokémon\n"
             "more friendly."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -420,10 +663,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Level Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "well on lower "
+            "\nlevel Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "well on lower\n"
             "level Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -436,10 +686,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Lure Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "well on fished "
+            "\nup Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "well on fished\n"
             "up Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -452,10 +709,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Moon Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that works "
+            "well on Moon "
+            "\nStone users."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "well on Moon\n"
             "Stone users."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -468,10 +732,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Friend Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball that makes "
+            "a Pokémon\nfriendly "
+            "when caught."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball that makes\n"
             "a Pokémon friendly\n"
             "when caught."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -484,10 +755,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Love Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Works well on "
+            "Pokémon of the "
+            "\nopposite gender."),
+        #else
         .description = COMPOUND_STRING(
             "Works well on\n"
             "Pokémon of the\n"
             "opposite gender."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -500,10 +778,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fast Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Works well on "
+            "very fast "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Works well on\n"
             "very fast\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -516,10 +801,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Heavy Ball"),
         .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Works well on "
+            "very heavy "
+            "\nPokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Works well on\n"
             "very heavy\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -532,6 +824,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dream Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_DREAM_BALL_MODIFIER >= GEN_8
+            "A Ball that works "
+            "well on\nsleeping "
+            "Pokémon."),
+        #else
+            "A Poké Ball used in "
+            "the Entree\nForest."),
+        #endif // B_DREAM_BALL_MODIFIER
+        #else
         .description = COMPOUND_STRING(
         #if B_DREAM_BALL_MODIFIER >= GEN_8
             "A Ball that works\n"
@@ -540,7 +843,8 @@ const struct ItemInfo gItemsInfo[] =
         #else
             "A Poké Ball used in\n"
             "the Entree Forest."),
-        #endif
+        #endif // B_DREAM_BALL_MODIFIER
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -553,10 +857,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Safari Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A special Ball that "
+            "is used only\nin the "
+            "Safari Zone."),
+        #else
         .description = COMPOUND_STRING(
             "A special Ball that\n"
             "is used only in the\n"
             "Safari Zone."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -569,10 +880,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sport Ball"),
         .price = (I_PRICE <= GEN_3 || I_PRICE >= GEN_9) ? 0 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A special Ball "
+            "used in the Bug-"
+            "\nCatching Contest."),
+        #else
         .description = COMPOUND_STRING(
             "A special Ball\n"
             "used in the Bug-\n"
             "Catching Contest."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -585,9 +903,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Park Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A special Ball for "
+            "the Pal Park."),
+        #else
         .description = COMPOUND_STRING(
             "A special Ball for\n"
             "the Pal Park."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -600,9 +924,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Beast Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Ball designed to "
+            "catch Ultra\nBeasts."),
+        #else
         .description = COMPOUND_STRING(
             "A Ball designed to\n"
             "catch Ultra Beasts."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -615,10 +945,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Cherish Ball"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A rare Ball made "
+            "in commemoration\n"
+            "of some event."),
+        #else
         .description = COMPOUND_STRING(
             "A rare Ball made\n"
             "in commemoration\n"
             "of some event."),
+        #endif
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -634,10 +971,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Potion"),
         .price = (I_PRICE >= GEN_7) ? 200 : 300,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores the HP of "
+            "a Pokémon by "
+            "\n20 points."),
+        #else
         .description = COMPOUND_STRING(
             "Restores the HP of\n"
             "a Pokémon by\n"
             "20 points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -654,6 +998,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Super Potion"),
         .price = 700,
         .holdEffectParam = 60,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores the HP of "
+            "a Pokémon by "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "\n60 points."),
+        #else
+            "\n50 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "Restores the HP of\n"
             "a Pokémon by\n"
@@ -661,7 +1015,8 @@ const struct ItemInfo gItemsInfo[] =
             "60 points."),
         #else
             "50 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -678,6 +1033,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Hyper Potion"),
         .price = (I_PRICE >= GEN_2 && I_PRICE <= GEN_6) ? 1200 : 1500,
         .holdEffectParam = 120,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores the HP of "
+            "a Pokémon by "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "\n120 points."),
+        #else
+            "\n200 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "Restores the HP of\n"
             "a Pokémon by\n"
@@ -685,7 +1050,8 @@ const struct ItemInfo gItemsInfo[] =
             "120 points."),
         #else
             "200 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -702,9 +1068,15 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Potion"),
         .price = 2500,
         .holdEffectParam = 255,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Fully restores the "
+            "HP of a\nPokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Fully restores the\n"
             "HP of a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -721,10 +1093,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Full Restore"),
         .price = 3000,
         .holdEffectParam = 255,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Fully restores the "
+            "HP and status\nof a "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Fully restores the\n"
             "HP and status of a\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -740,10 +1119,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Revive"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 1500,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Revives a fainted "
+            "Pokémon with\nhalf "
+            "its HP."),
+        #else
         .description = COMPOUND_STRING(
             "Revives a fainted\n"
             "Pokémon with half\n"
             "its HP."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -776,6 +1162,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fresh Water"),
         .price = 200,
         .holdEffectParam = 30,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A mineral water "
+            "that restores HP "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "\nby 30 points."),
+        #else
+            "\nby 50 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "A mineral water\n"
             "that restores HP\n"
@@ -783,7 +1179,8 @@ const struct ItemInfo gItemsInfo[] =
             "by 30 points."),
         #else
             "by 50 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -800,6 +1197,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Soda Pop"),
         .price = 300,
         .holdEffectParam = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fizzy soda drink "
+            "that restores\nHP "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "by 50 points."),
+        #else
+            "by 60 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "A fizzy soda drink\n"
             "that restores HP\n"
@@ -807,7 +1214,8 @@ const struct ItemInfo gItemsInfo[] =
             "by 50 points."),
         #else
             "by 60 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -824,6 +1232,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lemonade"),
         .price = (I_PRICE >= GEN_7) ? 400 : 350,
         .holdEffectParam = 70,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very sweet drink "
+            "that restores\nHP "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "by 70 points."),
+        #else
+            "by 80 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "A very sweet drink\n"
             "that restores HP\n"
@@ -831,7 +1249,8 @@ const struct ItemInfo gItemsInfo[] =
             "by 70 points."),
         #else
             "by 80 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -848,10 +1267,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Moomoo Milk"),
         .price = (I_PRICE >= GEN_7) ? 600 : 500,
         .holdEffectParam = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A nutritious milk "
+            "that restores\nHP "
+            "by 100 points."),
+        #else
         .description = COMPOUND_STRING(
             "A nutritious milk\n"
             "that restores HP\n"
             "by 100 points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -867,6 +1293,16 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Energy Powder"),
         .price = 500,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bitter powder "
+            "that restores HP "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "\nby 60 points."),
+        #else
+            "\nby 50 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "A bitter powder\n"
             "that restores HP\n"
@@ -874,7 +1310,8 @@ const struct ItemInfo gItemsInfo[] =
             "by 60 points."),
         #else
             "by 50 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -890,6 +1327,16 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Energy Root"),
         .price = (I_PRICE >= GEN_7) ? 1200 : 800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bitter root "
+            "that restores HP "
+        #if I_HEALTH_RECOVERY >= GEN_7
+            "by\n120 points."),
+        #else
+            "by\n200 points."),
+        #endif // I_HEALTH_RECOVERY
+        #else
         .description = COMPOUND_STRING(
             "A bitter root\n"
             "that restores HP\n"
@@ -897,6 +1344,7 @@ const struct ItemInfo gItemsInfo[] =
             "by 120 points."),
         #else
             "by 200 points."),
+        #endif // I_HEALTH_RECOVERY
         #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
@@ -913,10 +1361,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Heal Powder"),
         .price = (I_PRICE >= GEN_7) ? 300 : 450,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bitter powder "
+            "that heals all "
+            "\nstatus problems."),
+        #else
         .description = COMPOUND_STRING(
             "A bitter powder\n"
             "that heals all\n"
             "status problems."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -932,10 +1387,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Revival Herb"),
         .price = 2800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very bitter herb "
+            "that revives a\n"
+            "fainted Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A very bitter herb\n"
             "that revives a\n"
             "fainted Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -951,9 +1413,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Antidote"),
         .price = (I_PRICE >= GEN_7) ? 200 : 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Heals a poisoned "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Heals a poisoned\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -969,9 +1437,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Paralyze Heal"),
         .price = (I_PRICE == GEN_7) ? 300 : 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Heals a paralyzed "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Heals a paralyzed\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -993,9 +1467,15 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 250,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Heals Pokémon "
+            "of a burn."),
+        #else
         .description = COMPOUND_STRING(
             "Heals Pokémon\n"
             "of a burn."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1017,9 +1497,15 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 250,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Defrosts a frozen "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Defrosts a frozen\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1041,9 +1527,15 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 250,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Awakens a sleeping "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Awakens a sleeping\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1076,10 +1568,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ether"),
         .price = (I_PRICE >= GEN_2) ? 1200 : 1,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores the PP "
+            "of a selected\nmove "
+            "by 10."),
+        #else
         .description = COMPOUND_STRING(
             "Restores the PP\n"
             "of a selected move\n"
             "by 10."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU_MOVES,
@@ -1096,10 +1595,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Ether"),
         .price = (I_PRICE >= GEN_2) ? 2000 : 1,
         .holdEffectParam = 255,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Fully restores the "
+            "PP of a\nselected "
+            "move."),
+        #else
         .description = COMPOUND_STRING(
             "Fully restores the\n"
             "PP of a selected\n"
             "move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU_MOVES,
@@ -1116,9 +1622,15 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Elixir"),
         .price = (I_PRICE >= GEN_2) ? 3000 : 1,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores the PP "
+            "of all moves by\n10."),
+        #else
         .description = COMPOUND_STRING(
             "Restores the PP\n"
             "of all moves by 10."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1135,10 +1647,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Elixir"),
         .price = (I_PRICE >= GEN_2) ? 4500 : 1,
         .holdEffectParam = 255,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Fully restores the "
+            "PP of a\nPokémon's "
+            "moves."),
+        #else
         .description = COMPOUND_STRING(
             "Fully restores the\n"
             "PP of a Pokémon's\n"
             "moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1156,10 +1675,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A 100% pure juice "
+            "that restores\nHP "
+            "by 20 points."),
+        #else
         .description = COMPOUND_STRING(
             "A 100% pure juice\n"
             "that restores HP\n"
             "by 20 points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1176,10 +1702,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sacred Ash"),
         .pluralName = ITEM_PLURAL_NAME("Sacred Ashes"),
         .price = (I_PRICE >= GEN_7) ? 50000 : 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Fully revives and "
+            "restores all "
+            "\nfainted Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Fully revives and\n"
             "restores all\n"
             "fainted Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1195,10 +1728,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sweet Heart"),
         .price = (I_PRICE >= GEN_7) ? 3000 : 100,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A sweet chocolate "
+            "that restores\nHP "
+            "by 20 points."),
+        #else
         .description = COMPOUND_STRING(
             "A sweet chocolate\n"
             "that restores HP\n"
             "by 20 points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1368,9 +1908,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("HP Up"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base HP "
+            "of one\nPokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base HP\n"
             "of one Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1385,10 +1931,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Protein"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base "
+            "Attack stat of\none "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base\n"
             "Attack stat of one\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1403,10 +1956,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Iron"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base "
+            "Defense stat of "
+            "\none Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base\n"
             "Defense stat of\n"
             "one Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1421,10 +1981,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Calcium"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base "
+            "Sp. Atk stat of\none "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base\n"
             "Sp. Atk stat of one\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1439,10 +2006,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Zinc"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base "
+            "Sp. Def stat of\none "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base\n"
             "Sp. Def stat of one\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1458,10 +2032,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Carbos"),
         .pluralName = ITEM_PLURAL_NAME("Carbos"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the base "
+            "Speed stat of one\n"
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the base\n"
             "Speed stat of one\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1482,10 +2063,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 1,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the maximum "
+            "PP of a\nselected "
+            "move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the maximum\n"
             "PP of a selected\n"
             "move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1501,10 +2089,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("PP Max"),
         .pluralName = ITEM_PLURAL_NAME("PP Maxes"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the PP of a "
+            "move to its\nmaximum "
+            "points."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the PP of a\n"
             "move to its maximum\n"
             "points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1620,9 +2215,14 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
     #endif
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Switches a Pokémon's ability."),
+        #else
         .description = COMPOUND_STRING(
             "Switches a Poké-\n"
             "mon's ability."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_PARTY_MENU,
@@ -1637,10 +2237,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Ability Patches"),
         .price = (I_PRICE >= GEN_9) ? 250000 : 20,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Turns the ability "
+            "of a Pokémon\ninto "
+            "a rare ability."),
+        #else
         .description = COMPOUND_STRING(
             "Turns the ability\n"
             "of a Pokémon into\n"
             "a rare ability."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_PARTY_MENU,
@@ -1655,10 +2262,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Lonely Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Attack,\nbut "
+            "reduces Defense."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Attack, but\n"
             "reduces Defense."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1673,10 +2287,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Adamant Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Attack,\nbut "
+            "reduces Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Attack, but\n"
             "reduces Sp. Atk."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1691,10 +2312,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Naughty Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Attack,\nbut "
+            "reduces Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Attack, but\n"
             "reduces Sp. Def."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1709,10 +2337,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Brave Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Attack,\nbut "
+            "reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Attack, but\n"
             "reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1727,10 +2362,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Bold Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Defense,\nbut "
+            "reduces Attack."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Defense, but\n"
             "reduces Attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1745,10 +2387,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Impish Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Defense,\nbut "
+            "reduces Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Defense, but\n"
             "reduces Sp. Atk."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1763,10 +2412,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Lax Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Defense,\nbut "
+            "reduces Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Defense, but\n"
             "reduces Sp. Def."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1781,10 +2437,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relaxed Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Defense,\nbut "
+            "reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Defense, but\n"
             "reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1799,10 +2462,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Modest Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Atk,\nbut "
+            "reduces Attack."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Atk, but\n"
             "reduces Attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1817,10 +2487,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Mild Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Atk,\nbut "
+            "reduces Defense."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Atk, but\n"
             "reduces Defense."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1835,10 +2512,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rash Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Atk,\nbut "
+            "reduces Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Atk, but\n"
             "reduces Sp. Def."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1853,10 +2537,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Quiet Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Atk,\nbut "
+            "reduces Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Atk, but\n"
             "reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1871,10 +2562,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Calm Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Def,\nbut "
+            "reduces Attack."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Def, but\n"
             "reduces Attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1889,10 +2587,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Gentle Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Def,\nbut "
+            "reduces Defense."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Def, but\n"
             "reduces Defense."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1907,10 +2612,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Careful Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Def,\nbut "
+            "reduces Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Def, but\n"
             "reduces Sp. Atk."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1925,10 +2637,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sassy Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Sp. Def,\nbut "
+            "reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Sp. Def, but\n"
             "reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1943,10 +2662,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Timid Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Speed, but\n"
+            "reduces Attack."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Speed, but\n"
             "reduces Attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1961,10 +2687,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Hasty Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Speed, but\n"
+            "reduces Defense."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Speed, but\n"
             "reduces Defense."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1979,10 +2712,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Jolly Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Speed, but\n"
+            "reduces Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Speed, but\n"
             "reduces Sp. Atk."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1997,10 +2737,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Naive Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "ups Speed, but\n"
+            "reduces Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "ups Speed, but\n"
             "reduces Sp. Def."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2015,10 +2762,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Serious Mint"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be smelled. It "
+            "makes each\nstat "
+            "grow equally."),
+        #else
         .description = COMPOUND_STRING(
             "Can be smelled. It\n"
             "makes each stat\n"
             "grow equally."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2036,10 +2790,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rare Candy"),
         .pluralName = ITEM_PLURAL_NAME("Rare Candies"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 4800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the level "
+            "of a Pokémon by\n"
+            "one."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the level\n"
             "of a Pokémon by\n"
             "one."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2056,10 +2817,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies XS"),
         .price = 20,
         .holdEffectParam = EXP_100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gives a very small "
+            "amount of Exp.\nto "
+            "a single Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Gives a very small\n"
             "amount of Exp. to\n"
             "a single Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2076,10 +2844,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies S"),
         .price = 240,
         .holdEffectParam = EXP_800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gives a small "
+            "amount of Exp. to "
+            "a\nsingle Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Gives a small\n"
             "amount of Exp. to\n"
             "a single Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2096,10 +2871,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies M"),
         .price = 1000,
         .holdEffectParam = EXP_3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gives a moderate "
+            "amount of Exp.\nto "
+            "a single Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Gives a moderate\n"
             "amount of Exp. to\n"
             "a single Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2116,10 +2898,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies L"),
         .price = 3000,
         .holdEffectParam = EXP_10000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gives a large "
+            "amount of Exp. to "
+            "a\nsingle Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Gives a large\n"
             "amount of Exp. to\n"
             "a single Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2136,10 +2925,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies XL"),
         .price = 10000,
         .holdEffectParam = EXP_30000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gives a very large "
+            "amount of Exp.\nto "
+            "a single Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Gives a very large\n"
             "amount of Exp. to\n"
             "a single Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2155,10 +2951,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dynamax Candy"),
         .pluralName = ITEM_PLURAL_NAME("Dynamax Candies"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the Dynamax "
+            "Level of a\nsingle "
+            "Pokémon by one."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the Dynamax\n"
             "Level of a single\n"
             "Pokémon by one."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -2174,11 +2977,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Blue Flute"),
         .price = (I_PRICE >= GEN_7) ? 20 : 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A glass flute that "
+            "awakens\nsleeping "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A glass flute that\n"
             "awakens sleeping\n"
             "Pokémon."),
         .notConsumed = TRUE,
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
         .type = ITEM_USE_PARTY_MENU,
@@ -2194,11 +3004,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Yellow Flute"),
         .price = (I_PRICE >= GEN_7) ? 20 : 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A glass flute that "
+            "snaps Pokémon\n"
+            "out of confusion."),
+        #else
         .description = COMPOUND_STRING(
             "A glass flute that\n"
             "snaps Pokémon\n"
             "out of confusion."),
         .notConsumed = TRUE,
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
         .type = ITEM_USE_PARTY_MENU,
@@ -2214,11 +3031,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Red Flute"),
         .price = (I_PRICE >= GEN_7) ? 20 : 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A glass flute that "
+            "snaps Pokémon\n"
+            "out of attraction."),
+        #else
         .description = COMPOUND_STRING(
             "A glass flute that\n"
             "snaps Pokémon\n"
             "out of attraction."),
         .notConsumed = TRUE,
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
         .type = ITEM_USE_PARTY_MENU,
@@ -2237,11 +3061,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Black Flute"),
         .price = (I_PRICE >= GEN_7) ? 20 : 400,
         .holdEffectParam = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A glass flute that "
+            "keeps away\nwild "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A glass flute that\n"
             "keeps away wild\n"
             "Pokémon."),
         .notConsumed = TRUE,
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
         .type = ITEM_USE_PARTY_MENU,
@@ -2256,10 +3087,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("White Flute"),
         .price = (I_PRICE >= GEN_7) ? 20 : 500,
         .holdEffectParam = 150,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A glass flute that "
+            "lures wild\nPokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A glass flute that\n"
             "lures wild Pokémon."),
         .notConsumed = TRUE,
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
         .type = ITEM_USE_PARTY_MENU,
@@ -2276,10 +3113,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Repel"),
         .price = (I_PRICE >= GEN_7) ? 400 : 350,
         .holdEffectParam = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Repels weak wild "
+            "Pokémon for 100\n"
+            "steps."),
+        #else
         .description = COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 100\n"
             "steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2294,10 +3138,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Super Repel"),
         .price = (I_PRICE >= GEN_7) ? 700 : 500,
         .holdEffectParam = 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Repels weak wild "
+            "Pokémon for 200\n"
+            "steps."),
+        #else
         .description = COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 200\n"
             "steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2312,10 +3163,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Repel"),
         .price = (I_PRICE >= GEN_7) ? 900 : 700,
         .holdEffectParam = 250,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Repels weak wild "
+            "Pokémon for 250\n"
+            "steps."),
+        #else
         .description = COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 250\n"
             "steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2330,10 +3188,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lure"),
         .price = 400,
         .holdEffectParam = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes Pokémon more "
+            "likely to\nappear "
+            "for 100 steps."),
+        #else
         .description = COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
             "for 100 steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2349,10 +3214,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Super Lure"),
         .price = 700,
         .holdEffectParam = 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes Pokémon more "
+            "likely to\nappear "
+            "for 200 steps."),
+        #else
         .description = COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
             "for 200 steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2368,10 +3240,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Lure"),
         .price = 900,
         .holdEffectParam = 250,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes Pokémon more "
+            "likely to\nappear "
+            "for 250 steps."),
+        #else
         .description = COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
             "for 250 steps."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2385,10 +3264,17 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_ESCAPE_ROPE] =
     {
         .name = ITEM_NAME("Escape Rope"),
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Use to escape "
+            "instantly from a "
+            "\ncave or a dungeon."),
+        #else
         .description = COMPOUND_STRING(
             "Use to escape\n"
             "instantly from a\n"
             "cave or a dungeon."),
+        #endif
     #if I_KEY_ESCAPE_ROPE >= GEN_8
         .price = 0,
         .importance = 1,
@@ -2412,6 +3298,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("X Attack"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 500,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises stat "
+            "Attack during\n"
+            "one battle."),
+        #else
+            "Raises the stat "
+            "Attack during one\n"
+            "battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises stat\n"
@@ -2421,7 +3319,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises the stat\n"
             "Attack during one\n"
             "battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2438,6 +3337,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("X Defense"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 550,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises stat "
+            "Defense during\n"
+            "one battle."),
+        #else
+            "Raises the stat "
+            "Defense during one\n"
+            "battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises stat\n"
@@ -2447,7 +3358,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises the stat\n"
             "Defense during one\n"
             "battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2464,6 +3376,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("X Sp. Atk"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 350,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises stat "
+            "Sp. Atk during\n"
+            "one battle."),
+        #else
+            "Raises the stat "
+            "Sp. Atk during one\n"
+            "battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises stat\n"
@@ -2473,7 +3397,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises the stat\n"
             "Sp. Atk during one\n"
             "battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2490,6 +3415,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("X Sp. Def"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 350,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises stat "
+            "Sp. Def\nduring "
+            "one battle."),
+        #else
+            "Raises the stat "
+            "Sp. Def during\none "
+            "battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises stat\n"
@@ -2499,7 +3436,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises the stat\n"
             "Sp. Def during one\n"
             "battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2516,6 +3454,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("X Speed"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 350,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises stat "
+            "Sp. Def\nduring "
+            "one battle."),
+        #else
+            "Raises the stat "
+            "Sp. Def during\none "
+            "battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises stat\n"
@@ -2525,7 +3475,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises the stat\n"
             "Speed during one\n"
             "battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2543,6 +3494,18 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("X Accuracies"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 950,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises move "
+            "accuracy\nduring "
+            "one battle."),
+        #else
+            "Raises accuracy "
+            "of attack moves "
+            "\nduring one battle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises move\n"
@@ -2552,7 +3515,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises accuracy\n"
             "of attack moves\n"
             "during one battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2568,10 +3532,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dire Hit"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 650,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the "
+            "critical-hit ratio "
+            "\nduring one battle."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the\n"
             "critical-hit ratio\n"
             "during one battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2588,10 +3559,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Guard Spec."),
         .pluralName = ITEM_PLURAL_NAME("Guard Specs."),
         .price = (I_PRICE >= GEN_7) ? 1500 : 700,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Prevents stat "
+            "reduction when "
+            "used\nin battle."),
+        #else
         .description = COMPOUND_STRING(
             "Prevents stat\n"
             "reduction when\n"
             "used in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_X_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -2659,10 +3637,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Max Mushrooms"),
         .pluralName = ITEM_PLURAL_NAME("Max Mushrooms"),
         .price = 8000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises every stat "
+            "during one\nbattle "
+            "by one stage."),
+        #else
         .description = COMPOUND_STRING(
             "Raises every stat\n"
             "during one battle\n"
             "by one stage."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_BATTLE_ITEM,
         .type = B_X_ITEMS_CROSSUSE ? ITEM_USE_BATTLER : ITEM_USE_BAG_MENU,
@@ -2679,10 +3664,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Bottle Cap"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 5000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A beautiful bottle "
+            "cap that gives\noff "
+            "a silver gleam."),
+        #else
         .description = COMPOUND_STRING(
             "A beautiful bottle\n"
             "cap that gives off\n"
             "a silver gleam."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2696,10 +3688,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Gold Bottle Cap"),
         .price = (I_PRICE >= GEN_9) ? 60000 : 10000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A beautiful bottle "
+            "cap that gives\noff "
+            "a golden gleam."),
+        #else
         .description = COMPOUND_STRING(
             "A beautiful bottle\n"
             "cap that gives off\n"
             "a golden gleam."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2713,10 +3712,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Nugget"),
         .price = 10000 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A nugget of pure "
+            "gold. Can be\nsold at "
+            "a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A nugget of pure\n"
             "gold. Can be sold at\n"
             "a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2736,10 +3742,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 0,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A big nugget made "
+            "of gold,\nsellable "
+            "at a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A big nugget made\n"
             "of gold, sellable\n"
             "at a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2753,10 +3766,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Tiny Mushroom"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A plain mushroom "
+            "that would sell "
+            "\nat a cheap price."),
+        #else
         .description = COMPOUND_STRING(
             "A plain mushroom\n"
             "that would sell\n"
             "at a cheap price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2804,10 +3824,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Pearl"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR: 1400,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A pretty pearl "
+            "that would sell at\na "
+            "cheap price."),
+        #else
         .description = COMPOUND_STRING(
             "A pretty pearl\n"
             "that would sell at a\n"
             "cheap price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2821,10 +3848,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Big Pearl"),
         .price = (I_PRICE >= GEN_7) ? 8000 * TREASURE_FACTOR: 7500,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A lovely large pearl "
+            "that would\nsell at a "
+            "high price."),
+        #else
         .description = COMPOUND_STRING(
             "A lovely large pearl\n"
             "that would sell at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2846,10 +3880,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 0,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Very large pearls "
+            "that would sell\nat a "
+            "high price."),
+        #else
         .description = COMPOUND_STRING(
             "Very large pearls\n"
             "that would sell at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2863,10 +3904,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Stardust"),
         .price = (I_PRICE >= GEN_7) ? 3000 * TREASURE_FACTOR: 2000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Beautiful red sand. "
+            "Can be sold\nat a "
+            "high price."),
+        #else
         .description = COMPOUND_STRING(
             "Beautiful red sand.\n"
             "Can be sold at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2880,10 +3928,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Star Piece"),
         .price = (I_PRICE >= GEN_7) ? 12000 * TREASURE_FACTOR: 9800,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A red gem shard. "
+            "It would sell\nfor a "
+            "very high price."),
+        #else
         .description = COMPOUND_STRING(
             "A red gem shard.\n"
             "It would sell for a\n"
             "very high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2905,10 +3960,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 0,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A comet's shard. "
+            "It would sell\nfor a "
+            "high price."),
+        #else
         .description = COMPOUND_STRING(
             "A comet's shard.\n"
             "It would sell for a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2922,10 +3984,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Shoal Salt"),
         .price = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Salt obtained from "
+            "deep inside\nthe "
+            "Shoal Cave."),
+        #else
         .description = COMPOUND_STRING(
             "Salt obtained from\n"
             "deep inside the\n"
             "Shoal Cave."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2939,10 +4008,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Shoal Shell"),
         .price = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A seashell found "
+            "deep inside the "
+            "\nShoal Cave."),
+        #else
         .description = COMPOUND_STRING(
             "A seashell found\n"
             "deep inside the\n"
             "Shoal Cave."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3012,10 +4088,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Heart Scale"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A lovely scale. "
+            "It is coveted by "
+            "\ncollectors."),
+        #else
         .description = COMPOUND_STRING(
             "A lovely scale.\n"
             "It is coveted by\n"
             "collectors."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3036,10 +4119,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 100,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Sweet honey that "
+            "attracts wild "
+            "\nPokémon when used."),
+        #else
         .description = COMPOUND_STRING(
             "Sweet honey that\n"
             "attracts wild\n"
             "Pokémon when used."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_FIELD,
@@ -3053,10 +4143,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rare Bone"),
         .price = (I_PRICE >= GEN_7) ? 5000 * TREASURE_FACTOR: 10000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very rare bone. "
+            "It can be sold\nat "
+            "a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A very rare bone.\n"
             "It can be sold at\n"
             "a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3070,10 +4167,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Odd Keystone"),
         .price = 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Voices can be heard "
+            "from this odd\nstone "
+            "occasionally."),
+        #else
         .description = COMPOUND_STRING(
             "Voices can be heard\n"
             "from this odd stone\n"
             "occasionally."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3087,10 +4191,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Pretty Feather"),
         .price = (I_PRICE >= GEN_7) ? 1000 * TREASURE_FACTOR: 200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A beautiful yet "
+            "plain feather\nthat "
+            "does nothing."),
+        #else
         .description = COMPOUND_STRING(
             "A beautiful yet\n"
             "plain feather that\n"
             "does nothing."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3104,10 +4215,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Copper"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A copper coin used "
+            "long ago. It\nsells "
+            "at a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A copper coin used\n"
             "long ago. It sells\n"
             "at a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3121,10 +4239,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Silver"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A silver coin used "
+            "long ago. It\nsells "
+            "at a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A silver coin used\n"
             "long ago. It sells\n"
             "at a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3138,10 +4263,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Gold"),
         .price = (I_PRICE >= GEN_6) ? 60000 : 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A gold coin used "
+            "long ago. It\nsells "
+            "at a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A gold coin used\n"
             "long ago. It sells\n"
             "at a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3155,10 +4287,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Vase"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A vase made long "
+            "ago. It sells at\n"
+            "a high price."),
+        #else
         .description = COMPOUND_STRING(
             "A vase made long\n"
             "ago. It sells at\n"
             "a high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3172,10 +4311,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Band"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An old bracelet. "
+            "It sells at a "
+            "\nhigh price."),
+        #else
         .description = COMPOUND_STRING(
             "An old bracelet.\n"
             "It sells at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3189,10 +4335,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Statue"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An old statue. "
+            "It sells at a "
+            "high\nprice."),
+        #else
         .description = COMPOUND_STRING(
             "An old statue.\n"
             "It sells at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3206,10 +4359,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Relic Crown"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An old crown. "
+            "It sells at a "
+            "high\nprice."),
+        #else
         .description = COMPOUND_STRING(
             "An old crown.\n"
             "It sells at a\n"
             "high price."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3223,10 +4383,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Strange Souvenir"),
         .price = (I_PRICE >= GEN_7) ? 3000 : 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An ornament that "
+            "depicts a\nPokémon "
+            "from Alola."),
+        #else
         .description = COMPOUND_STRING(
             "An ornament that\n"
             "depicts a Pokémon\n"
             "from Alola."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3241,10 +4408,17 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_HELIX_FOSSIL] =
     {
         .name = ITEM_NAME("Helix Fossil"),
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of an "
+            "ancient marine "
+            "\nPokémon's seashell."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of an\n"
             "ancient marine\n"
             "Pokémon's seashell."),
+        #endif
     #if I_KEY_FOSSILS >= GEN_4
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
         .pocket = POCKET_ITEMS,
@@ -3264,10 +4438,17 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_DOME_FOSSIL] =
     {
         .name = ITEM_NAME("Dome Fossil"),
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of an "
+            "ancient marine "
+            "\nPokémon's shell."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of an\n"
             "ancient marine\n"
             "Pokémon's shell."),
+        #endif
     #if I_KEY_FOSSILS >= GEN_4
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
         .pocket = POCKET_ITEMS,
@@ -3287,10 +4468,17 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_OLD_AMBER] =
     {
         .name = ITEM_NAME("Old Amber"),
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A stone containing "
+            "the genes of\nan "
+            "ancient Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A stone containing\n"
             "the genes of an\n"
             "ancient Pokémon."),
+        #endif
     #if I_KEY_FOSSILS >= GEN_4
         .price = 1000,
         .pocket = POCKET_ITEMS,
@@ -3351,10 +4539,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Armor Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's head."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's head."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3368,10 +4563,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Skull Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's collar."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's collar."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3385,10 +4587,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Cover Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's back."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's back."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3402,10 +4611,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Plume Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's wing."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's wing."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3419,10 +4635,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Jaw Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's large jaw."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's large jaw."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3436,10 +4659,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sail Fossil"),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A piece of a "
+            "prehistoric Poké-"
+            "\nmon's skin sail."),
+        #else
         .description = COMPOUND_STRING(
             "A piece of a\n"
             "prehistoric Poké-\n"
             "mon's skin sail."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3453,10 +4683,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fossilized Bird"),
         .price = 5000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fossil of an "
+            "ancient, sky-"
+            "\nsoaring Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A fossil of an\n"
             "ancient, sky-\n"
             "soaring Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3485,10 +4722,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fossilized Drake"),
         .price = 5000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fossil of an "
+            "ancient, land-"
+            "\nroaming Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A fossil of an\n"
             "ancient, land-\n"
             "roaming Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3520,10 +4764,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Growth Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "accelerates the\n"
+            "growth of Berries."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "accelerates the\n"
             "growth of Berries."),
+        #endif // FRLG_BAG_GFX
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3543,10 +4794,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Damp Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "decelerates the\n"
+            "growth of Berries."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "decelerates the\n"
             "growth of Berries."),
+        #endif // FRLG_BAG_GFX
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3566,10 +4824,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Stable Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "ups the life\ntime "
+            "of Berry trees."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "ups the life time\n"
             "of Berry trees."),
+        #endif // FRLG_BAG_GFX
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3589,10 +4854,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Gooey Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "makes more\nBerries "
+            "regrow after fall."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "makes more Berries\n"
             "regrow after fall."),
+        #endif // FRLG_BAG_GFX
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3612,10 +4884,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rich Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "ups the number\nof "
+            "Berries harvested."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "ups the number of\n"
             "Berries harvested."),
+        #endif
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3635,10 +4914,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Surprise Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "ups the chance\nof "
+            "Berry mutations."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "ups the chance of\n"
             "Berry mutations."),
+        #endif
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3658,10 +4944,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Boost Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer that "
+            "ups the dry\nspeed "
+            "of soft soil."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer that\n"
             "ups the dry speed\n"
             "of soft soil."),
+        #endif
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3681,10 +4974,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Amaze Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A fertilizer Rich "
+            "Surprising and "
+            "\nBoosting as well."),
+        #else
         .description = COMPOUND_STRING(
             "A fertilizer Rich\n"
             "Surprising and\n"
             "Boosting as well."),
+        #endif
     #else
         .description = sGenericMulchDesc,
     #endif
@@ -3711,10 +5011,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Red Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A red apricorn. "
+            "It assails your "
+            "\nnostrils."),
+        #else
         .description = COMPOUND_STRING(
             "A red apricorn.\n"
             "It assails your\n"
             "nostrils."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3727,10 +5034,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Blue Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A blue apricorn. "
+            "It smells a bit "
+            "\nlike grass."),
+        #else
         .description = COMPOUND_STRING(
             "A blue apricorn.\n"
             "It smells a bit\n"
             "like grass."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3743,10 +5057,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Yellow Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A yellow apricorn. "
+            "It has an\ninvigor-"
+            "ating scent."),
+        #else
         .description = COMPOUND_STRING(
             "A yellow apricorn.\n"
             "It has an invigor-\n"
             "ating scent."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3759,10 +5080,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Green Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A green apricorn. "
+            "It has a\nstrange, "
+            "aromatic scent."),
+        #else
         .description = COMPOUND_STRING(
             "A green apricorn.\n"
             "It has a strange,\n"
             "aromatic scent."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3775,10 +5103,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Pink Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A pink apricorn. "
+            "It has a nice, "
+            "\nsweet scent."),
+        #else
         .description = COMPOUND_STRING(
             "A pink apricorn.\n"
             "It has a nice,\n"
             "sweet scent."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3791,10 +5126,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("White Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A white apricorn. "
+            "It doesn't\nsmell "
+            "like anything."),
+        #else
         .description = COMPOUND_STRING(
             "A white apricorn.\n"
             "It doesn't smell\n"
             "like anything."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3807,10 +5149,16 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Black Apricorn"),
         .price = APRICORN_PRICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A black apricorn. It has"
+            "an indescribable scent."),
+        #else
         .description = COMPOUND_STRING(
             "A black apricorn.\n"
             "It has an inde-\n"
             "scribable scent."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -3823,10 +5171,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Wishing Piece"),
         .price = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Throw into a "
+            "{PKMN} Den to\nattract "
+            "Dynamax Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Throw into a\n"
             "{PKMN} Den to attract\n"
             "Dynamax Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3840,10 +5195,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Galarica Twig"),
         .price = 20 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A twig from a tree "
+            "in Galar\ncalled "
+            "Galarica."),
+        #else
         .description = COMPOUND_STRING(
             "A twig from a tree\n"
             "in Galar called\n"
             "Galarica."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -3858,10 +5220,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Armorite Ore"),
         .pluralName = ITEM_PLURAL_NAME("Armorite Ore"),
         .price = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A rare ore. Can be "
+            "found in the\nIsle "
+            "of Armor at Galar."),
+        #else
         .description = COMPOUND_STRING(
             "A rare ore. Can be\n"
             "found in the Isle\n"
             "of Armor at Galar."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -3876,10 +5245,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dynite Ore"),
         .pluralName = ITEM_PLURAL_NAME("Dynite Ore"),
         .price = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A mysterious ore. "
+            "It can be found\nin "
+            "Galar's Max Lair."),
+        #else
         .description = COMPOUND_STRING(
             "A mysterious ore.\n"
             "It can be found in\n"
             "Galar's Max Lair."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -3896,10 +5272,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Orange Mail"),
         .pluralName = ITEM_PLURAL_NAME("Orange Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Zigzagoon-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Zigzagoon-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -3914,10 +5297,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Harbor Mail"),
         .pluralName = ITEM_PLURAL_NAME("Harbor Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Wingull-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Wingull-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -3932,10 +5322,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Glitter Mail"),
         .pluralName = ITEM_PLURAL_NAME("Glitter Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Pikachu-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Pikachu-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -3950,10 +5347,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mech Mail"),
         .pluralName = ITEM_PLURAL_NAME("Mech Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Magnemite-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Magnemite-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -3968,10 +5372,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Wood Mail"),
         .pluralName = ITEM_PLURAL_NAME("Wood Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Slakoth-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Slakoth-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -3986,10 +5397,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Wave Mail"),
         .pluralName = ITEM_PLURAL_NAME("Wave Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Wailmer-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Wailmer-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4019,10 +5437,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Shadow Mail"),
         .pluralName = ITEM_PLURAL_NAME("Shadow Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Duskull-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Duskull-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4037,10 +5462,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tropic Mail"),
         .pluralName = ITEM_PLURAL_NAME("Tropic Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A Bellossom-print "
+            "Mail to be held\nby "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A Bellossom-print\n"
             "Mail to be held by\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4070,10 +5502,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fab Mail"),
         .pluralName = ITEM_PLURAL_NAME("Fab Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A gorgeous-print "
+            "Mail to be held "
+            "\nby a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A gorgeous-print\n"
             "Mail to be held\n"
             "by a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4088,10 +5527,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Retro Mail"),
         .pluralName = ITEM_PLURAL_NAME("Retro Mail"),
         .price = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Mail featuring the "
+            "drawings of\nthree "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Mail featuring the\n"
             "drawings of three\n"
             "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4265,10 +5711,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sweet Apple"),
         .price = 2200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very sweet apple "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A very sweet apple\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4283,10 +5736,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Tart Apple"),
         .price = 2200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very tart apple "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A very tart apple\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4301,10 +5761,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Cracked Pot"),
         .price = 1600,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A cracked teapot "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A cracked teapot\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4319,10 +5786,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Chipped Pot"),
         .price = 38000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A chipped teapot "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A chipped teapot\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4337,10 +5811,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Galarica Cuff"),
         .price = (I_PRICE >= GEN_9) ? 3000 : 6000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A cuff from Galar "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A cuff from Galar\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4355,10 +5836,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Galarica Wreath"),
         .price = (I_PRICE >= GEN_9) ? 3000 : 6000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A wreath made in "
+            "Galar. Makes\nsome "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A wreath made in\n"
             "Galar. Makes some\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4374,10 +5862,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dragon Scale"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A strange scale "
+            "held by Dragon-"
+            "\ntype Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A strange scale\n"
             "held by Dragon-\n"
             "type Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4392,9 +5887,15 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Upgrade"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A peculiar box made "
+            "by Silph Co."),
+        #else
         .description = COMPOUND_STRING(
             "A peculiar box made\n"
             "by Silph Co."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4409,10 +5910,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Protector"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Loved by a certain "
+            "Pokémon. It's\nstiff "
+            "and heavy."),
+        #else
         .description = COMPOUND_STRING(
             "Loved by a certain\n"
             "Pokémon. It's stiff\n"
             "and heavy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4427,10 +5935,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Electirizer"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Loved by a certain "
+            "Pokémon. It's\nfull "
+            "of electric energy."),
+        #else
         .description = COMPOUND_STRING(
             "Loved by a certain\n"
             "Pokémon. It's full\n"
             "of electric energy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4445,10 +5960,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Magmarizer"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Loved by a certain "
+            "Pokémon. It's\nfull "
+            "of magma energy."),
+        #else
         .description = COMPOUND_STRING(
             "Loved by a certain\n"
             "Pokémon. It's full\n"
             "of magma energy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4463,10 +5985,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dubious Disc"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A clear device "
+            "overflowing with "
+            "\ndubious data."),
+        #else
         .description = COMPOUND_STRING(
             "A clear device\n"
             "overflowing with\n"
             "dubious data."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4481,10 +6010,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Reaper Cloth"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Loved by a certain "
+            "Pokémon.\nImbued "
+            "with spirit energy."),
+        #else
         .description = COMPOUND_STRING(
             "Loved by a certain\n"
             "Pokémon. Imbued\n"
             "with spirit energy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4505,10 +6041,17 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 500,
     #endif
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A mysterious scale "
+            "that evolves a\n"
+            "certain Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A mysterious scale\n"
             "that evolves a\n"
             "certain Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4523,10 +6066,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Whipped Dream"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A soft and sweet "
+            "treat loved by "
+            "a\ncertain Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A soft and sweet\n"
             "treat loved by\n"
             "a certain Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4541,10 +6091,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sachet"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A sachet of strong "
+            "perfumes,\nloved by "
+            "a certain Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A sachet of strong\n"
             "perfumes, loved by\n"
             "a certain Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4559,10 +6116,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Oval Stone"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 2100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Peculiar stone "
+            "that evolves a "
+            "\ncertain Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Peculiar stone\n"
             "that evolves a\n"
             "certain Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4577,10 +6141,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Strawberry Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Strawberry-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "Strawberry-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4594,10 +6165,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Love Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A heart-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A heart-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4611,10 +6189,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Berry Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A berry-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A berry-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4628,10 +6213,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Clover Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A clover-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A clover-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4645,10 +6237,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Flower Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A flower-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A flower-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4662,10 +6261,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Star Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A star-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A star-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4679,10 +6285,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Ribbon Sweet"),
         .price = 500 * TREASURE_FACTOR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A ribbon-shaped "
+            "sweet loved by "
+            "\nMilcery."),
+        #else
         .description = COMPOUND_STRING(
             "A ribbon-shaped\n"
             "sweet loved by\n"
             "Milcery."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4697,10 +6310,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Everstone"),
         .price = (I_PRICE >= GEN_7) ? 3000 : 200,
         .holdEffect = HOLD_EFFECT_PREVENT_EVOLVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A wondrous hold "
+            "item that\nprevents "
+            "evolution."),
+        #else
         .description = COMPOUND_STRING(
             "A wondrous hold\n"
             "item that prevents\n"
             "evolution."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4780,10 +6400,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nFire-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Fire-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4800,10 +6427,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nWater-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Water-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4820,10 +6454,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of\nElec-"
+            "tric-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of Elec-\n"
             "tric-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4840,10 +6481,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nGrass-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Grass-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4860,10 +6508,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nIce-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Ice-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4880,10 +6535,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of\nFight-"
+            "ing-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of Fight-\n"
             "ing-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4900,10 +6562,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nPoison-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Poison-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4920,10 +6589,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nGround-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Ground-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4940,10 +6616,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nFlying-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Flying-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4960,10 +6643,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of\nPsy "
+            "chic-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of Psy\n"
             "chic-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -4980,10 +6670,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nBug-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Bug-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5000,10 +6697,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nRock-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Rock-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5020,10 +6724,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nGhost-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Ghost-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5040,10 +6751,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nDragon-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Dragon-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5060,10 +6778,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nDark-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Dark-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5080,10 +6805,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nSteel-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Steel-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5100,10 +6832,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tablet that ups "
+            "the power of "
+            "\nFairy-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A tablet that ups\n"
             "the power of\n"
             "Fairy-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5121,10 +6860,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Douse Drive"),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Changes Genesect's "
+            "Techno Blast\nto "
+            "Water-type."),
+        #else
         .description = COMPOUND_STRING(
             "Changes Genesect's\n"
             "Techno Blast to\n"
             "Water-type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5140,10 +6886,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Shock Drive"),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Changes Genesect's "
+            "Techno Blast\nto "
+            "Electric-type."),
+        #else
         .description = COMPOUND_STRING(
             "Changes Genesect's\n"
             "Techno Blast to\n"
             "Electric-type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5159,10 +6912,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Burn Drive"),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Changes Genesect's "
+            "Techno Blast\nto "
+            "Fire-type."),
+        #else
         .description = COMPOUND_STRING(
             "Changes Genesect's\n"
             "Techno Blast to\n"
             "Fire-type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5178,10 +6938,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Chill Drive"),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Changes Genesect's "
+            "Techno Blast\nto "
+            "Ice-type."),
+        #else
         .description = COMPOUND_STRING(
             "Changes Genesect's\n"
             "Techno Blast to\n"
             "Ice-type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5201,10 +6968,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Fire "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Fire\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5222,10 +6996,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Water "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Water\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5243,10 +7024,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Electric "
+            "type data.\nIt swaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Electric\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5264,10 +7052,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Grass "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Grass\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5285,10 +7080,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Ice "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Ice\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5306,10 +7108,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Disc with Fighting "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "Disc with Fighting\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5327,10 +7136,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Poison "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Poison\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5348,10 +7164,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Ground "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Ground\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5369,10 +7192,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Flying "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Flying\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5390,10 +7220,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Psychic "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Psychic\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5411,10 +7248,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Bug "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Bug\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5432,10 +7276,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Rock "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Rock\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5453,10 +7304,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Ghost "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Ghost\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5474,10 +7332,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Dragon "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Dragon\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5495,10 +7360,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Dark "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Dark\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5516,10 +7388,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Steel "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Steel\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5537,10 +7416,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A disc with Fairy "
+            "type data. It\nswaps "
+            "Silvally's type."),
+        #else
         .description = COMPOUND_STRING(
             "A disc with Fairy\n"
             "type data. It swaps\n"
             "Silvally's type."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5555,10 +7441,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rusted Sword"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A rusty sword. A "
+            "hero used it to\n"
+            "halt a disaster."),
+        #else
         .description = COMPOUND_STRING(
             "A rusty sword. A\n"
             "hero used it to\n"
             "halt a disaster."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5571,10 +7464,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rusted Shield"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A red, glowing orb "
+            "said to\ncontain an "
+            "ancient power."),
+        #else
         .description = COMPOUND_STRING(
             "A rusty shield. A\n"
             "hero used it to\n"
             "halt a disaster."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5590,10 +7490,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Red Orb"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_PRIMAL_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A red, glowing orb "
+            "said to\ncontain an "
+            "ancient power."),
+        #else
         .description = COMPOUND_STRING(
             "A red, glowing orb\n"
             "said to contain an\n"
             "ancient power."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5607,10 +7514,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Blue Orb"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_PRIMAL_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A blue, glowing orb "
+            "said to\ncontain an "
+            "ancient power."),
+        #else
         .description = COMPOUND_STRING(
             "A blue, glowing orb\n"
             "said to contain an\n"
             "ancient power."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5626,10 +7540,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Venusaurite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Venusaur to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Venusaur to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5674,10 +7595,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Blastoisinite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Blastoise to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Blastoise to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5692,10 +7620,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Beedrillite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Beedrill to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Beedrill to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5710,10 +7645,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pidgeotite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Pidgeot to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pidgeot to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5728,10 +7670,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Alakazite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Alakazam to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Alakazam to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5746,10 +7695,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Slowbronite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Slowbro to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Slowbro to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5764,10 +7720,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gengarite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Gengar to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gengar to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5782,10 +7745,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Kangaskhanite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Kangaskhan to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Kangaskhan to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5800,10 +7770,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pinsirite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Pinsir to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pinsir to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5818,10 +7795,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gyaradosite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Gyarados to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gyarados to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5836,10 +7820,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aerodactylite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Aerodactyl to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Aerodactyl to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5884,10 +7875,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ampharosite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Ampharos to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Ampharos to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5902,10 +7900,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Steelixite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Steelix to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Steelix to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5920,10 +7925,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scizorite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Scizor to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scizor to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5938,10 +7950,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Heracronite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Heracross to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Heracross to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5956,10 +7975,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Houndoominite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Houndoom to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Houndoom to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5974,10 +8000,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tyranitarite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Tyranitar to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Tyranitar to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -5992,10 +8025,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sceptilite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Sceptile to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sceptile to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6010,10 +8050,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Blazikenite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Blaziken to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Blaziken to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6028,10 +8075,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Swampertite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Swampert to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Swampert to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6046,10 +8100,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gardevoirite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Gardevoir to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gardevoir to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6064,10 +8125,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sablenite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Sableye to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sableye to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6082,10 +8150,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mawilite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Mawile to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Mawile to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6100,10 +8175,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aggronite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Aggron to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Aggron to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6118,10 +8200,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Medichamite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Medicham to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Medicham to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6136,10 +8225,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Manectite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Manectric to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Manectric to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6154,10 +8250,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sharpedonite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Sharpedo to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sharpedo to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6172,10 +8275,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Cameruptite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Camerupt to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Camerupt to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6190,10 +8300,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Altarianite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Altaria to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Altaria to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6208,10 +8325,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Banettite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Banette to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Banette to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6241,10 +8365,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Glalitite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Glalie to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Glalie to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6259,10 +8390,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Salamencite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Salamence to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Salamence to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6277,10 +8415,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Metagrossite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Metagross to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Metagross to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6295,10 +8440,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Latiasite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Latias to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Latias to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6313,10 +8465,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Latiosite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Latios to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Latios to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6331,10 +8490,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lopunnite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Lopunny to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Lopunny to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6379,10 +8545,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Abomasite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Abomasnow to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Abomasnow to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6397,10 +8570,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Galladite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Gallade to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gallade to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6415,10 +8595,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Audinite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Audino to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Audino to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6433,10 +8620,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Diancite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Diancie to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Diancie to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6451,10 +8645,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Clefablite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Clefable to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Clefable to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6469,10 +8670,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Victreebelite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Victreebel to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Victreebel to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6487,10 +8695,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Starminite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Starmie to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Starmie to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6505,10 +8720,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dragoninite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Dragonite to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Dragonite to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6523,10 +8745,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Meganiumite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Meganium to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Meganium to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6541,10 +8770,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Feraligite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Feraligatr to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Feraligatr to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6559,10 +8795,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Skarmorite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Skarmory to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Skarmory to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6577,10 +8820,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Froslassite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Froslass to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Froslass to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6595,10 +8845,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Emboarite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Emboar to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Emboar to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6613,10 +8870,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Excadrite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Excadrill to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Excadrill to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6631,10 +8895,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scolipite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Scolipede to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scolipede to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6649,10 +8920,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scraftinite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Scrafty to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scrafty to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6667,10 +8945,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Eelektrossite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Eelektross to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Eelektross to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6685,10 +8970,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Chandelurite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Chandelure to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Chandelure to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6703,10 +8995,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Chesnaughtite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Chesnaught to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Chesnaught to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6721,10 +9020,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Delphoxite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Delphox to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Delphox to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6739,10 +9045,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Greninjite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Greninja to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Greninja to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6757,10 +9070,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pyroarite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Pyroar to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pyroar to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6775,10 +9095,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Floettite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Floette to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Floette to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6793,10 +9120,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Malamarite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Malamar to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Malamar to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6811,10 +9145,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Barbaracite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Barbaracle to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Barbaracle to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6829,10 +9170,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dragalgite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Dragalge to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Dragalge to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6847,10 +9195,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Hawluchanite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Hawlucha to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Hawlucha to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6865,10 +9220,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Zygardite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Zygarde to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Zygarde to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6883,10 +9245,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Drampanite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Drampa to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Drampa to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6901,10 +9270,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Falinksite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Falinks to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Falinks to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6919,10 +9295,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Heatranite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Heatran to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Heatran to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6937,10 +9320,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Darkranite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Darkrai to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Darkrai to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6955,10 +9345,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Zeraorite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Zeraora to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Zeraora to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7003,10 +9400,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Chimechite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Chimecho to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Chimecho to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7036,10 +9440,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Staraptite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Staraptor to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Staraptor to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7084,10 +9495,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Golurkite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Golurk to Mega\n"
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Golurk to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7102,10 +9520,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Meowsticite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Meowstic to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Meowstic to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7120,10 +9545,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Crabominite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Crabominable\nto "
+            "Mega in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Crabominable to\n"
             "Mega in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7138,10 +9570,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Golisopite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Golisopod to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Golisopod to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7156,10 +9595,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Magearnite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Magearna to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Magearna to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7174,10 +9620,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scovillainite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Scovillain to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scovillain to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7192,10 +9645,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Baxcalibrite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Baxcalibur to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Baxcalibur to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7210,10 +9670,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tatsugirinite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Tatsugiri to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Tatsugiri to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7228,10 +9695,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Glimmoranite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This stone enables "
+            "Glimmora to\nMega "
+            "Evolve in battle."),
+        #else
         .description = COMPOUND_STRING(
             "This stone enables\n"
             "Glimmora to Mega\n"
             "Evolve in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7256,10 +9730,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Normal "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Normal\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7275,10 +9756,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Fire "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Fire\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7294,10 +9782,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Water "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Water\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7313,10 +9808,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Electric "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Electric\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7332,10 +9834,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Grass "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Grass\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7351,10 +9860,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Ice "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Ice\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7370,10 +9886,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Fighting "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Fighting\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7389,10 +9912,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Poison "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Poison\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7408,10 +9938,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Ground "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Ground\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7427,10 +9964,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Flying "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Flying\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7446,10 +9990,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Psychic "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Psychic\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7465,10 +10016,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Bug "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Bug\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7484,10 +10042,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Rock "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Rock\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7503,10 +10068,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Ghost "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Ghost\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7522,10 +10094,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Dragon "
+            "\nType moves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Dragon\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7541,10 +10120,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Dark "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Dark\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7560,10 +10146,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Steel "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Steel\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7579,10 +10172,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = GEM_PRICE,
         .holdEffect = HOLD_EFFECT_GEMS,
         .holdEffectParam = GEM_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of Fairy "
+            "Type\nmoves."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of Fairy\n"
             "Type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GEM,
         .type = ITEM_USE_BAG_MENU,
@@ -7599,10 +10199,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Normalium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Normal-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Normal-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7617,10 +10224,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Firium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Fire-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Fire-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7635,10 +10249,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Waterium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Water-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Water-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7653,10 +10274,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Electrium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Electric-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Electric-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7671,10 +10299,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Grassium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Grass-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Grass-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7689,10 +10324,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Icium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Ice-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Ice-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7707,10 +10349,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fightinium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Fighting-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Fighting-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7725,10 +10374,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Poisonium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Poison-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Poison-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7743,10 +10399,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Groundium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Ground-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Ground-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7761,10 +10424,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Flyinium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Flying-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Flying-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7779,10 +10449,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Psychium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Psychic-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Psychic-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7797,10 +10474,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Buginium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Bug-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Bug-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7815,10 +10499,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rockium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Rock-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Rock-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7833,10 +10524,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ghostium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Ghost-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Ghost-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7851,10 +10549,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dragonium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Dragon-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Dragon-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7869,10 +10574,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Darkinium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Dark-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Dark-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7887,10 +10599,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Steelium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Steel-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Steel-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7905,10 +10624,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fairium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Fairy-"
+            "type moves into "
+            "\nZ-Moves."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Fairy-\n"
             "type moves into\n"
             "Z-Moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7923,10 +10649,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pikanium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Pikachu's "
+            "Volt Tackle "
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Pikachu's\n"
             "Volt Tackle\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7941,10 +10674,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Eevium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Eevee's "
+            "Last Resort "
+            "into\na Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Eevee's\n"
             "Last Resort\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7959,10 +10699,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Snorlium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Snorlax's "
+            "Giga Impact "
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Snorlax's\n"
             "Giga Impact\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7977,10 +10724,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mewnium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Mew's "
+            "Psychic into "
+            "a\nZ-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Mew's\n"
             "Psychic into\n"
             "a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -7995,10 +10749,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Decidium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Decidueye's "
+            "Spirit Shackle"
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Decidu-\n"
             "eye's Spirit Sha-\n"
             "ckle into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8013,10 +10774,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Incinium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Incineroar's "
+            "Darkest Lariat"
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Incine-\n"
             "roar's Darkest La-\n"
             "riat into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8031,10 +10799,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Primarium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Primarina's "
+            "Sparkling\nAria "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Primarina's\n"
             "Sparkling Aria\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8049,10 +10824,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lycanium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Lycanroc's "
+            "Stone Edge "
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Lycanroc's\n"
             "Stone Edge\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8067,10 +10849,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mimikium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Mimikyu's "
+            "Play Rough "
+            "into\na Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Mimikyu's\n"
             "Play Rough\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8085,10 +10874,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Kommonium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Kommo-o's "
+            "Clanging Scales\n"
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Kommo-o's\n"
             "Clanging Scales\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8103,10 +10899,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tapunium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade the tapus' "
+            "Nature's\nMadness "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade the tapus'\n"
             "Nature's Madness\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8121,10 +10924,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Solganium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Solgaleo's "
+            "Sunsteel\nStrike "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Solgaleo's\n"
             "Sunsteel Strike\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8139,10 +10949,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lunalium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Lunala's "
+            "Moongeist Beam "
+            "\ninto a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Lunala's\n"
             "Moongeist Beam\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8157,10 +10974,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Marshadium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Marshadow's "
+            "Spectral\nThief "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Marsha-\n"
             "dow's Spectral Thi-\n"
             "ef into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8175,10 +10999,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aloraichium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Upgrade Alolan "
+            "Raichu's\nThunderbolt "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Alolan\n"
             "Raichu's Thunder-\n"
             "bolt into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8193,10 +11024,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pikashunium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+         .description = COMPOUND_STRING(
+            "Upgrade Pikachu w/ "
+            "a cap's\nThunderbolt "
+            "into a Z-Move."),
+        #else
         .description = COMPOUND_STRING(
             "Upgrade Pikachu w/\n"
             "a cap's Thunderbolt\n"
             "into a Z-Move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8211,10 +11049,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ultranecrozium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        #if FRLG_BAG_GFX
+         .description = COMPOUND_STRING(
+            "A crystal to turn "
+            "fused Necrozma "
+            "\ninto a new form."),
+        #else
         .description = COMPOUND_STRING(
             "A crystal to turn\n"
             "fused Necrozma\n"
             "into a new form."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8231,10 +11076,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Light Ball"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 100,
         .holdEffect = HOLD_EFFECT_LIGHT_BALL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the Atk\nand "
+            "Sp. Atk of Pikachu."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the Atk and\n"
             "Sp. Atk of Pikachu."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8249,10 +11101,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Leek"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 200,
         .holdEffect = HOLD_EFFECT_LEEK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises\nFarfetch'd's "
+            "critical-hit ratio."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Farfetch'd's\n"
             "critical-hit ratio."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8267,10 +11126,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Thick Club"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 500,
         .holdEffect = HOLD_EFFECT_THICK_CLUB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that  "
+            "raises Cubone\nor "
+            "Marowak's Attack."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that \n"
             "raises Cubone or\n"
             "Marowak's Attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8286,10 +11152,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Lucky Punches"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_LUCKY_PUNCH,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Chansey's\n"
+            "critical-hit rate."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Chansey's\n"
             "critical-hit rate."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8304,10 +11177,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Metal Powder"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_METAL_POWDER,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Ditto's "
+            "\nDefense."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Ditto's\n"
             "Defense."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8322,10 +11202,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Quick Powder"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_QUICK_POWDER,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the Speed\n"
+            "of Ditto."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the Speed\n"
             "of Ditto."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8340,10 +11227,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Deep Sea Scale"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_SCALE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the Sp.\nDef "
+            "of Clamperl."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the Sp. Def\n"
             "of Clamperl."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8360,10 +11254,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Deep Sea Teeth"),
         .price = (I_PRICE >= GEN_7) ? 2000 : 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_TOOTH,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the Sp.\nAtk "
+            "of Clamperl."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the Sp. Atk\n"
             "of Clamperl."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8380,6 +11281,18 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 200,
         .holdEffect = HOLD_EFFECT_SOUL_DEW,
         .holdEffectParam = B_SOUL_DEW_BOOST >= GEN_7 ? 20 : 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_SOUL_DEW_BOOST >= GEN_7
+            "Powers up Latios' & "
+            "Latias'\nPsychic and "
+            "Dragon-type moves."),
+        #else
+            "Hold item: raises "
+            "Sp. Atk & Sp.\nDef of "
+            "Latios & Latias."),
+        #endif // B_SOUL_DEW_BOOST
+        #else
         .description = COMPOUND_STRING(
         #if B_SOUL_DEW_BOOST >= GEN_7
             "Powers up Latios' &\n"
@@ -8389,7 +11302,8 @@ const struct ItemInfo gItemsInfo[] =
             "Hold item: raises\n"
             "Sp. Atk & Sp. Def of\n"
             "Latios & Latias."),
-        #endif
+        #endif // B_SOUL_DEW_BOOST
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8405,10 +11319,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_ADAMANT_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Powers up Dialga's "
+            "Dragon and\nSteel-"
+            "type moves."),
+        #else
         .description = COMPOUND_STRING(
             "Powers up Dialga's\n"
             "Dragon and Steel-\n"
             "type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8424,10 +11345,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_LUSTROUS_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Powers up Palkia's "
+            "Dragon and\nWater-"
+            "type moves."),
+        #else
         .description = COMPOUND_STRING(
             "Powers up Palkia's\n"
             "Dragon and Water-\n"
             "type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8443,10 +11371,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_GRISEOUS_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Giratina's "
+            "Dragon and\nGhost-"
+            "type moves."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Giratina's\n"
             "Dragon and Ghost-\n"
             "type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8482,17 +11417,32 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_EVASION_UP,
     #if I_LAX_INCENSE_BOOST >= GEN_4
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            
+            "A hold item that "
+            "lowers the "
+            "foe's\naccuracy."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "lowers the\n"
             "foe's accuracy."),
+        #endif // FRLG_BAG_GFX
     #else
         .holdEffectParam = 5,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "slightly lowers\nthe "
+            "foe's accuracy."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "slightly lowers the\n"
             "foe's accuracy."),
-    #endif
+        #endif // FRLG_BAG_GFX
+    #endif // I_LAX_INCENSE_BOOST
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_INCENSE,
         .type = ITEM_USE_BAG_MENU,
@@ -8623,10 +11573,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Red Scarf"),
         .pluralName = ITEM_PLURAL_NAME("Red Scarves"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Cool in "
+            "\nContests."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Cool in\n"
             "Contests."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8641,10 +11598,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Blue Scarf"),
         .pluralName = ITEM_PLURAL_NAME("Blue Scarves"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Beauty in\n"
+            "Contests."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Beauty in\n"
             "Contests."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8659,10 +11623,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pink Scarf"),
         .pluralName = ITEM_PLURAL_NAME("Pink Scarves"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Cute in "
+            "\nContests."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Cute in\n"
             "Contests."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8677,10 +11648,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Green Scarf"),
         .pluralName = ITEM_PLURAL_NAME("Green Scarves"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Smart in "
+            "\nContests."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Smart in\n"
             "Contests."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8695,10 +11673,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Yellow Scarf"),
         .pluralName = ITEM_PLURAL_NAME("Yellow Scarves"),
         .price = 100,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises Tough in "
+            "\nContests."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Tough in\n"
             "Contests."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8715,10 +11700,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Macho Brace"),
         .price = 3000,
         .holdEffect = HOLD_EFFECT_MACHO_BRACE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "promotes growth,\n"
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "promotes growth,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8734,10 +11726,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "promotes HP\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "promotes HP gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8754,10 +11753,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "promotes Atk\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "promotes Atk gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8774,10 +11780,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "promotes Def\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "promotes Def gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8795,10 +11808,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Hold item that promotes "
+            "Sp. Atk\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Hold item that pro-\n"
             "motes Sp. Atk gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8815,10 +11835,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Hold item that promotes "
+            "Sp. Def\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Hold item that pro-\n"
             "motes Sp. Def gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8835,10 +11862,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "promotes Speed\ngain, "
+            "but reduces Speed."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "promotes Spd gain,\n"
             "but reduces Speed."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8865,10 +11899,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Normal-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Normal-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8891,10 +11932,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Fire-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Fire-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8911,10 +11959,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Water-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Water-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8931,10 +11986,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "boosts Electric-"
+            "\ntype moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "boosts Electric-\n"
             "type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8968,10 +12030,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Ice-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Ice-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -8988,10 +12057,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "boosts Fighting-"
+            "\ntype moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "boosts Fighting-\n"
             "type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9008,10 +12084,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Poison-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Poison-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9029,10 +12112,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Ground-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Ground-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9049,10 +12139,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Flying-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Flying-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9086,10 +12183,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Bug-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Bug-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9123,10 +12227,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Ghost-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Ghost-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9143,10 +12254,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Dragon-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Dragon-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9164,10 +12282,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Dark-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Dark-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9190,10 +12315,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Steel-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Steel-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -9218,10 +12350,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_CHOICE_BAND,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Attack, but "
+            "allows the use\nof "
+            "only one move."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Attack, but\n"
             "allows the use of\n"
             "only one move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9243,10 +12382,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_CHOICE_SPECS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Sp. Atk, but "
+            "allows the\nuse of "
+            "only one move."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Sp. Atk, but\n"
             "allows the use of\n"
             "only one move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9268,10 +12414,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_CHOICE_SCARF,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Speed, but "
+            "allows the use\nof "
+            "only one move."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Speed, but\n"
             "allows the use of\n"
             "only one move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9294,10 +12447,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FLAME_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bizarre orb that "
+            "inflicts a\nburn on "
+            "holder in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A bizarre orb that\n"
             "inflicts a burn on\n"
             "holder in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9318,10 +12478,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_TOXIC_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bizarre orb that "
+            "badly poisons\nthe "
+            "holder in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A bizarre orb that\n"
             "badly poisons the\n"
             "holder in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9344,10 +12511,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_DAMP_ROCK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of Rain Dance\nif "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of Rain Dance if\n"
             "used by the holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9368,10 +12542,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_HEAT_ROCK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of Sunny Day\nif "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of Sunny Day if\n"
             "used by the holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9392,10 +12573,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_SMOOTH_ROCK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of Sandstorm\nif "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of Sandstorm if\n"
             "used by the holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9417,21 +12605,42 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ICY_ROCK,
     #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the\nlength "
+            "of the move Hail "
+            "used by\nthe holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of the move Hail\n"
             "used by the holder."),
+        #endif // FRLG_BAG_GFX
     #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of\nSnowscape if "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of Snowscape if\n"
             "used by the holder."),
+        #endif // FRLG_BAG_GFX
     #else
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of cold\nweathers "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of cold weathers\n"
             "used by the holder."),
-    #endif
+        #endif // FRLG_BAG_GFX
+    #endif // B_PREFERRED_ICE_WEATHER
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9449,10 +12658,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_ELECTRIC_TERRAIN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Defense on "
+            "Electric\nTerrain, "
+            "but only one time."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Defense on\n"
             "Electric Terrain,\n"
             "but only one time."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9468,10 +12684,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_PSYCHIC_TERRAIN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Sp. Def. on "
+            "Psychic\nTerrain, "
+            "but only one time."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Sp. Def. on\n"
             "Psychic Terrain,\n"
             "but only one time."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9487,10 +12710,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_MISTY_TERRAIN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Sp. Def. on "
+            "Misty Terrain,\n"
+            "but only one time."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Sp. Def. on\n"
             "Misty Terrain,\n"
             "but only one time."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9506,10 +12736,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_GRASSY_TERRAIN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts Defense on "
+            "Grassy Terrain,\n"
+            "but only one time."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts Defense on\n"
             "Grassy Terrain,\n"
             "but only one time."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9533,10 +12770,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ABSORB_BULB,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Sp. Atk if "
+            "the holder is\nhit by "
+            "a Water-type move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Sp. Atk if\n"
             "the holder is hit by\n"
             "a Water-type move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9559,10 +12803,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_CELL_BATTERY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Attack if "
+            "the holder is\nhit by "
+            "an Electric move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Attack if\n"
             "the holder is hit by\n"
             "an Electric move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9585,10 +12836,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_LUMINOUS_MOSS,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Sp. Def if "
+            "the holder is\nhit by "
+            "a Water-type move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Sp. Def if\n"
             "the holder is hit by\n"
             "a Water-type move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9610,10 +12868,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_SNOWBALL,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Atk if its "
+            "holder is hit\nby an "
+            "Ice-type move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Atk if its\n"
             "holder is hit by an\n"
             "Ice-type move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9637,10 +12902,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_EVASION_UP,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "casts a glare to\n"
+            "reduce accuracy."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "casts a glare to\n"
             "reduce accuracy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9661,10 +12933,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_WHITE_HERB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores any "
+            "\nlowered stat."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores any\n"
             "lowered stat."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9681,19 +12960,33 @@ const struct ItemInfo gItemsInfo[] =
     #if I_EXP_SHARE_ITEM >= GEN_6
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This device gives "
+            "\nexp. to other "
+            "party members."),
+        #else
         .description = COMPOUND_STRING(
             "This device gives\n"
             "exp. to other\n"
             "party members."),
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_KEY_ITEMS,
     #else
         .price = (I_PRICE == GEN_1) ? 1 : 3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "gets Exp. points\n"
+            "from battles."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "gets Exp. points\n"
             "from battles."),
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
-    #endif
+    #endif // I_EXP_SHARE_ITEM
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_ExpShare,
@@ -9714,10 +13007,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_QUICK_CLAW,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "occasionally\nallows "
+            "the first strike."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "occasionally allows\n"
             "the first strike."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9738,10 +13038,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_FRIENDSHIP_UP,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "calms spirits\nand "
+            "fosters friendship."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "calms spirits and\n"
             "fosters friendship."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9762,16 +13069,31 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_MENTAL_HERB,
-        .description = COMPOUND_STRING(
+        #if FRLG_BAG_GFX
         #if B_MENTAL_HERB >= GEN_5
+        .description = COMPOUND_STRING(
+            "Snaps Pokémon out "
+            "of\nmove-binding "
+            "effects."),
+        #else
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "snaps Pokémon\nout "
+            "of infatuation."),
+        #endif // B_MENTAL_HERB
+        #else
+        #if B_MENTAL_HERB >= GEN_5
+        .description = COMPOUND_STRING(
             "Snaps Pokémon out\n"
             "of move-binding\n"
             "effects."),
         #else
+        .description = COMPOUND_STRING(
             "A hold item that\n"
             "snaps Pokémon out\n"
             "of infatuation."),
-        #endif
+        #endif // B_MENTAL_HERB
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9851,10 +13173,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_CAN_ALWAYS_RUN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "assures fleeing "
+            "\nfrom wild Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "assures fleeing\n"
             "from wild Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9876,10 +13205,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_FOCUS_BAND,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "occasionally "
+            "\nprevents fainting."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "occasionally\n"
             "prevents fainting."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9894,10 +13230,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Lucky Egg"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 200,
         .holdEffect = HOLD_EFFECT_LUCKY_EGG,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "boosts Exp.\npoints "
+            "earned in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "boosts Exp. points\n"
             "earned in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9919,10 +13262,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_SCOPE_LENS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "improves the "
+            "\ncritical-hit rate."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "improves the\n"
             "critical-hit rate."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9945,10 +13295,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_LEFTOVERS,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "gradually\nrestores "
+            "HP in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "gradually restores\n"
             "HP in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9970,10 +13327,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_SHELL_BELL,
         .holdEffectParam = 8,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores HP upon\n"
+            "striking the foe."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores HP upon\n"
             "striking the foe."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9996,10 +13360,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_WIDE_LENS,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A magnifying lens "
+            "that boosts the\n"
+            "accuracy of moves."),
+        #else
         .description = COMPOUND_STRING(
             "A magnifying lens\n"
             "that boosts the\n"
             "accuracy of moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10021,10 +13392,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_MUSCLE_BAND,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A headband that "
+            "boosts the power "
+            "\nof physical moves."),
+        #else
         .description = COMPOUND_STRING(
             "A headband that\n"
             "boosts the power\n"
             "of physical moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10047,10 +13425,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_WISE_GLASSES,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A pair of glasses "
+            "that ups the\npower "
+            "of special moves."),
+        #else
         .description = COMPOUND_STRING(
             "A pair of glasses\n"
             "that ups the power\n"
             "of special moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10072,10 +13457,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_EXPERT_BELT,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A belt that boosts "
+            "the power of\nsuper "
+            "effective moves."),
+        #else
         .description = COMPOUND_STRING(
             "A belt that boosts\n"
             "the power of super\n"
             "effective moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10096,10 +13488,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_LIGHT_CLAY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of barrier\nmoves "
+            "used by the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of barrier moves\n"
             "used by the holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10120,10 +13519,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_LIFE_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boosts move power "
+            "but holder\nloses HP "
+            "with each attack."),
+        #else
         .description = COMPOUND_STRING(
             "Boosts move power\n"
             "but holder loses HP\n"
             "with each attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10144,10 +13550,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_POWER_HERB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Allows immediate "
+            "use of a move\nthat "
+            "charges first."),
+        #else
         .description = COMPOUND_STRING(
             "Allows immediate\n"
             "use of a move that\n"
             "charges first."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10169,10 +13582,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FOCUS_SASH,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If the holder has "
+            "full HP, it\nendures "
+            "KO hits with 1 HP."),
+        #else
         .description = COMPOUND_STRING(
             "If the holder has\n"
             "full HP, it endures\n"
             "KO hits with 1 HP."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10195,10 +13615,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ZOOM_LENS,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If the holder moves "
+            "after the\nfoe, it'll "
+            "boost accuracy."),
+        #else
         .description = COMPOUND_STRING(
             "If the holder moves\n"
             "after the foe, it'll\n"
             "boost accuracy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10220,10 +13647,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_METRONOME,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A held item that "
+            "boosts a move\nused "
+            "consecutively."),
+        #else
         .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts a move used\n"
             "consecutively."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10244,10 +13678,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_IRON_BALL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Cuts Speed and "
+            "becomes vulnerable\n"
+            "to Ground moves."),
+        #else
         .description = COMPOUND_STRING(
             "Cuts Speed and\n"
             "becomes vulnerable\n"
             "to Ground moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10289,10 +13730,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_DESTINY_KNOT,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If the holder falls "
+            "in love, the\nfoe "
+            "does too."),
+        #else
         .description = COMPOUND_STRING(
             "If the holder falls\n"
             "in love, the foe\n"
             "does too."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10313,10 +13761,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_BLACK_SLUDGE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Restores HP for "
+            "Poison-types. "
+            "\nDamages all others."),
+        #else
         .description = COMPOUND_STRING(
             "Restores HP for\n"
             "Poison-types.\n"
             "Damages all others."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10337,10 +13792,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_GRIP_CLAW,
+        #if FRLG_BAG_GFX
+         .description = COMPOUND_STRING(
+            "A held item that "
+            "extends binding "
+            "\nmoves like Wrap."),
+        #else
         .description = COMPOUND_STRING(
             "A held item that\n"
             "extends binding\n"
             "moves like Wrap."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10361,10 +13823,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_STICKY_BARB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Damages the holder "
+            "each turn. May\n"
+            "latch on to foes."),
+        #else
         .description = COMPOUND_STRING(
             "Damages the holder\n"
             "each turn. May\n"
             "latch on to foes."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10385,10 +13854,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_SHED_SHELL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Allows the holder "
+            "to switch out "
+            "\nwithout fail."),
+        #else
         .description = COMPOUND_STRING(
             "Allows the holder\n"
             "to switch out\n"
             "without fail."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10410,10 +13886,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_BIG_ROOT,
         .holdEffectParam = 30,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A held item that "
+            "ups the power of\n"
+            "HP-stealing moves."),
+        #else
         .description = COMPOUND_STRING(
             "A held item that\n"
             "ups the power of\n"
             "HP-stealing moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10434,10 +13917,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 2100,
     #endif
         .holdEffect = HOLD_EFFECT_SCOPE_LENS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hooked claw that "
+            "ups the\nholder's "
+            "critical-hit ratio."),
+        #else
         .description = COMPOUND_STRING(
             "A hooked claw that\n"
             "ups the holder's\n"
             "critical-hit ratio."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -10483,10 +13973,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_EVIOLITE,
         .holdEffectParam = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the Def and "
+            "Sp. Def of\nPokémon "
+            "that can evolve."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the Def and\n"
             "Sp. Def of Pokémon\n"
             "that can evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10507,10 +14004,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FLOAT_STONE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "It's so light that "
+            "when held, it\nhalves "
+            "a Pokémon's weight."),
+        #else
         .description = COMPOUND_STRING(
             "It's so light that\n"
             "when held, it halves\n"
             "a Pokémon's weight."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10532,10 +14036,16 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ROCKY_HELMET,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Hurts the foe if\n"
+            "they touch its holder."),
+        #else
         .description = COMPOUND_STRING(
             "Hurts the foe if\n"
             "they touch its\n"
             "holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10557,10 +14067,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_AIR_BALLOON,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes the holder "
+            "float but bursts\n"
+            "if hit by an attack."),
+        #else
         .description = COMPOUND_STRING(
             "Makes the holder\n"
             "float but bursts\n"
             "if hit by an attack."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10582,10 +14099,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_RED_CARD,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Switches out the "
+            "foe if they hit\nthe "
+            "holder."),
+        #else
         .description = COMPOUND_STRING(
             "Switches out the\n"
             "foe if they hit the\n"
             "holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10607,10 +14131,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_RING_TARGET,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Moves that usually "
+            "have no effect\nwill "
+            "hit the holder."),
+        #else
         .description = COMPOUND_STRING(
             "Moves that usually\n"
             "have no effect will\n"
             "hit the holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10631,10 +14162,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_BINDING_BAND,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Increases the "
+            "power of\nbinding "
+            "moves when held."),
+        #else
         .description = COMPOUND_STRING(
             "Increases the\n"
             "power of binding\n"
             "moves when held."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10656,10 +14194,17 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_EJECT_BUTTON,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Switches out the "
+            "user if they're\nhit "
+            "by the foe."),
+        #else
         .description = COMPOUND_STRING(
             "Switches out the\n"
             "user if they're hit\n"
             "by the foe."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10676,10 +14221,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
         .holdEffect = HOLD_EFFECT_WEAKNESS_POLICY,
         .holdEffectParam = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If hit by a super-"
+            "effective move,\n"
+            "ups Atk and Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "If hit by a super-\n"
             "effective move,\n"
             "ups Atk and Sp. Atk."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10695,10 +14247,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
         .holdEffect = HOLD_EFFECT_ASSAULT_VEST,
         .holdEffectParam = 50,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Sp. Def but "
+            "prevents the\nuse "
+            "of status moves."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Sp. Def but\n"
             "prevents the use\n"
             "of status moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10720,10 +14279,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
     #endif
         .holdEffect = HOLD_EFFECT_SAFETY_GOGGLES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Protect from "
+            "weather damage\nand "
+            "powder moves."),
+        #else
         .description = COMPOUND_STRING(
             "Protect from\n"
             "weather damage and\n"
             "powder moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10744,10 +14310,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 300,
     #endif
         .holdEffect = HOLD_EFFECT_ADRENALINE_ORB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This orb boosts "
+            "Speed if the\nholder "
+            "is intimidated."),
+        #else
         .description = COMPOUND_STRING(
             "This orb boosts\n"
             "Speed if the holder\n"
             "is intimidated."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10762,10 +14335,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Terrain Extender"),
         .price = (I_PRICE >= GEN_9) ? 15000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_EXTENDER,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Extends the length "
+            "of the\nactive "
+            "battle terrain."),
+        #else
         .description = COMPOUND_STRING(
             "Extends the length\n"
             "of the active\n"
             "battle terrain."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10781,10 +14361,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Protective Pads"),
         .price = (I_PRICE >= GEN_9) ? 15000 : 4000,
         .holdEffect = HOLD_EFFECT_PROTECTIVE_PADS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Guard the holder "
+            "from contact\nmove "
+            "effects."),
+        #else
         .description = COMPOUND_STRING(
             "Guard the holder\n"
             "from contact move\n"
             "effects."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10799,10 +14386,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Throat Spray"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_THROAT_SPRAY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Sp. Atk. if "
+            "the holder\nuses a "
+            "sound-based move."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Sp. Atk. if\n"
             "the holder uses a\n"
             "sound-based move."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10817,10 +14411,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Eject Pack"),
         .price = (I_PRICE >= GEN_9) ? 30000 : 4000,
         .holdEffect = HOLD_EFFECT_EJECT_PACK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Forces the user to "
+            "switch if its\nstats "
+            "are lowered."),
+        #else
         .description = COMPOUND_STRING(
             "Forces the user to\n"
             "switch if its stats\n"
             "are lowered."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10836,10 +14437,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Heavy-Duty Boots"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_HEAVY_DUTY_BOOTS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Boots that prevent "
+            "effects of\ntraps "
+            "set in the field."),
+        #else
         .description = COMPOUND_STRING(
             "Boots that prevent\n"
             "effects of traps\n"
             "set in the field."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10855,10 +14463,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Blunder Policies"),
         .price = (I_PRICE >= GEN_9) ? 30000 : 4000,
         .holdEffect = HOLD_EFFECT_BLUNDER_POLICY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises Speed if "
+            "the user\nmisses "
+            "due to Accuracy."),
+        #else
         .description = COMPOUND_STRING(
             "Raises Speed if\n"
             "the user misses\n"
             "due to Accuracy."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10873,10 +14488,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Room Service"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_ROOM_SERVICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Lowers Speed if "
+            "Trick\nRoom is "
+            "active."),
+        #else
         .description = COMPOUND_STRING(
             "Lowers Speed if\n"
             "Trick Room is\n"
             "active."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10891,10 +14513,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Utility Umbrella"),
         .price = (I_PRICE >= GEN_9) ? 15000 : 4000,
         .holdEffect = HOLD_EFFECT_UTILITY_UMBRELLA,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An umbrella that "
+            "protects\nfrom "
+            "weather effects."),
+        #else
         .description = COMPOUND_STRING(
             "An umbrella that\n"
             "protects from\n"
             "weather effects."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10912,10 +14541,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Cheri Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_PAR,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals\nparalysis "
+            "in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals paralysis\n"
             "in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -10932,10 +14568,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Chesto Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_SLP,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "awakens\nPokémon "
+            "in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "awakens Pokémon\n"
             "in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -10952,10 +14595,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Pecha Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_PSN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals\npoisoning "
+            "in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals poisoning\n"
             "in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -10972,10 +14622,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rawst Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_BRN,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals\na burn in "
+            "battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals a burn in\n"
             "battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -10992,10 +14649,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Aspear Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_FRZ,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "defrosts\nPokémon "
+            "in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "defrosts Pokémon\n"
             "in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -11013,10 +14677,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESTORE_PP,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores\n10 PP in "
+            "battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores 10 PP in\n"
             "battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU_MOVES,
         .fieldUseFunc = ItemUseOutOfBattle_PPRecovery,
@@ -11034,10 +14705,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
         .holdEffectParam = 10,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores\n10 HP in "
+            "battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores 10 HP in\n"
             "battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -11054,10 +14732,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Persim Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_CONFUSION,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals\nconfusion "
+            "in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals confusion\n"
             "in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11074,10 +14759,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Lum Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_STATUS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals any\nstatus "
+            "problem in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals any status\n"
             "problem in battle."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -11096,18 +14788,32 @@ const struct ItemInfo gItemsInfo[] =
     #if I_SITRUS_BERRY_HEAL >= GEN_4
         .holdEffect = HOLD_EFFECT_RESTORE_PCT_HP,
         .holdEffectParam = 25,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores\nthe user's "
+            "HP a little."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores the user's\n"
             "HP a little."),
+        #endif // FRLG_BAG_GFX
     #else
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
         .holdEffectParam = 30,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "restores\n30 HP in "
+            "battle."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "restores 30 HP in\n"
             "battle."),
-    #endif
+        #endif // FRLG_BAG_GFX
+    #endif // I_SITRUS_BERRY_HEAL
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -11203,10 +14909,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Razz Berry"),
         .pluralName = ITEM_PLURAL_NAME("Razz Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Razz."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Razz."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11220,10 +14933,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Bluk Berry"),
         .pluralName = ITEM_PLURAL_NAME("Bluk Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Bluk."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Bluk."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11237,10 +14957,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Nanab Berry"),
         .pluralName = ITEM_PLURAL_NAME("Nanab Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Nanab."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Nanab."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11254,10 +14981,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Wepear Berry"),
         .pluralName = ITEM_PLURAL_NAME("Wepear Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Wepear."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Wepear."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11271,10 +15005,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pinap Berry"),
         .pluralName = ITEM_PLURAL_NAME("Pinap Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Pinap."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Pinap."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11288,10 +15029,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pomeg Berry"),
         .pluralName = ITEM_PLURAL_NAME("Pomeg Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base HP."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base HP."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11306,10 +15054,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Kelpsy Berry"),
         .pluralName = ITEM_PLURAL_NAME("Kelpsy Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base Attack."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base Attack."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11324,10 +15079,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Qualot Berry"),
         .pluralName = ITEM_PLURAL_NAME("Qualot Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base Defense."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base Defense."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11342,10 +15104,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Hondew Berry"),
         .pluralName = ITEM_PLURAL_NAME("Hondew Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base Sp. Atk."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base Sp. Atk."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11360,10 +15129,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Grepa Berry"),
         .pluralName = ITEM_PLURAL_NAME("Grepa Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base Sp. Def."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base Sp. Def."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11378,10 +15154,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tamato Berry"),
         .pluralName = ITEM_PLURAL_NAME("Tamato Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon "
+            "friendly\nbut lowers "
+            "base Speed."),
+        #else
         .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
             "base Speed."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -11396,10 +15179,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Cornn Berry"),
         .pluralName = ITEM_PLURAL_NAME("Cornn Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Cornn."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Cornn."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11413,10 +15203,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Magost Berry"),
         .pluralName = ITEM_PLURAL_NAME("Magost Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Magost."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Magost."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11430,10 +15227,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rabuta Berry"),
         .pluralName = ITEM_PLURAL_NAME("Rabuta Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Rabuta."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Rabuta."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11447,10 +15251,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Nomel Berry"),
         .pluralName = ITEM_PLURAL_NAME("Nomel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Nomel."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Nomel."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11464,10 +15275,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Spelon Berry"),
         .pluralName = ITEM_PLURAL_NAME("Spelon Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Spelon."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Spelon."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11481,10 +15299,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pamtre Berry"),
         .pluralName = ITEM_PLURAL_NAME("Pamtre Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Pamtre."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Pamtre."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11498,10 +15323,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Watmel Berry"),
         .pluralName = ITEM_PLURAL_NAME("Watmel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Watmel."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Watmel."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11515,10 +15347,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Durin Berry"),
         .pluralName = ITEM_PLURAL_NAME("Durin Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Durin."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Durin."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11532,10 +15371,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Belue Berry"),
         .pluralName = ITEM_PLURAL_NAME("Belue Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow Belue."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow Belue."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11551,10 +15397,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_NORMAL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "weakens\na Normal "
+            "move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Normal\n"
             "move."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11570,10 +15423,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FIRE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Fire move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Fire\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11589,10 +15448,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_WATER,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Water move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Water\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11608,10 +15473,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ELECTRIC,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Electric move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Electric\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11627,10 +15498,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GRASS,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Grass move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Grass\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11646,10 +15523,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Ice move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Ice\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11665,10 +15548,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FIGHTING,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Fighting move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Fighting\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11684,10 +15573,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_POISON,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Poison move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Poison\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11703,10 +15598,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GROUND,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Ground move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Ground\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11722,10 +15623,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FLYING,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Flying move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Flying\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11741,10 +15648,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_PSYCHIC,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Psychic move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Psychic\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11760,10 +15673,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_BUG,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Bug move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Bug\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11779,10 +15698,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ROCK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Rock move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Rock\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11798,10 +15723,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GHOST,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Ghost move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Ghost\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11817,10 +15748,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_DRAGON,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Dragon move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Dragon\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11836,10 +15773,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_DARK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Dark move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Dark\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11855,10 +15798,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_STEEL,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Steel move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Steel\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11874,10 +15823,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FAIRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that weakens a\n"
+            "super-effective Fairy move."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "weakens a Fairy\n"
             "move if weak to it."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11893,10 +15848,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_ATTACK_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises\nAttack in "
+            "a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Attack in\n"
             "a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11912,10 +15874,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_DEFENSE_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises\nDefense in "
+            "a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Defense in\n"
             "a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11931,10 +15900,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_SPEED_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that raises\n"
+            "Speed in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Speed in\n"
             "a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11950,10 +15925,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_SP_ATTACK_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that raises\n"
+            "Sp. Atk in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Sp. Atk in\n"
             "a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11969,10 +15950,16 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_SP_DEFENSE_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that raises\n"
+            "Sp. Def in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises Sp. Def in\n"
             "a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11988,10 +15975,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CRITICAL_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "ups the\ncritical-"
+            "hit rate in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "ups the critical-\n"
             "hit rate in a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12007,10 +16001,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RANDOM_STAT_UP,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "sharply boosts\na "
+            "stat in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "sharply boosts a\n"
             "stat in a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12025,10 +16026,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Enigma Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_ENIGMA_BERRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "heals from\nsuper-"
+            "effective moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "heals from super\n"
             "effective moves."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12044,10 +16052,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_MICLE_BERRY,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "When held, it ups "
+            "the Accuracy\nof a "
+            "move in a pinch."),
+        #else
         .description = COMPOUND_STRING(
             "When held, it ups\n"
             "the Accuracy of a\n"
             "move in a pinch."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12063,10 +16078,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CUSTAP_BERRY,
         .holdEffectParam = 4,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "It allows a Pokémon "
+            "in a pinch\nto move "
+            "first just once."),
+        #else
         .description = COMPOUND_STRING(
             "It allows a Pokémon\n"
             "in a pinch to move\n"
             "first just once."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12081,10 +16103,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Jaboca Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_JABOCA_BERRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If hit by a physical "
+            "move, it\nwill hurt "
+            "the attacker a bit."),
+        #else
         .description = COMPOUND_STRING(
             "If hit by a physical\n"
             "move, it will hurt\n"
             "the attacker a bit."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12099,10 +16128,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rowap Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_ROWAP_BERRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If hit by a special "
+            "move, it\nwill hurt "
+            "the attacker a bit."),
+        #else
         .description = COMPOUND_STRING(
             "If hit by a special\n"
             "move, it will hurt\n"
             "the attacker a bit."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12117,10 +16153,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Kee Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_KEE_BERRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If hit by a physical "
+            "move, it\nraises the "
+            "Defense a bit."),
+        #else
         .description = COMPOUND_STRING(
             "If hit by a physical\n"
             "move, it raises the\n"
             "Defense a bit."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12135,10 +16178,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Maranga Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_MARANGA_BERRY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "If hit by a special "
+            "move, it\nraises the "
+            "Sp. Def. a bit."),
+        #else
         .description = COMPOUND_STRING(
             "If hit by a special\n"
             "move, it raises the\n"
             "Sp. Def. a bit."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12152,10 +16202,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Enigma Berry"),
         .pluralName = ITEM_PLURAL_NAME("Enigma Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "{POKEBLOCK} ingredient. "
+            "Plant in\nloamy soil "
+            "to grow a mystery."),
+        #else
         .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
             "to grow a mystery."),
+        #endif
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU, // Type handled by ItemUseOutOfBattle_EnigmaBerry
         .fieldUseFunc = ItemUseOutOfBattle_EnigmaBerry,
@@ -12258,14 +16315,14 @@ const struct ItemInfo gItemsInfo[] =
     #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
         .description = COMPOUND_STRING(
             "Raises the Defense\n"
-            "of Ice type {PKMN}\n"
+            "of Ice-type {PKMN}\n"
             "for 5 turns."),
     #else
         .description = COMPOUND_STRING(
             "Creates a hailstorm\n"
             "that damages all\n"
             "types except Ice."),
-    #endif
+    #endif // B_PREFERRED_ICE_WEATHER
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12353,7 +16410,7 @@ const struct ItemInfo gItemsInfo[] =
             "inflict frostbite."),
         #else
             "freeze the foe."),
-        #endif
+        #endif // B_USE_FROSTBITE
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12373,7 +16430,7 @@ const struct ItemInfo gItemsInfo[] =
             "A brutal snow-and-\n"
             "wind attack that\n"
             "may freeze the foe."),
-        #endif
+        #endif // B_USE_FROSTBITE
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13554,10 +17611,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Oval Charm"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the chance "
+            "of finding\neggs "
+            "at the daycare."),
+        #else
         .description = COMPOUND_STRING(
             "Raises the chance\n"
             "of finding eggs\n"
             "at the daycare."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13570,10 +17634,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Shiny Charm"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Raises the chance of\n"
+            "encountering Shiny Pokémon"),
+        #else
         .description = COMPOUND_STRING(
             "A charm that will\n"
             "raise the chance\n"
             "of Shiny Pokémon."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13586,10 +17656,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Catching Charm"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A charm that raises "
+            "the chance\nof "
+            "Critical Captures."),
+        #else
         .description = COMPOUND_STRING(
             "A charm that raises\n"
             "the chance of\n"
             "Critical Captures."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13602,10 +17679,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Exp. Charm"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A charm that raises "
+            "the amount\nof Exp. "
+            "earned in battle."),
+        #else
         .description = COMPOUND_STRING(
             "A charm that raises\n"
             "the amount of Exp.\n"
             "earned in battle."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13620,10 +17704,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rotom Catalog"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A catalog full of "
+            "devices\nliked by "
+            "Rotom."),
+        #else
         .description = COMPOUND_STRING(
             "A catalog full of\n"
             "devices liked by\n"
             "Rotom."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_RotomCatalog,
@@ -13636,10 +17727,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gracidea"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Bouquets made with "
+            "it are\noffered as a "
+            "token of gratitude."),
+        #else
         .description = COMPOUND_STRING(
             "Bouquets made with\n"
             "it are offered as a\n"
             "token of gratitude."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_FormChange,
@@ -13654,8 +17752,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .importance = 1,
         .description = COMPOUND_STRING(
-            "This glass returns\n"
-            "a Pokémon back to\n"
+            "This glass returns "
+            "a Pokémon\nback to "
             "its original form."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -13670,10 +17768,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("DNA Splicers"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Splicer that fuses "
+            "Kyurem\nand a "
+            "certain Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Splicer that fuses\n"
             "Kyurem and a\n"
             "certain Pokémon."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -13686,10 +17791,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Zygarde Cube"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An item to store "
+            "Zygarde\nCores and "
+            "Cells."),
+        #else
         .description = COMPOUND_STRING(
             "An item to store\n"
             "Zygarde Cores and\n"
             "Cells."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ZygardeCube,
@@ -13702,10 +17814,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Prison Bottle"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bottle used to "
+            "seal a\ncertain "
+            "Pokémon long ago."),
+        #else
         .description = COMPOUND_STRING(
             "A bottle used to\n"
             "seal a certain\n"
             "Pokémon long ago."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_FormChange,
@@ -13718,10 +17837,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("N-Solarizer"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A device to fuse "
+            "and split\nNecrozma "
+            "with Solgaleo."),
+        #else
         .description = COMPOUND_STRING(
             "A device to fuse\n"
             "and split Necrozma\n"
             "using a Solgaleo."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -13734,10 +17860,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("N-Lunarizer"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A device to fuse "
+            "and split\nNecrozma "
+            "with Lunala."),
+        #else
         .description = COMPOUND_STRING(
             "A device to fuse\n"
             "and split Necrozma\n"
             "using a Lunala."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -13751,10 +17884,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Reins of Unity"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Reins that unite "
+            "Calyrex\nwith its "
+            "beloved steed."),
+        #else
         .description = COMPOUND_STRING(
             "Reins that unite\n"
             "Calyrex with its\n"
             "beloved steed."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -13769,10 +17909,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mega Ring"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Enables {PKMN} holding "
+            "their Mega\nStone to "
+            "Mega Evolve."),
+        #else
         .description = COMPOUND_STRING(
             "Enables {PKMN} holding\n"
             "their Mega Stone to\n"
             "Mega Evolve."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13785,10 +17932,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Z-Power Ring"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A strange ring "
+            "that\nenables "
+            "Z-Move usage."),
+        #else
         .description = COMPOUND_STRING(
             "A strange ring\n"
             "that enables\n"
             "Z-Move usage."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13801,10 +17955,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dynamax Band"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A band carrying a "
+            "Wishing Star\nthat "
+            "allows Dynamaxing."),
+        #else
         .description = COMPOUND_STRING(
             "A band carrying a\n"
             "Wishing Star that\n"
             "allows Dynamaxing."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13818,11 +17979,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Bike"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A folding bicycle "
+            "that is\nfaster than "
+            "the Running Shoes."),
+        #else
         .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "that is faster than\n"
             "the Running Shoes."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Bike,
@@ -13835,11 +18003,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Mach Bike"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A folding bicycle "
+            "that doubles\nyour "
+            "speed or better."),
+        #else
         .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "that doubles your\n"
             "speed or better."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Bike,
@@ -13852,11 +18027,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Acro Bike"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A folding bicycle "
+            "capable of\njumps "
+            "and wheelies."),
+        #else
         .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "capable of jumps\n"
             "and wheelies."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Bike,
@@ -13869,11 +18051,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Old Rod"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Use by any body of "
+            "water to\nfish for "
+            "wild Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "Use by any body of\n"
             "water to fish for\n"
             "wild Pokémon."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
@@ -13886,11 +18075,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Good Rod"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A decent fishing "
+            "rod for\ncatching "
+            "wild Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A decent fishing\n"
             "rod for catching\n"
             "wild Pokémon."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
@@ -13903,11 +18099,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Super Rod"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The best fishing "
+            "rod for\ncatching "
+            "wild Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "The best fishing\n"
             "rod for catching\n"
             "wild Pokémon."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
@@ -13920,11 +18123,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dowsing Machine"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A device that "
+            "signals an\ninvisible "
+            "item by sound."),
+        #else
         .description = COMPOUND_STRING(
             "A device that\n"
             "signals an invisible\n"
             "item by sound."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Itemfinder,
@@ -13936,11 +18146,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Town Map"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Can be viewed "
+            "anytime. Shows your\n"
+            "present location."),
+        #else
         .description = COMPOUND_STRING(
             "Can be viewed\n"
             "anytime. Shows your\n"
             "present location."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TownMap,
@@ -13952,11 +18169,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Vs. Seeker"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A rechargeable unit "
+            "that flags\nbattle-"
+            "ready Trainers."),
+        #else
         .description = COMPOUND_STRING(
             "A rechargeable unit\n"
             "that flags battle-\n"
             "ready Trainers."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
     #if I_VS_SEEKER_CHARGING != 0
@@ -13972,14 +18196,21 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM Case"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A convenient case "
+            "that holds\nTMs and "
+            "HMs."),
+        #else
         .description = COMPOUND_STRING(
             "A convenient case\n"
             "that holds TMs and\n"
             "HMs."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_TmCase,
         .iconPic = gItemIcon_TMCase,
         .iconPalette = gItemIconPalette_TMCase,
     },
@@ -13989,14 +18220,21 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Berry Pouch"),
         .pluralName = ITEM_PLURAL_NAME("Berry Pouches"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A convenient "
+            "container\nthat "
+            "holds Berries."),
+        #else
         .description = COMPOUND_STRING(
             "A convenient\n"
             "container that\n"
             "holds Berries."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_BerryPouch,
         .iconPic = gItemIcon_BerryPouch,
         .iconPalette = gItemIconPalette_BerryPouch,
     },
@@ -14005,11 +18243,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("{PKMN} Box Link"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "This device grants "
+            "access to the\n{PKMN} "
+            "Storage System."),
+        #else
         .description = COMPOUND_STRING(
             "This device grants\n"
             "access to the {PKMN}\n"
             "Storage System."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_PokemonBoxLink,
@@ -14036,11 +18281,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Powder Jar"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Stores Berry "
+            "Powder made using "
+            "a\nBerry Crusher."),
+        #else
         .description = COMPOUND_STRING(
             "Stores Berry\n"
             "Powder made using\n"
             "a Berry Crusher."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_PowderJar,
@@ -14052,11 +18304,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Wailmer Pail"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tool used for "
+            "watering Berries "
+            "\nand plants."),
+        #else
         .description = COMPOUND_STRING(
             "A tool used for\n"
             "watering Berries\n"
             "and plants."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_WailmerPail,
@@ -14068,11 +18327,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Poké Radar"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A tool used to "
+            "search out\nPokémon "
+            "hiding in grass."),
+        #else
         .description = COMPOUND_STRING(
             "A tool used to\n"
             "search out Pokémon\n"
             "hiding in grass."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse, // Todo
@@ -14084,11 +18350,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("{POKEBLOCK} Case"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A case for holding "
+            "{POKEBLOCK}s\nmade with "
+            "a Berry Blender."),
+        #else
         .description = COMPOUND_STRING(
             "A case for holding\n"
             "{POKEBLOCK}s made with\n"
             "a Berry Blender."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PBLOCK_CASE,
         .fieldUseFunc = ItemUseOutOfBattle_PokeblockCase,
@@ -14100,11 +18373,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Soot Sack"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A sack used to "
+            "gather and hold "
+            "\nvolcanic ash."),
+        #else
         .description = COMPOUND_STRING(
             "A sack used to\n"
             "gather and hold\n"
             "volcanic ash."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14116,11 +18396,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Poké Flute"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A sweet-sounding "
+            "flute that\nawakens "
+            "Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A sweet-sounding\n"
             "flute that awakens\n"
             "Pokémon."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_PokeFlute,
@@ -14133,11 +18420,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fame Checker"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Stores information "
+            "on famous\npeople "
+            "for instant recall."),
+        #else
         .description = COMPOUND_STRING(
             "Stores information\n"
             "on famous people\n"
             "for instant recall."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14149,11 +18443,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Teachy TV"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A TV set tuned to "
+            "an advice\nprogram "
+            "for Trainers."),
+        #else
         .description = COMPOUND_STRING(
             "A TV set tuned to\n"
             "an advice program\n"
             "for Trainers."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14167,11 +18468,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("S.S. Ticket"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The ticket required "
+            "for sailing\non a "
+            "ferry."),
+        #else
         .description = COMPOUND_STRING(
             "The ticket required\n"
             "for sailing on a\n"
             "ferry."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14183,11 +18491,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Eon Ticket"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The ticket for a "
+            "ferry to a\ndistant "
+            "southern island."),
+        #else
         .description = COMPOUND_STRING(
             "The ticket for a\n"
             "ferry to a distant\n"
             "southern island."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14200,11 +18515,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Mystic Ticket"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A ticket required "
+            "to board the\nship "
+            "to Navel Rock."),
+        #else
         .description = COMPOUND_STRING(
             "A ticket required\n"
             "to board the ship\n"
             "to Navel Rock."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14216,11 +18538,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Aurora Ticket"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A ticket required "
+            "to board the\nship "
+            "to Birth Island."),
+        #else
         .description = COMPOUND_STRING(
             "A ticket required\n"
             "to board the ship\n"
             "to Birth Island."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14232,11 +18561,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Old Sea Map"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A faded sea chart "
+            "that shows the\nway "
+            "to a certain island."),
+        #else
         .description = COMPOUND_STRING(
             "A faded sea chart\n"
             "that shows the way\n"
             "to a certain island."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14248,11 +18584,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Letter"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A letter to Steven "
+            "from the\nPresident "
+            "of the Devon Corp."),
+        #else
         .description = COMPOUND_STRING(
             "A letter to Steven\n"
             "from the President\n"
             "of the Devon Corp."),
         .importance = 2,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14265,11 +18608,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Devon Parts"),
         .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A package that "
+            "contains Devon's "
+            "\nmachine parts."),
+        #else
         .description = COMPOUND_STRING(
             "A package that\n"
             "contains Devon's\n"
             "machine parts."),
         .importance = 2,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14282,11 +18632,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Go-Goggles"),
         .pluralName = ITEM_PLURAL_NAME("Go-Goggles"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Nifty goggles that "
+            "protect eyes\nfrom "
+            "desert sandstorms."),
+        #else
         .description = COMPOUND_STRING(
             "Nifty goggles that\n"
             "protect eyes from\n"
             "desert sandstorms."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14298,11 +18655,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Devon Scope"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A device by Devon "
+            "that signals\nany "
+            "unseeable Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "A device by Devon\n"
             "that signals any\n"
             "unseeable Pokémon."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14314,11 +18678,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Basement Key"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The key for New "
+            "Mauville beneath "
+            "\nMauville City."),
+        #else
         .description = COMPOUND_STRING(
             "The key for New\n"
             "Mauville beneath\n"
             "Mauville City."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14330,11 +18701,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Scanner"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A device found "
+            "inside the "
+            "\nAbandoned Ship."),
+        #else
         .description = COMPOUND_STRING(
             "A device found\n"
             "inside the\n"
             "Abandoned Ship."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14346,11 +18724,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Storage Key"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The key to the "
+            "storage inside the\n"
+            "Abandoned Ship."),
+        #else
         .description = COMPOUND_STRING(
             "The key to the\n"
             "storage inside the\n"
             "Abandoned Ship."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14433,11 +18818,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Magma Emblem"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A medal-like item in "
+            "the same\nshape as "
+            "Team Magma's mark."),
+        #else
         .description = COMPOUND_STRING(
             "A medal-like item in\n"
             "the same shape as\n"
             "Team Magma's mark."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14450,11 +18842,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Contest Pass"),
         .pluralName = ITEM_PLURAL_NAME("Contest Passes"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The pass required "
+            "for entering "
+            "\nPokémon Contests."),
+        #else
         .description = COMPOUND_STRING(
             "The pass required\n"
             "for entering\n"
             "Pokémon Contests."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14466,11 +18865,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Parcel"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A parcel for Prof. "
+            "Oak from a\nPokémon "
+            "Mart's clerk."),
+        #else
         .description = COMPOUND_STRING(
             "A parcel for Prof.\n"
             "Oak from a Pokémon\n"
             "Mart's clerk."),
         .importance = 2,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14482,11 +18888,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Secret Key"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "The key to the "
+            "Cinnabar Island "
+            "\nGym's entrance."),
+        #else
         .description = COMPOUND_STRING(
             "The key to the\n"
             "Cinnabar Island\n"
             "Gym's entrance."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14498,11 +18911,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Bike Voucher"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A voucher for "
+            "obtaining a bicycle\n"
+            "from the Bike Shop."),
+        #else
         .description = COMPOUND_STRING(
             "A voucher for\n"
             "obtaining a bicycle\n"
             "from the Bike Shop."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14515,11 +18935,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Gold Teeth"),
         .pluralName = ITEM_PLURAL_NAME("Gold Teeth"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gold dentures lost "
+            "by the\nSafari "
+            "Zone's Warden."),
+        #else
         .description = COMPOUND_STRING(
             "Gold dentures lost\n"
             "by the Safari\n"
             "Zone's Warden."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14531,11 +18958,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Card Key"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A card-type door "
+            "key used in\nSilph "
+            "Co's office."),
+        #else
         .description = COMPOUND_STRING(
             "A card-type door\n"
             "key used in Silph\n"
             "Co's office."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14547,11 +18981,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Lift Key"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An elevator key "
+            "used in Team "
+            "\nRocket's Hideout."),
+        #else
         .description = COMPOUND_STRING(
             "An elevator key\n"
             "used in Team\n"
             "Rocket's Hideout."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14563,11 +19004,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Silph Scope"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Silph Co's scope "
+            "makes unseeable "
+            "\nPOKéMON visible."),
+        #else
         .description = COMPOUND_STRING(
             "Silph Co's scope\n"
             "makes unseeable\n"
             "POKéMON visible."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14580,11 +19028,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tri-Pass"),
         .pluralName = ITEM_PLURAL_NAME("Tri-Passes"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A pass for ferries "
+            "between One,\nTwo, "
+            "and Three Island."),
+        #else
         .description = COMPOUND_STRING(
             "A pass for ferries\n"
             "between One, Two,\n"
             "and Three Island."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14597,11 +19052,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rainbow Pass"),
         .pluralName = ITEM_PLURAL_NAME("Rainbow Passes"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "For ferries serving "
+            "Vermilion and\nthe "
+            "Sevii Islands."),
+        #else
         .description = COMPOUND_STRING(
             "For ferries serving\n"
             "Vermilion and the\n"
             "Sevii Islands."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14614,11 +19076,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tea"),
         .pluralName = ITEM_PLURAL_NAME("Tea"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A thirst-quenching "
+            "tea prepared\nby an "
+            "old lady."),
+        #else
         .description = COMPOUND_STRING(
             "A thirst-quenching\n"
             "tea prepared by an\n"
             "old lady."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14631,11 +19100,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ruby"),
         .pluralName = ITEM_PLURAL_NAME("Rubies"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An exquisite, red-"
+            "glowing gem\nthat "
+            "symbolizes passion."),
+        #else
         .description = COMPOUND_STRING(
             "An exquisite, red-\n"
             "glowing gem that\n"
             "symbolizes passion."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14647,11 +19123,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sapphire"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A brilliant blue gem "
+            "that\nsymbolizes "
+            "honesty."),
+        #else
         .description = COMPOUND_STRING(
             "A brilliant blue gem\n"
             "that symbolizes\n"
             "honesty."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14664,10 +19147,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ability Shield"),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_ABILITY_SHIELD,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Ability changes are "
+            "prevented for\nthis "
+            "items's holder."),
+        #else
         .description = COMPOUND_STRING(
             "Ability changes are\n"
             "prevented for this\n"
             "items's holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14684,10 +19174,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Clear Amulet"),
         .price = 30000,
         .holdEffect = HOLD_EFFECT_CLEAR_AMULET,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Stat lowering is "
+            "prevented for\nthis "
+            "items's holder."),
+        #else
         .description = COMPOUND_STRING(
             "Stat lowering is\n"
             "prevented for this\n"
             "items's holder."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14702,10 +19199,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Punching Glove"),
         .price = 15000,
         .holdEffect = HOLD_EFFECT_PUNCHING_GLOVE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Powers up punching "
+            "moves and\nremoves "
+            "their contact."),
+        #else
         .description = COMPOUND_STRING(
             "Powers up punching\n"
             "moves and removes\n"
             "their contact."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14720,10 +19224,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Covert Cloak"),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_COVERT_CLOAK,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Protects holder "
+            "from additional "
+            "\neffects of moves."),
+        #else
         .description = COMPOUND_STRING(
             "Protects holder\n"
             "from additional\n"
             "effects of moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14739,10 +19250,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Loaded Dice"),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_LOADED_DICE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Rolls high numbers. "
+            "Multihit\nstrikes "
+            "hit more times."),
+        #else
         .description = COMPOUND_STRING(
             "Rolls high numbers.\n"
             "Multihit strikes\n"
             "hit more times."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14756,10 +19274,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Auspicious Armor"),
         .price = 3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Armor inhabited by "
+            "auspicious\nwishes. "
+            "Causes evolution."),
+        #else
         .description = COMPOUND_STRING(
             "Armor inhabited by\n"
             "auspicious wishes.\n"
             "Causes evolution."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14776,10 +19301,17 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Booster Energies"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_BOOSTER_ENERGY,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Encapsuled energy "
+            "ups Pokémon\nwith "
+            "certain Abilities."),
+        #else
         .description = COMPOUND_STRING(
             "Encapsuled energy\n"
             "ups Pokémon with\n"
             "certain Abilities."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14793,10 +19325,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Big Bamboo Shoot"),
         .price = 3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A large and rare "
+            "bamboo shoot.\nBest "
+            "sold to gourmands."),
+        #else
         .description = COMPOUND_STRING(
             "A large and rare\n"
             "bamboo shoot. Best\n"
             "sold to gourmands."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -14810,10 +19349,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Gimmighoul Coin"),
         .price = 400,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Gimmighoul hoard "
+            "and treasure\nthese "
+            "curious coins."),
+        #else
         .description = COMPOUND_STRING(
             "Gimmighoul hoard\n"
             "and treasure these\n"
             "curious coins."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14826,10 +19372,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Leader's Crest"),
         .price = 3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A shard of an old "
+            "blade of some\nsort. "
+            "Held by Bisharp."),
+        #else
         .description = COMPOUND_STRING(
             "A shard of an old\n"
             "blade of some sort.\n"
             "Held by Bisharp."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14842,10 +19395,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Malicious Armor"),
         .price = 3000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Armor inhabited by "
+            "malicious\nwill. "
+            "Causes evolution."),
+        #else
         .description = COMPOUND_STRING(
             "Armor inhabited by\n"
             "malicious will.\n"
             "Causes evolution."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14861,10 +19421,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Mirror Herb"),
         .price = 30000,
         .holdEffect = HOLD_EFFECT_MIRROR_HERB,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Mirrors an enemy's "
+            "stat increases\n"
+            "but only once."),
+        #else
         .description = COMPOUND_STRING(
             "Mirrors an enemy's\n"
             "stat increases\n"
             "but only once."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14879,11 +19446,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scroll of Darkness"),
         .pluralName = ITEM_PLURAL_NAME("Scrolls of Darkness"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A peculiar scroll "
+            "with secrets of\n"
+            "the dark path."),
+        #else
         .description = COMPOUND_STRING(
             "A peculiar scroll\n"
             "with secrets of\n"
             "the dark path."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14898,11 +19472,18 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Scroll of Waters"),
         .pluralName = ITEM_PLURAL_NAME("Scrolls of Waters"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A peculiar scroll "
+            "with secrets of\n"
+            "the water path."),
+        #else
         .description = COMPOUND_STRING(
             "A peculiar scroll\n"
             "with secrets of\n"
             "the water path."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14916,11 +19497,18 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Tera Orb"),
         .price = 0,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Energy charges can "
+            "be used to\ncause "
+            "Terastallization."),
+        #else
         .description = COMPOUND_STRING(
             "Energy charges can\n"
             "be used to cause\n"
             "Terastallization."),
         .importance = 1,
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14932,10 +19520,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Tiny Bamboo Shoot"),
         .price = 750,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A small and rare "
+            "bamboo shoot.\nBest "
+            "sold to gourmands."),
+        #else
         .description = COMPOUND_STRING(
             "A small and rare\n"
             "bamboo shoot. Best\n"
             "sold to gourmands."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -14949,7 +19544,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Bug Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -14962,7 +19557,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dark Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -14975,7 +19570,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dragon Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -14988,7 +19583,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Electric Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15001,7 +19596,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fairy Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15014,7 +19609,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fighting Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15027,7 +19622,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Fire Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15040,7 +19635,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Flying Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15053,7 +19648,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Ghost Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15066,7 +19661,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Grass Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15079,7 +19674,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Ground Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15092,7 +19687,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Ice Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15105,7 +19700,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Normal Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15118,7 +19713,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Poison Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15131,7 +19726,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Psychic Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15144,7 +19739,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rock Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15157,7 +19752,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Steel Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15170,7 +19765,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Water Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15185,10 +19780,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_ADAMANT_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A large, glowing gem "
+            "that lets\nDialga "
+            "change form."),
+        #else
         .description = COMPOUND_STRING(
             "A large, glowing gem\n"
             "that lets Dialga\n"
             "change form."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15204,10 +19806,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_GRISEOUS_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A large, glowing gem "
+            "that lets\nGiratina "
+            "change form."),
+        #else
         .description = COMPOUND_STRING(
             "A large, glowing gem\n"
             "that lets Giratina\n"
             "change form."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15223,10 +19832,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_LUSTROUS_ORB,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A large, glowing gem "
+            "that lets\nPalkia "
+            "change form."),
+        #else
         .description = COMPOUND_STRING(
             "A large, glowing gem\n"
             "that lets Palkia\n"
             "change form."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15240,10 +19856,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Black Augurite"),
         .price = 8000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A black stone that "
+            "makes some\nPokémon "
+            "evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A black stone that\n"
             "makes some Pokémon\n"
             "evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15258,10 +19881,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Linking Cord"),
         .price = 8000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A mysterious string "
+            "that makes\nsome "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A mysterious string\n"
             "that makes some\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15276,10 +19906,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Peat Block"),
         .price = 10000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A block of material "
+            "that makes\nsome "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A block of material\n"
             "that makes some\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15295,10 +19932,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Berserk Gene"),
         .price = 20,
         .holdEffect = HOLD_EFFECT_BERSERK_GENE,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Sharply boosts "
+            "Attack, but causes\n"
+            "lasting confusion."),
+        #else
         .description = COMPOUND_STRING(
             "Sharply boosts\n"
             "Attack, but causes\n"
             "lasting confusion."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15314,10 +19958,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A hold item that "
+            "raises the power\nof "
+            "Fairy-type moves."),
+        #else
         .description = COMPOUND_STRING(
             "A hold item that\n"
             "raises the power of\n"
             "Fairy-type moves."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15332,10 +19983,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Syrupy Apple"),
         .price = 2200,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A very syrupy apple "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A very syrupy apple\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15350,10 +20008,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Unremarkable Teacup"),
         .price = 1600,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A cracked teacup "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A cracked teacup\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15368,10 +20033,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Masterpiece Teacup"),
         .price = 38000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A chipped teacup "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A chipped teacup\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15388,10 +20060,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_OGERPON_MASK,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Allows Ogerpon to "
+            "wield the Rock-"
+            "\ntype in battle."),
+        #else
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Rock-\n"
             "type in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15406,10 +20085,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_OGERPON_MASK,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Allows Ogerpon to "
+            "wield the\nWater-"
+            "type in battle."),
+        #else
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Water-\n"
             "type in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15424,10 +20110,17 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_OGERPON_MASK,
         .holdEffectParam = 20,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "Allows Ogerpon to "
+            "wield the Fire-"
+            "\ntype in battle."),
+        #else
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Fire-\n"
             "type in battle."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15537,10 +20230,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fresh-Start Mochi"),
         .pluralName = ITEM_PLURAL_NAME("Fresh-Start Mochi"),
         .price = 300,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "An item that resets "
+            "all base\npoints of "
+            "a Pokémon."),
+        #else
         .description = COMPOUND_STRING(
             "An item that resets\n"
             "all base points of\n"
             "a Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_MOCHI,
         .type = ITEM_USE_PARTY_MENU,
@@ -15556,10 +20256,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Glimmering Charm"),
         .price = 0,
         .importance = 1,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A charm that will "
+            "raise the\nshards "
+            "from Tera Raids."),
+        #else
         .description = COMPOUND_STRING(
             "A charm that will\n"
             "raise the shards\n"
             "from Tera Raids."),
+        #endif
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15571,10 +20278,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Metal Alloy"),
         .price = 6000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A peculiar metal "
+            "that makes\ncertain "
+            "Pokémon evolve."),
+        #else
         .description = COMPOUND_STRING(
             "A peculiar metal\n"
             "that makes certain\n"
             "Pokémon evolve."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15588,7 +20302,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Stellar Tera Shard"),
         .price = 0,
-        .description = sTeraShardDesc,
+         .description = sTeraShardDesc,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -15618,10 +20332,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Remedy"),
         .pluralName = ITEM_PLURAL_NAME("Remedies"),
         .price = 150,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bitter powder "
+            "that restores HP "
+            "\nby 20 points."),
+        #else
         .description = COMPOUND_STRING(
             "A bitter powder\n"
             "that restores HP\n"
             "by 20 points."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -15638,14 +20359,20 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fine Remedy"),
         .pluralName = ITEM_PLURAL_NAME("Fine Remedies"),
         .price = 150,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A bitter powder "
+            "that\nrestores HP "
+        #else
         .description = COMPOUND_STRING(
             "A bitter powder\n"
             "that restores HP\n"
+        #endif // FRLG_BAG_GFX
         #if I_HEALTH_RECOVERY >= GEN_7
             "by 60 points."),
         #else
             "by 50 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -15663,13 +20390,18 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Superb Remedies"),
         .price = 750,
         .description = COMPOUND_STRING(
+        #if FRLG_BAG_GFX
+            "A bitter powder "
+            "that\nrestores HP "
+        #else
             "A bitter powder\n"
             "that restores HP\n"
+        #endif // FRLG_BAG_GFX
         #if I_HEALTH_RECOVERY >= GEN_7
             "by 120 points."),
         #else
             "by 200 points."),
-        #endif
+        #endif // I_HEALTH_RECOVERY
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -15686,6 +20418,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aux Evasion"),
         .price = 800,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises "
+            "evasiveness during\n"
+            "one battle."),
+        #else
+            "Raises evasiveness "
+            "during one\nbattle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises\n"
@@ -15694,7 +20437,8 @@ const struct ItemInfo gItemsInfo[] =
         #else
             "Raises evasiveness\n"
             "during one battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15709,6 +20453,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aux Guard"),
         .price = 400,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises "
+            "defenses during "
+            "\none battle."),
+        #else
+            "Raises defenses "
+            "during one\nbattle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises\n"
@@ -15717,7 +20472,8 @@ const struct ItemInfo gItemsInfo[] =
         #else
             "Raises defenses\n"
             "during one battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15732,6 +20488,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aux Power"),
         .price = 400,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises "
+            "offenses during "
+            "\none battle."),
+        #else
+            "Raises offenses "
+            "during one\nbattle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises\n"
@@ -15740,7 +20507,8 @@ const struct ItemInfo gItemsInfo[] =
         #else
             "Raises offenses\n"
             "during one battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15755,6 +20523,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Aux Powerguard"),
         .price = 1200,
         .holdEffectParam = X_ITEM_STAGES,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+        #if B_X_ITEMS_BUFF >= GEN_7
+            "Sharply raises "
+            "defenses during "
+            "\none battle."),
+        #else
+            "Raises defenses "
+            "during one\nbattle."),
+        #endif // B_X_ITEMS_BUFF
+        #else
         .description = COMPOUND_STRING(
         #if B_X_ITEMS_BUFF >= GEN_7
             "Sharply raises\n"
@@ -15764,7 +20543,8 @@ const struct ItemInfo gItemsInfo[] =
             "Raises offense\n"
             "and defense during\n"
             "one battle."),
-        #endif
+        #endif // B_X_ITEMS_BUFF
+        #endif // FRLG_BAG_GFX
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -15821,10 +20601,17 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Pokéshi Doll"),
         .price = 2000,
+        #if FRLG_BAG_GFX
+        .description = COMPOUND_STRING(
+            "A wooden toy "
+            "resembling a\nPokémon. "
+            "Can be sold."),
+        #else
         .description = COMPOUND_STRING(
             "A wooden toy\n"
             "resembling a Poké-\n"
             "mon. Can be sold."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,

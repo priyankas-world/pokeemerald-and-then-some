@@ -435,12 +435,12 @@ s32 ListMenu_ProcessInput(u8 listTaskId)
 
         if (leftButton)
         {
-            ListMenuChangeSelection(list, TRUE, list->template.maxShowed, FALSE);
+            ListMenuChangeSelection(list, TRUE, list->template.maxShown, FALSE);
             return LIST_NOTHING_CHOSEN;
         }
         else if (rightButton)
         {
-            ListMenuChangeSelection(list, TRUE, list->template.maxShowed, TRUE);
+            ListMenuChangeSelection(list, TRUE, list->template.maxShown, TRUE);
             return LIST_NOTHING_CHOSEN;
         }
         else
@@ -470,7 +470,7 @@ void RedrawListMenu(u8 listTaskId)
     struct ListMenu *list = (void *) gTasks[listTaskId].data;
 
     FillWindowPixelBuffer(list->template.windowId, PIXEL_FILL(list->template.fillValue));
-    ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShowed);
+    ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShown);
     ListMenuDrawCursor(list);
     ListMenuCallSelectionChangedCallback(list, TRUE);
     CopyWindowToVram(list->template.windowId, COPYWIN_GFX);
@@ -565,11 +565,11 @@ static u8 ListMenuInitInternal(struct ListMenuTemplate *listMenuTemplate, u16 sc
     gListMenuOverride.fontId = list->template.fontId;
     gListMenuOverride.enabled = FALSE;
 
-    if (list->template.totalItems < list->template.maxShowed)
-        list->template.maxShowed = list->template.totalItems;
+    if (list->template.totalItems < list->template.maxShown)
+        list->template.maxShown = list->template.totalItems;
 
     FillWindowPixelBuffer(list->template.windowId, PIXEL_FILL(list->template.fillValue));
-    ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShowed);
+    ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShown);
     ListMenuDrawCursor(list);
     ListMenuCallSelectionChangedCallback(list, TRUE);
 
@@ -710,10 +710,10 @@ static u8 ListMenuUpdateSelectedRowIndexAndScrollOffset(struct ListMenu *list, b
 
     if (!movingDown)
     {
-        if (list->template.maxShowed == 1)
+        if (list->template.maxShown == 1)
             newRow = 0;
         else
-            newRow = list->template.maxShowed - ((list->template.maxShowed / 2) + (list->template.maxShowed % 2)) - 1;
+            newRow = list->template.maxShown - ((list->template.maxShown / 2) + (list->template.maxShown % 2)) - 1;
 
         if (scrollOffset == 0)
         {
@@ -746,14 +746,14 @@ static u8 ListMenuUpdateSelectedRowIndexAndScrollOffset(struct ListMenu *list, b
     }
     else
     {
-        if (list->template.maxShowed == 1)
+        if (list->template.maxShown == 1)
             newRow = 0;
         else
-            newRow = ((list->template.maxShowed / 2) + (list->template.maxShowed % 2));
+            newRow = ((list->template.maxShown / 2) + (list->template.maxShown % 2));
 
-        if (scrollOffset == list->template.totalItems - list->template.maxShowed)
+        if (scrollOffset == list->template.totalItems - list->template.maxShown)
         {
-            while (selectedRow < list->template.maxShowed - 1)
+            while (selectedRow < list->template.maxShown - 1)
             {
                 selectedRow++;
                 if (list->template.isDynamic || list->template.items[scrollOffset + selectedRow].id != LIST_HEADER)
@@ -788,10 +788,10 @@ static u8 ListMenuUpdateSelectedRowIndexAndScrollOffset(struct ListMenu *list, b
 
 static void ListMenuScroll(struct ListMenu *list, u8 count, bool8 movingDown)
 {
-    if (count >= list->template.maxShowed)
+    if (count >= list->template.maxShown)
     {
         FillWindowPixelBuffer(list->template.windowId, PIXEL_FILL(list->template.fillValue));
-        ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShowed);
+        ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShown);
     }
     else
     {
@@ -804,7 +804,7 @@ static void ListMenuScroll(struct ListMenu *list, u8 count, bool8 movingDown)
             ScrollWindow(list->template.windowId, 1, count * yMultiplier, PIXEL_FILL(list->template.fillValue));
             ListMenuPrintEntries(list, list->scrollOffset, 0, count);
 
-            y = (list->template.maxShowed * yMultiplier) + list->template.upText_Y;
+            y = (list->template.maxShown * yMultiplier) + list->template.upText_Y;
             width = GetWindowAttribute(list->template.windowId, WINDOW_WIDTH) * 8;
             height = (GetWindowAttribute(list->template.windowId, WINDOW_HEIGHT) * 8) - y;
             FillWindowPixelRect(list->template.windowId,
@@ -816,7 +816,7 @@ static void ListMenuScroll(struct ListMenu *list, u8 count, bool8 movingDown)
             u16 width;
 
             ScrollWindow(list->template.windowId, 0, count * yMultiplier, PIXEL_FILL(list->template.fillValue));
-            ListMenuPrintEntries(list, list->scrollOffset + (list->template.maxShowed - count), list->template.maxShowed - count, count);
+            ListMenuPrintEntries(list, list->scrollOffset + (list->template.maxShown - count), list->template.maxShown - count, count);
 
             width = GetWindowAttribute(list->template.windowId, WINDOW_WIDTH) * 8;
             FillWindowPixelRect(list->template.windowId,
@@ -923,8 +923,8 @@ s32 ListMenuGetTemplateField(u8 taskId, u8 field)
         return (s32)(data->template.moveCursorFunc);
     case LISTFIELD_TOTALITEMS:
         return data->template.totalItems;
-    case LISTFIELD_MAXSHOWED:
-        return data->template.maxShowed;
+    case LISTFIELD_MAXSHOWN:
+        return data->template.maxShown;
     case LISTFIELD_WINDOWID:
         return data->template.windowId;
     case LISTFIELD_HEADERX:
@@ -969,8 +969,8 @@ void ListMenuSetTemplateField(u8 taskId, u8 field, s32 value)
     case LISTFIELD_TOTALITEMS:
         data->template.totalItems = value;
         break;
-    case LISTFIELD_MAXSHOWED:
-        data->template.maxShowed = value;
+    case LISTFIELD_MAXSHOWN:
+        data->template.maxShown = value;
         break;
     case LISTFIELD_WINDOWID:
         data->template.windowId = value;

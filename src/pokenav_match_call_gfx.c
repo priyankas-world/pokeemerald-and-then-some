@@ -886,7 +886,7 @@ static void CreateMatchCallList(void)
     template.item_X = 13;
     template.windowWidth = 16;
     template.listTop = 1;
-    template.maxShowed = 8;
+    template.maxShown = 8;
     template.fillValue = 3;
     template.fontId = FONT_NARROW;
     template.bufferItemFunc = (PokenavListBufferItemFunc)BufferMatchCallNameAndDesc;

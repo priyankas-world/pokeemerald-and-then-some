@@ -1,6 +1,6 @@
 #include "global.h"
 #include "save_location.h"
-#include "config/misc_prefs.h"
+#include "config/frlg_prefs.h"
 
 #define LIST_END 0xFFFF
 

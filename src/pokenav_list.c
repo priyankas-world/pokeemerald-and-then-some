@@ -942,7 +942,7 @@ static void InitPokenavListWindowState(struct PokenavListWindowState *dst, const
     dst->windowTopIndex = template->startIndex;
     dst->listLength = template->count;
     dst->listItemSize = template->itemSize;
-    dst->entriesOnscreen = template->maxShowed;
+    dst->entriesOnscreen = template->maxShown;
     if (dst->entriesOnscreen >= dst->listLength)
     {
         dst->windowTopIndex = 0;

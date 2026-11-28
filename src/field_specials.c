@@ -8,10 +8,12 @@
 #include "daycare.h"
 #include "decoration.h"
 #include "diploma.h"
+#include "dynamic_placeholder_text_util.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_camera.h"
+#include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_message_box.h"
 #include "field_player_avatar.h"
@@ -2835,7 +2837,7 @@ static void Task_ShowScrollableMultichoice(u8 taskId)
     SetStandardWindowBorderStyle(windowId, FALSE);
 
     gScrollableMultichoice_ListMenuTemplate.totalItems = task->tNumItems;
-    gScrollableMultichoice_ListMenuTemplate.maxShowed = task->tMaxItemsOnScreen;
+    gScrollableMultichoice_ListMenuTemplate.maxShown = task->tMaxItemsOnScreen;
     gScrollableMultichoice_ListMenuTemplate.windowId = task->tWindowId;
 
     ScrollableMultichoice_UpdateScrollArrows(taskId);
@@ -2850,7 +2852,7 @@ static void InitScrollableMultichoice(void)
     gScrollableMultichoice_ListMenuTemplate.moveCursorFunc = ScrollableMultichoice_MoveCursor;
     gScrollableMultichoice_ListMenuTemplate.itemPrintFunc = NULL;
     gScrollableMultichoice_ListMenuTemplate.totalItems = 1;
-    gScrollableMultichoice_ListMenuTemplate.maxShowed = 1;
+    gScrollableMultichoice_ListMenuTemplate.maxShown = 1;
     gScrollableMultichoice_ListMenuTemplate.windowId = 0;
     gScrollableMultichoice_ListMenuTemplate.header_X = 0;
     gScrollableMultichoice_ListMenuTemplate.item_X = 8;
@@ -4814,6 +4816,79 @@ void SetSeenMon(void)
 {
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(gSpecialVar_0x8004), 2);
 }
+
+// FRLG gender based text color from pokefirered-expansion
+void ResetContextNpcTextColor(void)
+{
+    gSelectedObjectEvent = 0;
+    gSpecialVar_TextColor = NPC_TEXT_COLOR_DEFAULT;
+}
+
+static u8 GetFollowerGender(void)
+{
+    struct Pokemon *firstLiveMon = GetFirstLiveMon();
+    if (firstLiveMon == NULL)
+        return MON_GENDERLESS;
+    return GetMonGender(firstLiveMon);
+}
+
+static u8 GetFollowerTextColor(void)
+{
+    switch (GetFollowerGender())
+    {
+    case MON_FEMALE:
+        return NPC_TEXT_COLOR_FEMALE;
+    case MON_MALE:
+        return NPC_TEXT_COLOR_MALE;
+    case MON_GENDERLESS:
+    default:
+        return NPC_TEXT_COLOR_NEUTRAL;
+    }
+}
+
+u8 ContextNpcGetTextColor(void)
+{
+    u16 gfxId;
+    if (gSpecialVar_TextColor != NPC_TEXT_COLOR_DEFAULT)
+    {
+        // A text color has been specified, use that
+        return gSpecialVar_TextColor;
+    }
+    else if (gSelectedObjectEvent == 0)
+    {
+        // No text color specified and no object selected, use neutral
+        return NPC_TEXT_COLOR_NEUTRAL;
+    }
+    else
+    {
+        // An object is selected and no color has been specified.
+        // Use the text color normally associated with this object's sprite.
+        struct MapPosition position;
+        u8 objEventId;
+        GetInFrontOfPlayerPosition(&position);
+        objEventId = GetObjectEventIdByPosition(position.x, position.y, position.elevation);
+
+        if (objEventId < OBJECT_EVENTS_COUNT)
+            gfxId = gObjectEvents[objEventId].graphicsId;
+        else
+            gfxId = gObjectEvents[gSelectedObjectEvent].graphicsId;
+
+        if (gfxId >= OBJ_EVENT_GFX_VARS && gfxId <= OBJ_EVENT_GFX_VAR_F)
+            gfxId = VarGetObjectEventGraphicsId(gfxId - OBJ_EVENT_GFX_VARS);
+
+        if (gfxId == OBJ_EVENT_GFX_BARD)
+            return NPC_TEXT_COLOR_MALE;
+
+        if (gfxId & OBJ_EVENT_MON)
+            return GetFollowerTextColor();
+
+        if (gfxId >= NUM_OBJ_EVENT_GFX)
+            return NPC_TEXT_COLOR_DEFAULT;
+
+        return GetNpcTextColorByGfxId(gfxId);
+    }
+}
+
 
 #define tTimer data[0]
 #define tState data[1]

@@ -177,7 +177,7 @@ static const struct ListMenuTemplate sMoveRelearnerMovesListTemplate =
     .moveCursorFunc = MoveRelearnerCursorCallback,
     .itemPrintFunc = NULL,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = RELEARNERWIN_MOVE_LIST,
     .header_X = 0,
     .item_X = 8,
@@ -279,7 +279,7 @@ u8 MailboxMenu_CreateList(struct PlayerPCItemPageStruct *page)
     gMultiuseListMenuTemplate.header_X = 0;
     gMultiuseListMenuTemplate.item_X = 8;
     gMultiuseListMenuTemplate.cursor_X = 0;
-    gMultiuseListMenuTemplate.maxShowed = 8;
+    gMultiuseListMenuTemplate.maxShown = 8;
     gMultiuseListMenuTemplate.upText_Y = 9;
     gMultiuseListMenuTemplate.cursorPal = 2;
     gMultiuseListMenuTemplate.fillValue = 1;
@@ -741,11 +741,11 @@ u8 LoadMoveRelearnerMovesList(const struct ListMenuItem *items, u16 numChoices)
     gMultiuseListMenuTemplate.items = items;
 
     if (numChoices < 6)
-        gMultiuseListMenuTemplate.maxShowed = numChoices;
+        gMultiuseListMenuTemplate.maxShown = numChoices;
     else
-        gMultiuseListMenuTemplate.maxShowed = 6;
+        gMultiuseListMenuTemplate.maxShown = 6;
 
-    return gMultiuseListMenuTemplate.maxShowed;
+    return gMultiuseListMenuTemplate.maxShown;
 }
 
 static void MoveRelearnerLoadBattleMoveDescription(u32 chosenMove)

@@ -14,15 +14,6 @@
 #include "util.h"
 #include "constants/items.h"
 
-enum {
-    TAG_BAG_GFX = 100,
-    TAG_ROTATING_BALL_GFX,
-    TAG_ITEM_ICON,
-    TAG_ITEM_ICON_ALT,
-};
-#define TAG_BERRY_CHECK_CIRCLE_GFX 10000
-#define TAG_BERRY_PIC_PAL 30020
-
 // this file's functions
 static void SpriteCB_BagVisualSwitchingPockets(struct Sprite *sprite);
 static void SpriteCB_ShakeBagSprite(struct Sprite *sprite);
@@ -147,6 +138,66 @@ static const struct SpriteTemplate sBagSpriteTemplate =
     .anims = sBagSpriteAnimTable,
     .affineAnims = sBagAffineAnimCmds,
 };
+
+// Begin FRLG bag data
+const struct CompressedSpriteSheet gSpriteSheet_BagMale = {
+    .data = gBagMale_Gfx,
+    .size = 0x2000,
+    .tag = TAG_BAG_GFX
+};
+
+const struct CompressedSpriteSheet gSpriteSheet_BagFemale = {
+    .data = gBagFemale_Gfx,
+    .size = 0x2000,
+    .tag = TAG_BAG_GFX
+};
+
+const struct SpritePalette gSpritePalette_Bag = {
+    .data = gBag_Pal,
+    .tag = TAG_BAG_GFX
+};
+
+static const struct OamData sOamData_Bag = {
+    .affineMode = ST_OAM_AFFINE_NORMAL,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1,
+    .paletteNum = 0
+};
+
+static const union AnimCmd sAnim_Bag_OpenPokeBallsPocket[] = {
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(64, 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_Bag_OpenItemsPocket[] = {
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(128, 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_Bag_OpenKeyItemsPocket[] = {
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(192, 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sAnims_Bag[] = {
+    [POCKET_ITEMS]      = sAnim_Bag_OpenItemsPocket,
+    [POCKET_KEY_ITEMS]  = sAnim_Bag_OpenKeyItemsPocket,
+    [POCKET_POKE_BALLS] = sAnim_Bag_OpenPokeBallsPocket,
+};
+
+static const struct SpriteTemplate sBagSpriteTemplate_FRLG = {
+    .tileTag = TAG_BAG_GFX,
+    .paletteTag = TAG_BAG_GFX,
+    .oam = &sOamData_Bag,
+    .anims = sAnims_Bag,
+    .affineAnims = sBagAffineAnimCmds,
+    .callback = SpriteCallbackDummy
+};
+// End FRLG bag data
 
 static const struct OamData sRotatingBallOamData =
 {
@@ -370,8 +421,11 @@ void RemoveBagSprite(u8 id)
 
 void AddBagVisualSprite(u8 bagPocketId)
 {
+    s16 x = IS_FRLG ? 40 : 68;
+    s16 y = IS_FRLG ? 68 : 66;
     u8 *spriteId = &gBagMenu->spriteIds[ITEMMENUSPRITE_BAG];
-    *spriteId = CreateSprite(&sBagSpriteTemplate, 68, 66, 0);
+    const struct SpriteTemplate spriteTemplate = IS_FRLG ? sBagSpriteTemplate_FRLG : sBagSpriteTemplate;
+    *spriteId = CreateSprite(&spriteTemplate, x, y, 0);
     SetBagVisualPocketId(bagPocketId, FALSE);
 }
 
@@ -481,7 +535,8 @@ void AddBagItemIconSprite(enum Item itemId, u8 id)
         {
             *spriteId = iconSpriteId;
             gSprites[iconSpriteId].x2 = 24;
-            gSprites[iconSpriteId].y2 = 88;
+            s16 y2 = IS_FRLG ? 140 : 88;
+            gSprites[iconSpriteId].y2 = y2;
         }
     }
 }

@@ -10,6 +10,7 @@
 #include "item.h"
 #include "item_icon.h"
 #include "item_menu.h"
+#include "item_pc.h"
 #include "constants/items.h"
 #include "list_menu.h"
 #include "mail.h"
@@ -168,18 +169,6 @@ static EWRAM_DATA u8 sTopMenuNumOptions = 0;
 EWRAM_DATA struct PlayerPCItemPageStruct gPlayerPCItemPageInfo = {};
 static EWRAM_DATA struct ItemStorageMenu *sItemStorageMenu = NULL;
 
-#if TEXT_DECAP
-static const u8 sText_WithdrawItem[] = _("Withdraw Item");
-static const u8 sText_DepositItem[] = _("Deposit Item");
-static const u8 sText_TossItem[] = _("Toss Item");
-static const u8 sText_Mailbox[] = _("Mailbox");
-#else
-static const u8 sText_WithdrawItem[] = _("WITHDRAW ITEM");
-static const u8 sText_DepositItem[] = _("DEPOSIT ITEM");
-static const u8 sText_TossItem[] = _("TOSS ITEM");
-static const u8 sText_Mailbox[] = _("MAILBOX");
-#endif // TEXT_DECAP
-
 static const u8 sText_WithdrawHowManyItems[] = _("Withdraw how many\n{STR_VAR_1}?");
 static const u8 sText_WithdrawXItems[] = _("Withdrew {STR_VAR_2}\n{STR_VAR_1}.");
 static const u8 sText_NoRoomInBag[] = _("There is no more\nroom in the BAG.");
@@ -298,7 +287,7 @@ static const struct ListMenuTemplate sListMenuTemplate_ItemStorage =
     .moveCursorFunc = ItemStorage_MoveCursor,
     .itemPrintFunc = ItemStorage_PrintMenuItem,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = 0,
     .header_X = 0,
     .item_X = 8,
@@ -394,21 +383,22 @@ void BedroomPC(void)
 {
     sTopMenuOptionOrder = sBedroomPC_OptionOrder;
     sTopMenuNumOptions = NUM_BEDROOM_PC_OPTIONS;
-    DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu);
+    DisplayItemMessageOnField(CreateTask(TaskDummy, 0), FONT_NORMAL,  gText_WhatWouldYouLike, InitPlayerPCMenu);
 }
 
 void PlayerPC(void)
 {
     sTopMenuOptionOrder = sPlayerPC_OptionOrder;
     sTopMenuNumOptions = NUM_PLAYER_PC_OPTIONS;
-    DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu);
+    DisplayItemMessageOnField(CreateTask(TaskDummy, 0), FONT_NORMAL,  gText_WhatWouldYouLike, InitPlayerPCMenu);
 }
 
-#define tUsedSlots  data[1]
-#define tQuantity   data[2]
-#define tInTossMenu data[3]
-#define tWindowId   data[4]
-#define tListTaskId data[5]
+#define tUsedSlots   data[1]
+#define tQuantity    data[2]
+#define tInTossMenu  data[3]
+#define tWindowId    data[4]
+#define tListTaskId  data[5]
+#define tItemPcParam data[6]
 
 static void InitPlayerPCMenu(u8 taskId)
 {
@@ -465,7 +455,7 @@ static void PlayerPCProcessMenuInput(u8 taskId)
 
 void ReshowPlayerPC(u8 var)
 {
-    DisplayItemMessageOnField(var, gText_WhatWouldYouLike, InitPlayerPCMenu);
+    DisplayItemMessageOnField(var, FONT_NORMAL, gText_WhatWouldYouLike, InitPlayerPCMenu);
 }
 
 static void PlayerPC_ItemStorage(u8 taskId)
@@ -481,7 +471,7 @@ static void PlayerPC_Mailbox(u8 taskId)
     if (gPlayerPCItemPageInfo.count == 0)
     {
         // Mailbox cannot be opened if no mail is in PC
-        DisplayItemMessageOnField(taskId, gText_NoMailHere, ReshowPlayerPC);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoMailHere, ReshowPlayerPC);
     }
     else
     {
@@ -499,7 +489,7 @@ static void PlayerPC_Mailbox(u8 taskId)
         else
         {
             // Alloc failed, exit Mailbox
-            DisplayItemMessageOnField(taskId, gText_NoMailHere, ReshowPlayerPC);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoMailHere, ReshowPlayerPC);
         }
     }
 }
@@ -590,6 +580,24 @@ static void Task_ItemStorage_Deposit(u8 taskId)
     }
 }
 
+static void Task_WithdrawItem_WaitFadeAndGoToItemStorage(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        ItemPc_Init(tItemPcParam, CB2_PlayerPCExitBagMenu);
+        DestroyTask(taskId);
+    }
+}
+
+static void Task_WithdrawItemBeginFade(u8 taskId)
+{
+    gTasks[taskId].func = Task_WithdrawItem_WaitFadeAndGoToItemStorage;
+    ItemPc_SetInitializedFlag(FALSE);
+    FadeScreen(FADE_TO_BLACK, 0);
+}
+
 void CB2_PlayerPCExitBagMenu(void)
 {
     gFieldCallback = ItemStorage_ReshowAfterBagMenu;
@@ -617,13 +625,20 @@ static void ItemStorage_Withdraw(u8 taskId)
     tUsedSlots = CountUsedPCItemSlots();
     if (tUsedSlots != 0)
     {
-        ItemStorage_Enter(taskId, FALSE);
+        if (FRLG_BAG_GFX)
+        {
+            tItemPcParam = 0;
+            gTasks[taskId].func = Task_WithdrawItemBeginFade;
+            gFieldCallback = CB2_PlayerPCExitBagMenu;
+        }
+        else
+            ItemStorage_Enter(taskId, FALSE);
     }
     else
     {
         // Can't withdraw, no items in PC
         ItemStorage_EraseMainMenu(taskId);
-        DisplayItemMessageOnField(taskId, gText_NoItems, PlayerPC_ItemStorage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoItems, PlayerPC_ItemStorage);
     }
 
 }
@@ -641,7 +656,7 @@ static void ItemStorage_Toss(u8 taskId)
     {
         // Can't toss, no items in PC
         ItemStorage_EraseMainMenu(taskId);
-        DisplayItemMessageOnField(taskId, gText_NoItems, PlayerPC_ItemStorage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoItems, PlayerPC_ItemStorage);
     }
 }
 
@@ -761,7 +776,7 @@ static void Mailbox_PrintWhatToDoWithPlayerMailText(u8 taskId)
     StringCopy(gStringVar1, gSaveBlock1Ptr->mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos].playerName);
     ConvertInternationalPlayerNameStripChar(gStringVar1, CHAR_SPACE);
     StringExpandPlaceholders(gStringVar4, gText_WhatToDoWithVar1sMail);
-    DisplayItemMessageOnField(taskId, gStringVar4, Mailbox_PrintMailOptions);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Mailbox_PrintMailOptions);
 }
 
 static void Mailbox_ReturnToPlayerPC(u8 taskId)
@@ -848,7 +863,7 @@ static void Mailbox_HandleReturnToProcessInput(u8 taskId)
 
 static void Mailbox_MoveToBag(u8 taskId)
 {
-    DisplayItemMessageOnField(taskId, gText_MessageWillBeLost, Mailbox_AskConfirmMoveToBag);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_MessageWillBeLost, Mailbox_AskConfirmMoveToBag);
 }
 
 static void Mailbox_AskConfirmMoveToBag(u8 taskId)
@@ -880,11 +895,11 @@ static void Mailbox_DoMailMoveToBag(u8 taskId)
     struct Mail *mail = &gSaveBlock1Ptr->mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos];
     if (!AddBagItem(mail->itemId, 1))
     {
-        DisplayItemMessageOnField(taskId, gText_BagIsFull, Mailbox_Cancel);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_BagIsFull, Mailbox_Cancel);
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gText_MailToBagMessageErased, Mailbox_Cancel);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_MailToBagMessageErased, Mailbox_Cancel);
         ClearMail(mail);
         Mailbox_CompactMailList();
         gPlayerPCItemPageInfo.count--;
@@ -951,7 +966,7 @@ static void Mailbox_UpdateMailListAfterDeposit(void)
 
 static void Mailbox_NoPokemonForMail(u8 taskId)
 {
-    DisplayItemMessageOnField(taskId, gText_NoPokemon, Mailbox_Cancel);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoPokemon, Mailbox_Cancel);
 }
 
 static void Mailbox_Cancel(u8 taskId)
@@ -1026,7 +1041,7 @@ void ItemStorage_RefreshListMenu(void)
     gMultiuseListMenuTemplate.windowId = ItemStorage_AddWindow(ITEMPC_WIN_LIST);
     gMultiuseListMenuTemplate.totalItems = gPlayerPCItemPageInfo.count;
     gMultiuseListMenuTemplate.items = sItemStorageMenu->listItems;
-    gMultiuseListMenuTemplate.maxShowed = gPlayerPCItemPageInfo.pageItems;
+    gMultiuseListMenuTemplate.maxShown = gPlayerPCItemPageInfo.pageItems;
 }
 
 void CopyItemName_PlayerPC(u8 *string, enum Item itemId)

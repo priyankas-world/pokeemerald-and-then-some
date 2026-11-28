@@ -202,7 +202,7 @@ static const struct ListMenuTemplate sRegistryListMenuTemplate =
     .moveCursorFunc = RegistryMenu_OnCursorMove,
     .itemPrintFunc = NULL,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = 0,
     .header_X = 0,
     .item_X = 8,
@@ -930,7 +930,7 @@ static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gText_NoRegistry, GoToSecretBasePCRegisterMenu);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_NoRegistry, GoToSecretBasePCRegisterMenu);
     }
 }
 
@@ -965,7 +965,7 @@ static void BuildRegistryMenuItems(u8 taskId)
     gMultiuseListMenuTemplate.windowId = tMainWindowId;
     gMultiuseListMenuTemplate.totalItems = tNumBases;
     gMultiuseListMenuTemplate.items = sRegistryMenu->items;
-    gMultiuseListMenuTemplate.maxShowed = tMaxShownItems;
+    gMultiuseListMenuTemplate.maxShown = tMaxShownItems;
 }
 
 static void RegistryMenu_OnCursorMove(s32 unused, bool8 flag, struct ListMenu *menu)
@@ -1062,7 +1062,7 @@ static void ShowRegistryMenuDeleteConfirmation(u8 taskId)
     ScheduleBgCopyTilemapToVram(0);
     GetSecretBaseName(gStringVar1, tSelectedBaseId);
     StringExpandPlaceholders(gStringVar4, gText_OkayToDeleteFromRegistry);
-    DisplayItemMessageOnField(taskId, gStringVar4, ShowRegistryMenuDeleteYesNo);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ShowRegistryMenuDeleteYesNo);
 }
 
 static void ShowRegistryMenuDeleteYesNo(u8 taskId)
@@ -1085,7 +1085,7 @@ void DeleteRegistry_Yes_Callback(u8 taskId)
 
 static void DeleteRegistry_Yes(u8 taskId)
 {
-    DisplayItemMessageOnField(taskId, gText_RegisteredDataDeleted, DeleteRegistry_Yes_Callback);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_RegisteredDataDeleted, DeleteRegistry_Yes_Callback);
 }
 
 static void DeleteRegistry_No(u8 taskId)

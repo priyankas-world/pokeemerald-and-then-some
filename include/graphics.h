@@ -3438,4 +3438,47 @@ extern const u16 gBattleIcons_Pal2[];
 extern const u32 gGhostFrontPic[];
 extern const u16 gGhostPalette[];
 
+// FRLG bag
+extern const u32 gBagBg_Gfx[];
+extern const u32 gBagBg_Tilemap[];
+extern const u32 gBagBg_ItemPC_Tilemap[];
+extern const u16 gBagBgPalette[];
+extern const u16 gBagBgPalette_FemaleOverride[];
+extern const u32 gBagMale_Gfx[];
+extern const u32 gBagFemale_Gfx[];
+extern const u16 gBag_Pal[];
+extern const u32 gSwapLineGfx[];
+extern const u16 gSwapLinePal[];
+
+// FRLG item_pc
+extern const u8 gItemPcTiles[];
+extern const u16 gItemPcBgPals[];
+extern const u32 gItemPcTilemap[];
+
+// FRLG TM case
+extern const u32 gTMCase_Gfx[];
+extern const u32 gTMCaseMenu_Tilemap[];
+extern const u32 gTMCase_Tilemap[];
+extern const u16 gTMCaseMenu_Male_Pal[];
+extern const u16 gTMCaseMenu_Female_Pal[];
+extern const u32 gTMCaseDisc_Gfx[];
+extern const u16 gTMCaseDiscTypes1_Pal[];
+extern const u16 gTMCaseDiscTypes2_Pal[];
+extern const u16 gTMCaseDiscTypes_Pal[][256];
+extern const u8 gTMCaseHM_Gfx[];
+
+// FRLG berry pouch
+extern const u32 gBerryPouchSpriteTiles[];
+extern const u8 gBerryPouchBgGfx[];
+extern const u16 gBerryPouchBgPals[];
+extern const u16 gBerryPouchBgPal0FemaleOverride[];
+extern const u16 gBerryPouchSpritePalette[];
+extern const u32 gBerryPouchBg1Tilemap[];
+
+// FRLG shop menu
+extern const u32 gBuyMenuFrame_Gfx[];
+extern const u32 gBuyMenuFrame_Tilemap[];
+extern const u32 gBuyMenuFrame_TmHmTilemap[];
+extern const u16 gBuyMenuFrame_Pal[];
+
 #endif //GUARD_GRAPHICS_H

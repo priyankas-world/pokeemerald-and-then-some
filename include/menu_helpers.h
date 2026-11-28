@@ -9,6 +9,15 @@
 
 #define SWAP_LINE_HAS_MARGIN (1 << 7)
 
+enum {
+    TAG_BAG_GFX = 100,
+    TAG_ROTATING_BALL_GFX,
+    TAG_ITEM_ICON,
+    TAG_ITEM_ICON_ALT,
+};
+#define TAG_BERRY_CHECK_CIRCLE_GFX 10000
+#define TAG_BERRY_PIC_PAL 30020
+
 struct YesNoFuncTable
 {
     TaskFunc yesFunc;
@@ -29,6 +38,7 @@ bool8 IsHoldingItemAllowed(enum Item itemId);
 bool8 IsWritingMailAllowed(enum Item itemId);
 bool8 MenuHelpers_IsLinkActive(void);
 bool8 MenuHelpers_ShouldWaitForLinkRecv(void);
+bool8 IsActiveOverworldLinkBusy(void);
 void SetItemListPerPageCount(struct ItemSlot *slots, u8 slotsCount, u8 *pageItems, u8 *totalItems, u8 maxPerPage);
 void SetCursorWithinListBounds(u16 *scrollOffset, u16 *cursorPos, u8 maxShownItems, u8 totalItems);
 void SetCursorScrollWithinListBounds(u16 *scrollOffset, u16 *cursorPos, u8 shownItems, u8 totalItems, u8 maxShownItems);

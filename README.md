@@ -6,8 +6,8 @@ This is a fork of a [fork](https://github.com/friend-safari) of [pokeemerald-exp
 - Text Decap Script: for more info and how to run, check out the [README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
 
 ## Additional Flags
-- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/misc_prefs.h`)
-- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/misc_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
+- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/frlg_prefs.h`)
+- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/frlg_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
 - A flag to skip Professor Oak's text during the first battle against the rival
 
 ## FRLG-specific additions
@@ -15,6 +15,9 @@ This is a fork of a [fork](https://github.com/friend-safari) of [pokeemerald-exp
 - Roaming Johto legendary spawns in the Fire Red/Leaf Green post game (Entei if player chose Bulbasaur, Raikou if player chose Squirtle, Suicune if player chose Charmander, just like the originals)
 - Fire Red and Leaf Green background music now plays on the start screen and during trainer encounters (previously, Ruby/Sapphire/Emerald music was played)
 - "Cha-ching" cash register sound effect plays when an item is purchased at the Poké Mart
+- Bag has three pockets: Items, Key Items, and Poké Balls. TMs/HMs and Berries are in their respective cases in the Key Items Pocket.
+- Bag interface uses the FRLG bag tiles
+- FRLG bag sound effects play when traversing through bag items
 
 ## Fixes
 - A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases (which I discovered when I was poking around the code)

@@ -826,7 +826,7 @@ static const struct ListMenuTemplate sCaughtBannedSpeciesListTemplate =
     .isDynamic = TRUE,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = PrintBannedSpeciesName,
-    .maxShowed = BANNED_SPECIES_SHOWN,
+    .maxShown = BANNED_SPECIES_SHOWN,
     .header_X = 0,
     .item_X = 8,
     .cursor_X = 0,
@@ -3404,10 +3404,10 @@ void ShowBattleFrontierCaughtBannedSpecies(void)
     u32 menuTaskId = ListMenuInit(&listTemplate, 0, 0);
     gTasks[inputTaskId].tMenuTaskId = menuTaskId;
     gTasks[inputTaskId].tArrowTaskId = TASK_NONE;
-    if (listTemplate.totalItems > listTemplate.maxShowed)
+    if (listTemplate.totalItems > listTemplate.maxShown)
     {
         gTempScrollArrowTemplate = sCaughtBannedSpeciesScrollArrowsTemplate;
-        gTempScrollArrowTemplate.fullyDownThreshold = listTemplate.totalItems - listTemplate.maxShowed;
+        gTempScrollArrowTemplate.fullyDownThreshold = listTemplate.totalItems - listTemplate.maxShown;
         gTasks[inputTaskId].tArrowTaskId = AddScrollIndicatorArrowPair(&gTempScrollArrowTemplate, (u16 *)&gTasks[inputTaskId].tScrollOffset);
     }
 

@@ -302,7 +302,7 @@ static const struct ListMenuTemplate sDecorationItemsListMenuTemplate =
     .moveCursorFunc = DecorationItemsMenu_OnCursorMove,
     .itemPrintFunc = DecorationItemsMenu_PrintDecorationInUse,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = 0,
     .header_X = 0,
     .item_X = 8,
@@ -711,7 +711,7 @@ static void DecorationMenuAction_Decorate(u8 taskId)
     if (GetNumOwnedDecorations() == 0)
     {
         StringExpandPlaceholders(gStringVar4, gText_NoDecorations);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
     }
     else
     {
@@ -726,7 +726,7 @@ static void DecorationMenuAction_PutAway(u8 taskId)
     if (!HasDecorationsInUse(taskId))
     {
         StringExpandPlaceholders(gStringVar4, gText_NoDecorationsInUse);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
     }
     else
     {
@@ -743,7 +743,7 @@ static void DecorationMenuAction_Toss(u8 taskId)
     if (GetNumOwnedDecorations() == 0)
     {
         StringExpandPlaceholders(gStringVar4, gText_NoDecorations);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationActionsAfterInvalidSelection);
     }
     else
     {
@@ -892,7 +892,7 @@ static void SelectDecorationCategory(u8 taskId)
     {
         RemoveDecorationWindow(WINDOW_DECORATION_CATEGORIES);
         StringExpandPlaceholders(gStringVar4, gText_NoDecorations);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationCategoriesAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationCategoriesAfterInvalidSelection);
     }
 }
 
@@ -983,7 +983,7 @@ static void PrintDecorationItemMenuItems(u8 taskId)
     gMultiuseListMenuTemplate.windowId = sDecorMenuWindowIds[WINDOW_DECORATION_CATEGORIES];
     gMultiuseListMenuTemplate.totalItems = sDecorationItemsMenu->numMenuItems;
     gMultiuseListMenuTemplate.items = sDecorationItemsMenu->items;
-    gMultiuseListMenuTemplate.maxShowed = sDecorationItemsMenu->maxShownItems;
+    gMultiuseListMenuTemplate.maxShown = sDecorationItemsMenu->maxShownItems;
 }
 
 static void CopyDecorationMenuItemName(u8 *dest, u16 decoration)
@@ -1375,7 +1375,7 @@ static void DecorationItemsMenuAction_AttemptPlace(u8 taskId)
     if (sDecorationContext.isPlayerRoom == TRUE && sCurDecorationCategory != DECORCAT_DOLL && sCurDecorationCategory != DECORCAT_CUSHION)
     {
         StringExpandPlaceholders(gStringVar4, gText_CantPlaceInRoom);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
     }
     else if (IsSelectedDecorInThePC() == TRUE)
     {
@@ -1396,13 +1396,13 @@ static void DecorationItemsMenuAction_AttemptPlace(u8 taskId)
             {
                 StringExpandPlaceholders(gStringVar4, gText_NoMoreDecorations2);
             }
-            DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
         }
     }
     else
     {
         StringExpandPlaceholders(gStringVar4, gText_InUseAlready);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
     }
 }
 
@@ -1490,7 +1490,7 @@ static void AttemptCancelPlaceDecoration(u8 taskId)
     gSprites[sDecor_CameraSpriteObjectIdx2].data[7] = 1;
     ResetCursorMovement();
     StringExpandPlaceholders(gStringVar4, gText_CancelDecorating);
-    DisplayItemMessageOnField(taskId, gStringVar4, CancelDecoratingPrompt);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, CancelDecoratingPrompt);
 }
 
 static bool8 IsSecretBaseTrainerSpot(u8 behaviorAt, u16 layerType)
@@ -1665,13 +1665,13 @@ static void AttemptPlaceDecoration_(u8 taskId)
     if (CanPlaceDecoration(taskId, &gDecorations[gCurDecorationItems[gCurDecorationIndex]]) == TRUE)
     {
         StringExpandPlaceholders(gStringVar4, gText_PlaceItHere);
-        DisplayItemMessageOnField(taskId, gStringVar4, PlaceDecorationPrompt);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, PlaceDecorationPrompt);
     }
     else
     {
         PlaySE(SE_FAILURE);
         StringExpandPlaceholders(gStringVar4, gText_CantBePlacedHere);
-        DisplayItemMessageOnField(taskId, gStringVar4, CantPlaceDecorationPrompt);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, CantPlaceDecorationPrompt);
     }
 }
 
@@ -2313,7 +2313,7 @@ static void Task_PutAwayDecoration(u8 taskId)
         if (IsWeatherNotFadingIn() == TRUE)
         {
             StringExpandPlaceholders(gStringVar4, gText_DecorationReturnedToPC);
-            DisplayItemMessageOnField(taskId, gStringVar4, ContinuePuttingAwayDecorationsPrompt);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ContinuePuttingAwayDecorationsPrompt);
             if (gMapHeader.regionMapSectionId == MAPSEC_SECRET_BASE)
                 TryPutSecretBaseVisitOnAir();
         }
@@ -2408,7 +2408,7 @@ static void AttemptCancelPutAwayDecoration(u8 taskId)
     gSprites[sDecor_CameraSpriteObjectIdx1].invisible = FALSE;
     gSprites[sDecor_CameraSpriteObjectIdx1].callback = SpriteCallbackDummy;
     StringExpandPlaceholders(gStringVar4, gText_StopPuttingAwayDecorations);
-    DisplayItemMessageOnField(taskId, gStringVar4, StopPuttingAwayDecorationsPrompt);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, StopPuttingAwayDecorationsPrompt);
 }
 
 static void AttemptPutAwayDecoration_(u8 taskId)
@@ -2420,7 +2420,7 @@ static void AttemptPutAwayDecoration_(u8 taskId)
     if (sCurDecorSelectedInRearrangement != 0)
     {
         StringExpandPlaceholders(gStringVar4, gText_ReturnDecorationToPC);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnDecorationPrompt);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnDecorationPrompt);
     }
     else
     {
@@ -2431,12 +2431,12 @@ static void AttemptPutAwayDecoration_(u8 taskId)
             gSprites[sDecor_CameraSpriteObjectIdx1].invisible = FALSE;
             gSprites[sDecor_CameraSpriteObjectIdx1].callback = SpriteCallbackDummy;
             StringExpandPlaceholders(gStringVar4, gText_StopPuttingAwayDecorations);
-            DisplayItemMessageOnField(taskId, gStringVar4, StopPuttingAwayDecorationsPrompt);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, StopPuttingAwayDecorationsPrompt);
         }
         else
         {
             StringExpandPlaceholders(gStringVar4, gText_NoDecorationHere);
-            DisplayItemMessageOnField(taskId, gStringVar4, ContinuePuttingAwayDecorationsPrompt);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ContinuePuttingAwayDecorationsPrompt);
         }
     }
 }
@@ -2704,12 +2704,12 @@ static void DecorationItemsMenuAction_AttemptToss(u8 taskId)
     {
         StringCopy(gStringVar1, gDecorations[gCurDecorationItems[gCurDecorationIndex]].name);
         StringExpandPlaceholders(gStringVar4, gText_DecorationWillBeDiscarded);
-        DisplayItemMessageOnField(taskId, gStringVar4, TossDecorationPrompt);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, TossDecorationPrompt);
     }
     else
     {
         StringExpandPlaceholders(gStringVar4, gText_CantThrowAwayInUse);
-        DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
     }
 }
 
@@ -2726,5 +2726,5 @@ static void TossDecoration(u8 taskId)
     CondenseDecorationsInCategory(sCurDecorationCategory);
     IdentifyOwnedDecorationsCurrentlyInUseInternal(taskId);
     StringExpandPlaceholders(gStringVar4, gText_DecorationThrownAway);
-    DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
 }

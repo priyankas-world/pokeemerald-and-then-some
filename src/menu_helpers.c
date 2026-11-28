@@ -16,6 +16,7 @@
 #include "decompress.h"
 #include "constants/songs.h"
 #include "constants/items.h"
+#include "field_specials.h"
 
 #define TAG_SWAP_LINE 109
 
@@ -300,7 +301,7 @@ bool8 MenuHelpers_IsLinkActive(void)
         return FALSE;
 }
 
-static bool8 IsActiveOverworldLinkBusy(void)
+bool8 IsActiveOverworldLinkBusy(void)
 {
     if (!MenuHelpers_IsLinkActive())
         return FALSE;

@@ -6,6 +6,7 @@
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
 #include "berry.h"
+#include "berry_pouch.h"
 #include "berry_powder.h"
 #include "bike.h"
 #include "coins.h"
@@ -18,11 +19,13 @@
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
+#include "field_specials.h"
 #include "field_weather.h"
 #include "fishing.h"
 #include "fldeff.h"
 #include "follower_npc.h"
 #include "item.h"
+#include "constants/items.h"
 #include "item_menu.h"
 #include "item_use.h"
 #include "mail.h"
@@ -42,6 +45,7 @@
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
+#include "tm_case.h"
 #include "vs_seeker.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
@@ -51,13 +55,13 @@
 
 
 static void SetUpItemUseCallback(u8);
-static void FieldCB_UseItemOnField(void);
 static void Task_CallItemUseOnFieldCallback(u8);
 static void Task_PartyMenuItemUseFromField(u8);
 static void Task_UseItemfinder(u8);
 static void Task_CloseItemfinderMessage(u8);
 static void Task_HiddenItemNearby(u8);
 static void Task_StandingOnHiddenItem(u8);
+static void Task_ItemUseWaitForFade(u8 taskId);
 static void PlayerFaceHiddenItem(enum Direction);
 static void CheckForHiddenItemsInMapConnection(u8);
 static void Task_OpenRegisteredPokeblockCase(u8);
@@ -82,6 +86,14 @@ static void SetDistanceOfClosestHiddenItem(u8, s16, s16);
 static void CB2_OpenPokeblockFromBag(void);
 static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
+static void Task_PlayPokeFlute(u8 taskId);
+static void Task_DisplayPokeFluteMessage(u8 taskId);
+static void InitTMCaseFromBag(void);
+static void Task_InitTMCaseFromField(u8 taskId);
+static void InitBerryPouchFromBag(void);
+static void Task_InitBerryPouchFromField(u8 taskId);
+static void InitBerryPouchFromBattle(void);
+static bool8 FieldCB2_UseItemFromField(void);
 
 #if TEXT_DECAP
 static const u8 sText_CantDismountBike[] = _("You can't dismount your Bike here.{PAUSE_UNTIL_PRESS}");
@@ -111,8 +123,6 @@ static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe Dowsing Machine's shaking 
 static const u8 sText_BootedUpTM[] = _("Booted up a TM.");
 static const u8 sText_BootedUpHM[] = _("Booted up an HM.");
 
-// EWRAM variables
-EWRAM_DATA static TaskFunc sItemUseOnFieldCB = NULL;
 
 // Below is set TRUE by UseRegisteredKeyItemOnField
 #define tUsingRegisteredKeyItem  data[3]
@@ -152,6 +162,11 @@ static void SetUpItemUseCallback(u8 taskId)
     }
     else
     {
+        if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+        {
+            BerryPouch_SetExitCallback(sItemUseCallbacks[type]);
+            BerryPouch_StartFadeToExitCallback(taskId);
+        }
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
         {
             gBagMenu->newScreenCallback = sItemUseCallbacks[type];
@@ -178,10 +193,30 @@ static void SetUpItemUseOnFieldCallback(u8 taskId)
     }
 }
 
-static void FieldCB_UseItemOnField(void)
+void FieldCB_UseItemOnField(void)
 {
     FadeInFromBlack();
     CreateTask(Task_CallItemUseOnFieldCallback, 8);
+}
+
+static bool8 FieldCB2_UseItemFromField(void)
+{
+    FreezeObjectEvents();
+    LockPlayerFieldControls();
+    FadeInFromBlack();
+    CreateTask(Task_ItemUseWaitForFade, 10);
+    gExitStairsMovementDisabled = FALSE;
+    return TRUE;
+}
+
+static void Task_ItemUseWaitForFade(u8 taskId)
+{
+    if (IsWeatherNotFadingIn() == TRUE)
+    {
+        UnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        DestroyTask(taskId);
+    }
 }
 
 static void Task_CallItemUseOnFieldCallback(u8 taskId)
@@ -208,17 +243,18 @@ static void DisplayCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyIte
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
             DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
         else
-            DisplayItemMessageInBattlePyramid(taskId, gText_DadsAdvice, Task_CloseBattlePyramidBagMessage);
+            DisplayItemMessageInBattlePyramid(taskId, str, Task_CloseBattlePyramidBagMessage);
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Task_CloseCantUseKeyItemMessage);
     }
 }
 
 void DisplayDadsAdviceCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyItemOnField)
 {
-    DisplayCannotUseItemMessage(taskId, isUsingRegisteredKeyItemOnField, gText_DadsAdvice);
+    const u8 *text = IS_FRLG ? gText_OakForbidsUseOfItemHere : gText_DadsAdvice;
+    DisplayCannotUseItemMessage(taskId, isUsingRegisteredKeyItemOnField, text);
 }
 
 static void DisplayCannotDismountBikeMessage(u8 taskId, bool8 isUsingRegisteredKeyItemOnField)
@@ -268,7 +304,7 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
     {
         PlaySE(SE_PC_OFF);
         if (!gTasks[taskId].data[2]) // to account for pressing select in the overworld
-            DisplayItemMessageOnField(taskId, gText_ExpShareOff, Task_CloseCantUseKeyItemMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_ExpShareOff, Task_CloseCantUseKeyItemMessage);
         else
             DisplayItemMessage(taskId, FONT_NORMAL, gText_ExpShareOff, CloseItemMessage);
     }
@@ -276,7 +312,7 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
     {
         PlaySE(SE_EXP_MAX);
         if (!gTasks[taskId].data[2]) // to account for pressing select in the overworld
-            DisplayItemMessageOnField(taskId, gText_ExpShareOn, Task_CloseCantUseKeyItemMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_ExpShareOn, Task_CloseCantUseKeyItemMessage);
         else
             DisplayItemMessage(taskId, FONT_NORMAL, gText_ExpShareOn, CloseItemMessage);
     }
@@ -387,14 +423,14 @@ static void ItemUseOnFieldCB_Itemfinder(u8 taskId)
         if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_UNDERWATER))
             gTasks[taskId].func = Task_UseORASDowsingMachine;
         else
-            DisplayItemMessageOnField(taskId, gText_DadsAdvice, Task_CloseItemfinderMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, gText_DadsAdvice, Task_CloseItemfinderMessage);
     }
     else
     {
         if (ItemfinderCheckForHiddenItems(gMapHeader.events, taskId) == TRUE)
             gTasks[taskId].func = Task_UseItemfinder;
         else
-            DisplayItemMessageOnField(taskId, sText_ItemFinderNothing, Task_CloseItemfinderMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_ItemFinderNothing, Task_CloseItemfinderMessage);
     }
 }
 
@@ -685,7 +721,7 @@ static void PlayerFaceHiddenItem(enum Direction direction)
 static void Task_HiddenItemNearby(u8 taskId)
 {
     if (ObjectEventCheckHeldMovementStatus(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)]) == TRUE)
-        DisplayItemMessageOnField(taskId, sText_ItemFinderNearby, Task_CloseItemfinderMessage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_ItemFinderNearby, Task_CloseItemfinderMessage);
 }
 
 static void Task_StandingOnHiddenItem(u8 taskId)
@@ -702,7 +738,7 @@ static void Task_StandingOnHiddenItem(u8 taskId)
         tCounter++;
 
         if (tCounter == 4)
-            DisplayItemMessageOnField(taskId, sText_ItemFinderOnTop, Task_CloseItemfinderMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_ItemFinderOnTop, Task_CloseItemfinderMessage);
     }
 }
 
@@ -771,7 +807,7 @@ void ItemUseOutOfBattle_CoinCase(u8 taskId)
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Task_CloseCantUseKeyItemMessage);
     }
 }
 
@@ -786,7 +822,37 @@ void ItemUseOutOfBattle_PowderJar(u8 taskId)
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+        DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Task_CloseCantUseKeyItemMessage);
+    }
+}
+
+void ItemUseOutOfBattle_TmCase(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        gBagMenu->newScreenCallback = InitTMCaseFromBag;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        StopPokemonLeagueLightingEffectTask();
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_InitTMCaseFromField;
+    }
+}
+
+void ItemUseOutOfBattle_BerryPouch(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        gBagMenu->newScreenCallback = InitBerryPouchFromBag;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        StopPokemonLeagueLightingEffectTask();
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_InitBerryPouchFromField;
     }
 }
 
@@ -931,6 +997,49 @@ void ItemUseOutOfBattle_TMHM(u8 taskId)
         DisplayItemMessage(taskId, FONT_NORMAL, sText_BootedUpHM, BootUpSoundTMHM); // HM
     else
         DisplayItemMessage(taskId, FONT_NORMAL, sText_BootedUpTM, BootUpSoundTMHM); // TM
+}
+
+static void InitTMCaseFromBag(void)
+{
+    InitTMCase(TMCASE_FIELD, CB2_BagMenuFromStartMenu, FALSE);
+}
+
+static void Task_InitTMCaseFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        gFieldCallback2 = FieldCB2_UseItemFromField;
+        InitTMCase(TMCASE_FIELD, CB2_ReturnToField, TRUE);
+        DestroyTask(taskId);
+    }
+}
+
+static void InitBerryPouchFromBag(void)
+{
+    InitBerryPouch(BERRYPOUCH_FROMFIELD, CB2_BagMenuFromStartMenu, 0);
+}
+
+static void Task_InitBerryPouchFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        gFieldCallback2 = FieldCB2_UseItemFromField;
+        InitBerryPouch(BERRYPOUCH_FROMFIELD, CB2_ReturnToField, 1);
+        DestroyTask(taskId);
+    }
+}
+
+static void ItemUseInBattle_BerryPouch(u8 taskId)
+{
+    gBagMenu->newScreenCallback = (InitBerryPouchFromBattle);
+    Task_FadeAndCloseBagMenu(taskId);
+}
+
+static void InitBerryPouchFromBattle(void)
+{
+    InitBerryPouch(BERRYPOUCH_FROMBATTLE, CB2_BagMenuFromBattle, 0);
 }
 
 static void BootUpSoundTMHM(u8 taskId)
@@ -1113,7 +1222,7 @@ static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PlayerUsedVar2);
     gTasks[taskId].data[0] = 0;
-    DisplayItemMessageOnField(taskId, gStringVar4, Task_UseDigEscapeRopeOnField);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Task_UseDigEscapeRopeOnField);
 }
 
 bool8 CanUseDigOrEscapeRopeOnCurMap(void)
@@ -1214,6 +1323,11 @@ static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
     {
         gBagMenu->newScreenCallback = ChooseMonForInBattleItem;
         Task_FadeAndCloseBagMenu(taskId);
+    }
+    if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+    {
+        BerryPouch_SetExitCallback(ChooseMonForInBattleItem);
+        BerryPouch_StartFadeToExitCallback(taskId);
     }
     else
     {
@@ -1390,6 +1504,10 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
 void ItemUseInBattle_BagMenu(u8 taskId)
 {
     gPartyMenu.slotId = gBattleStruct->itemPartyIndex[gBattlerInMenuId] = gBattlerPartyIndexes[gBattlerInMenuId];
+    if (FRLG_BAG_GFX && gSpecialVar_ItemId == ITEM_BERRY_POUCH)
+    {
+        ItemUseInBattle_BerryPouch(taskId);
+    }
     if (CannotUseItemsInBattle(gSpecialVar_ItemId, NULL))
     {
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
@@ -1496,7 +1614,7 @@ static void ItemUseOnFieldCB_Honey(u8 taskId)
     RemoveBagItem(gSpecialVar_ItemId, 1);
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PlayerUsedVar2);
-    DisplayItemMessageOnField(taskId, gStringVar4, Task_UseHoneyOnField);
+    DisplayItemMessageOnField(taskId, FONT_NORMAL, gStringVar4, Task_UseHoneyOnField);
 }
 
 void ItemUseOutOfBattle_Honey(u8 taskId)
@@ -1509,7 +1627,13 @@ void ItemUseOutOfBattle_Honey(u8 taskId)
 
 void ItemUseOutOfBattle_CannotUse(u8 taskId)
 {
-    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+    {
+        StringExpandPlaceholders(gStringVar4, gText_OakForbidsUseOfItemHere);
+        DisplayItemMessageInBerryPouch(taskId, FONT_MALE, gStringVar4, Task_BerryPouch_DestroyDialogueWindowAndRefreshListMenu);
+    }
+    else
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 static bool32 IsValidLocationForVsSeeker(void)
@@ -1583,7 +1707,7 @@ static void Task_DisplayPokeFluteMessage(u8 taskId)
         if (!gTasks[taskId].tUsingRegisteredKeyItem)
             DisplayItemMessage(taskId, FONT_NORMAL, sText_PokeFluteAwakenedMon, CloseItemMessage);
         else
-            DisplayItemMessageOnField(taskId, sText_PokeFluteAwakenedMon, Task_CloseCantUseKeyItemMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_PokeFluteAwakenedMon, Task_CloseCantUseKeyItemMessage);
     }
 }
 
@@ -1609,14 +1733,14 @@ void ItemUseOutOfBattle_PokeFlute(u8 taskId)
         if (!gTasks[taskId].tUsingRegisteredKeyItem)
             DisplayItemMessage(taskId, FONT_NORMAL, sText_PlayedPokeFlute, Task_PlayPokeFlute);
         else
-            DisplayItemMessageOnField(taskId, sText_PlayedPokeFlute, Task_PlayPokeFlute);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_PlayedPokeFlute, Task_PlayPokeFlute);
     }
     else
     {
         if (!gTasks[taskId].tUsingRegisteredKeyItem)
             DisplayItemMessage(taskId, FONT_NORMAL, sText_PlayedPokeFluteCatchy, CloseItemMessage);
         else
-            DisplayItemMessageOnField(taskId, sText_PlayedPokeFluteCatchy, Task_CloseCantUseKeyItemMessage);
+            DisplayItemMessageOnField(taskId, FONT_NORMAL, sText_PlayedPokeFluteCatchy, Task_CloseCantUseKeyItemMessage);
     }
 }
 

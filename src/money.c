@@ -11,6 +11,7 @@
 #include "strings.h"
 #include "decompress.h"
 #include "tv.h"
+#include "item_menu.h"
 
 EWRAM_DATA static u8 sMoneyBoxWindowId = 0;
 EWRAM_DATA static u8 sMoneyLabelSpriteId = 0;
@@ -129,7 +130,9 @@ void SubtractMoneyFromVar0x8005(void)
 
 void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed)
 {
-    PrintMoneyAmount(windowId, CalculateMoneyTextHorizontalPosition(amount), 1, amount, speed);
+    u8 y = FRLG_BAG_GFX ? 12 : 1;
+    u8 x = FRLG_BAG_GFX ? (gWindows[windowId].window.tilemapLeft - 1) : CalculateMoneyTextHorizontalPosition(amount);
+    PrintMoneyAmount(windowId, x, y, amount, speed);
 }
 
 static u32 CalculateLeadingSpacesForMoney(u32 numDigits)
@@ -159,9 +162,13 @@ void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed)
     AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, x, y, speed, NULL);
 }
 
-void PrintMoneyAmountInMoneyBoxWithBorder(u8 windowId, u16 tileStart, u8 pallete, int amount)
+void PrintMoneyAmountInMoneyBoxWithBorder(u8 windowId, u16 tileStart, u8 palette, int amount)
 {
-    DrawStdFrameWithCustomTileAndPalette(windowId, FALSE, tileStart, pallete);
+    DrawStdFrameWithCustomTileAndPalette(windowId, FALSE, tileStart, palette);
+
+    if (FRLG_BAG_GFX)
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_TrainerCardMoney, 0, 0, 0xFF, 0);
+
     PrintMoneyAmountInMoneyBox(windowId, amount, 0);
 }
 

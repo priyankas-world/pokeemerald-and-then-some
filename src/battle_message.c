@@ -9,6 +9,7 @@
 #include "battle_z_move.h"
 #include "data.h"
 #include "event_data.h"
+#include "field_specials.h"
 #include "frontier_util.h"
 #include "graphics.h"
 #include "international_string_util.h"
@@ -37,6 +38,7 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "config/frlg_prefs.h"
 
 
 struct BattleWindowText
@@ -3834,6 +3836,14 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
     }
 }
 
+static const u8 sNpcTextColorToFont[] =
+{
+    [NPC_TEXT_COLOR_MALE]    = FONT_MALE,
+    [NPC_TEXT_COLOR_FEMALE]  = FONT_FEMALE,
+    [NPC_TEXT_COLOR_MON]     = FONT_NORMAL,
+    [NPC_TEXT_COLOR_NEUTRAL] = FONT_NORMAL,
+};
+
 void BattlePutTextOnWindow(const u8 *text, u8 windowId)
 {
     const struct BattleWindowText *textInfo = sBattleTextOnWindowsInfo[gBattleScripting.windowsType];
@@ -3855,7 +3865,15 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     printerTemplate.currentChar = text;
     printerTemplate.type = WINDOW_TEXT_PRINTER;
     printerTemplate.windowId = windowId;
-    printerTemplate.fontId = textInfo[windowId].fontId;
+
+    if (IS_FRLG && !DISABLE_GENDER_TEXT_COLOR)
+    {
+        u8 color = ContextNpcGetTextColor();
+        printerTemplate.fontId = sNpcTextColorToFont[color];
+    }
+    else    
+        printerTemplate.fontId = textInfo[windowId].fontId;
+    
     printerTemplate.x = textInfo[windowId].x;
     printerTemplate.y = textInfo[windowId].y;
     printerTemplate.currentX = printerTemplate.x;

@@ -330,7 +330,6 @@ enum GiveCaughtMonStates
 
 #define TAG_LVLUP_BANNER_MON_ICON 55130
 
-static bool32 IsMonGettingExpSentOut(void);
 static void InitLevelUpBanner(void);
 static bool8 SlideInLevelUpBanner(void);
 static bool8 SlideOutLevelUpBanner(void);
@@ -6476,7 +6475,7 @@ static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite)
 #undef sDestroy
 #undef sXOffset
 
-static bool32 IsMonGettingExpSentOut(void)
+bool32 IsMonGettingExpSentOut(void)
 {
     if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId)
         return TRUE;

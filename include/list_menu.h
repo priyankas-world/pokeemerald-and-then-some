@@ -33,7 +33,7 @@ enum ListMenuFields
     LISTFIELD_MOVECURSORFUNC = 0,
     LISTFIELD_MOVECURSORFUNC2,
     LISTFIELD_TOTALITEMS,
-    LISTFIELD_MAXSHOWED,
+    LISTFIELD_MAXSHOWN,
     LISTFIELD_WINDOWID,
     LISTFIELD_HEADERX,
     LISTFIELD_ITEMX,
@@ -63,7 +63,7 @@ struct ListMenuTemplate
     void (*moveCursorFunc)(s32 itemIndex, bool8 onInit, struct ListMenu *list);
     void (*itemPrintFunc)(u8 windowId, u32 instanceId, u8 y);
     u32 totalItems:12;
-    u32 maxShowed:12;
+    u32 maxShown:12;
     u32 textNarrowWidth:8;
     u8 windowId;
     u8 header_X;

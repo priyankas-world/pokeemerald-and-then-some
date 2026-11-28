@@ -4,6 +4,7 @@
 #include "item.h"
 #include "main.h"
 #include "menu_helpers.h"
+#include "config/frlg_prefs.h"
 
 enum {
     ITEMMENULOCATION_FIELD,
@@ -27,13 +28,19 @@ enum {
     ITEMWIN_1x1,
     ITEMWIN_1x2,
     ITEMWIN_2x2,
+    ITEMWIN_1x3 = ITEMWIN_2x2,
     ITEMWIN_2x3,
+    ITEMWIN_1x4 = ITEMWIN_2x3,
     ITEMWIN_MESSAGE,
     ITEMWIN_YESNO_LOW,
     ITEMWIN_YESNO_HIGH,
     ITEMWIN_QUANTITY,
     ITEMWIN_QUANTITY_WIDE,
     ITEMWIN_MONEY,
+    ITEMWIN_SELECTIONTEXT,
+    ITEMWIN_ASKTOSS,
+    ITEMWIN_ASKTOSS_QUANTITY,
+    ITEMWIN_TOSSED,
     ITEMWIN_COUNT
 };
 
@@ -56,14 +63,22 @@ enum {
     ITEMMENUSPRITE_COUNT = ITEMMENUSPRITE_SWAP_LINE + ITEMMENU_SWAP_LINE_LENGTH,
 };
 
+#define FRLG_BAG_GFX (IS_FRLG && !RSE_ITEM_MENU_GFX) // Use FRLG bag gfx in FRLG
+#define RSE_BAG_GFX (!IS_FRLG || RSE_ITEM_MENU_GFX)  // Use RSE bag gfx in FRLG
+
 struct BagPosition
 {
     MainCallback exitCallback;
     u8 location;
     u8 pocket;
     u16 pocketSwitchArrowPos;
+#if FRLG_BAG_GFX
+    u16 cursorPosition[POCKETS_COUNT_NO_CASES];
+    u16 scrollPosition[POCKETS_COUNT_NO_CASES];
+#else
     u16 cursorPosition[POCKETS_COUNT];
     u16 scrollPosition[POCKETS_COUNT];
+#endif // FRLG_BAG_GFX
 };
 
 extern struct BagPosition gBagPosition;
@@ -79,14 +94,19 @@ struct BagMenu
     u8 itemIconSlot:2;
     u8 inhibitItemDescriptionPrint:1;
     u8 hideCloseBagText:1;
-    u8 unused1[2];
+    u16 contextMenuSelectedItem;
     u8 pocketScrollArrowsTask;
     u8 pocketSwitchArrowsTask;
     const u8 *contextMenuItemsPtr;
     u8 contextMenuItemsBuffer[4];
     u8 contextMenuNumItems;
+#if FRLG_BAG_GFX
+    u8 numItemStacks[POCKETS_COUNT_NO_CASES];
+    u8 numShownItems[POCKETS_COUNT_NO_CASES];
+#else
     u8 numItemStacks[POCKETS_COUNT];
     u8 numShownItems[POCKETS_COUNT];
+#endif // FRLG_BAG_GFX
     s16 graphicsLoadState;
     u8 unused2[14];
     u8 ALIGNED(4) pocketNameBuffer[32][32];
@@ -118,7 +138,7 @@ void Task_FadeAndCloseBagMenu(u8 taskId);
 void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable *funcTable);
 void UpdatePocketItemList(enum Pocket pocketId);
 void DisplayItemMessage(u8 taskId, u8 fontId, const u8 *str, TaskFunc callback);
-void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc callback);
+void DisplayItemMessageOnField(u8 taskId, u8 fontId, const u8 *string, TaskFunc callback);
 void CloseItemMessage(u8 taskId);
 void ItemMenu_RotomCatalog(u8 taskId);
 void SortItemsInBag(struct BagPocket *pocket, enum BagSortOptions type);

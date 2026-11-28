@@ -692,7 +692,7 @@ static void CreateSearchResultsList(void)
     template.item_X = 13;
     template.windowWidth = 17;
     template.listTop = 1;
-    template.maxShowed = 8;
+    template.maxShown = 8;
     template.fillValue = 2;
     template.fontId = FONT_NORMAL;
     template.bufferItemFunc = (PokenavListBufferItemFunc)BufferSearchMonListItem;

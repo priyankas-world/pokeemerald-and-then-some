@@ -18,6 +18,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
+#include "text.h"
 #include "text_window.h"
 #include "util.h"
 #include "constants/rgb.h"

@@ -1423,7 +1423,7 @@ void UpdatePickStateFromSpecialVar8005(void)
 //     gFameChecker_ListMenuTemplate.moveCursorFunc = FC_MoveCursorFunc;
 //     gFameChecker_ListMenuTemplate.itemPrintFunc = NULL;
 //     gFameChecker_ListMenuTemplate.totalItems = 1;
-//     gFameChecker_ListMenuTemplate.maxShowed = 1;
+//     gFameChecker_ListMenuTemplate.maxShown = 1;
 //     gFameChecker_ListMenuTemplate.windowId = FCWINDOWID_LIST;
 //     gFameChecker_ListMenuTemplate.header_X = 0;
 //     gFameChecker_ListMenuTemplate.item_X = 8;
@@ -1569,9 +1569,9 @@ void UpdatePickStateFromSpecialVar8005(void)
 //     nitems++;
 //     gFameChecker_ListMenuTemplate.totalItems = nitems;
 //     if (nitems < 5)
-//         gFameChecker_ListMenuTemplate.maxShowed = nitems;
+//         gFameChecker_ListMenuTemplate.maxShown = nitems;
 //     else
-//         gFameChecker_ListMenuTemplate.maxShowed = 5;
+//         gFameChecker_ListMenuTemplate.maxShown = 5;
 //     return nitems;
 // }
 

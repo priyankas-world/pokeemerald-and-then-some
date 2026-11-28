@@ -7,6 +7,11 @@
 
 #define ENABLE_RUNNING_SHOES_FRLG       FALSE   // If enabled, player will have running shoes at the start of the game in FRLG.
 
-#define SKIP_OAK_TUTORIAL               FALSE   // If enabled, Professor Oak won't talk in the middle of your initial battle against your rival.
+#define SKIP_OAK_TUTORIAL               FALSE   // If enabled, Professor Oak won't talk in the middle of your initial battle against your rival in FRLG.
+
+#define RSE_ITEM_MENU_GFX               FALSE   // Uses RSE-style bag pockets and graphics in FRLG if enabled
+
+#define DISABLE_GENDER_TEXT_COLOR       FALSE   // Text will be shown in the same color for all NPCs, regardless of gender
+
 
 #endif

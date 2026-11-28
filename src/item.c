@@ -12,6 +12,7 @@
 #include "strings.h"
 #include "load_save.h"
 #include "item_use.h"
+#include "constants/items.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
 #include "graphics.h"
@@ -34,8 +35,8 @@ static bool32 CheckPyramidBagHasSpace(enum Item itemId, u16 count);
 static const u8 *GetItemPluralName(enum Item);
 static bool32 DoesItemHavePluralName(enum Item);
 static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket);
-static u16 SanitizeItemId(enum Item itemId);
 static u16 SanitizeBagItemId(enum Item itemId);
+static bool32 AddTmHmBerryFrlg(enum Item itemId, enum Pocket pocket, u16 count);
 
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
@@ -353,9 +354,41 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     if (itemId == ITEM_NONE)
         return FALSE;
 
+    enum Pocket pocket = GetItemPocket(itemId);
+
+    if (IS_FRLG && (pocket == POCKET_BERRIES || pocket == POCKET_TM_HM))
+        return AddTmHmBerryFrlg(itemId, pocket, count);
+
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
         return AddPyramidBagItem(itemId, count);
+
+    if (itemId == ITEM_BERRY_POUCH)
+        FlagSet(FLAG_SYS_GOT_BERRY_POUCH);
+
+    return BagPocket_AddItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
+}
+
+static bool32 AddTmHmBerryFrlg(enum Item itemId, enum Pocket pocket, u16 count)
+{
+    if (!CheckBagHasSpace(itemId, count))
+        return FALSE;
+
+    if (pocket == POCKET_TM_HM && !CheckBagHasItem(ITEM_TM_CASE, 1))
+    {
+        if (!CheckBagHasSpace(ITEM_TM_CASE, 1))
+            return FALSE;
+
+        BagPocket_AddItem(&gBagPockets[POCKET_KEY_ITEMS], ITEM_TM_CASE, 1);
+    }
+    else if (pocket == POCKET_BERRIES && !CheckBagHasItem(ITEM_BERRY_POUCH, 1))
+    {   
+        if (!CheckBagHasSpace(ITEM_BERRY_POUCH, 1))
+            return FALSE;
+
+        BagPocket_AddItem(&gBagPockets[POCKET_KEY_ITEMS], ITEM_BERRY_POUCH, 1);
+        FlagSet(FLAG_SYS_GOT_BERRY_POUCH);
+    }
 
     return BagPocket_AddItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
 }
@@ -783,7 +816,7 @@ bool32 RemovePyramidBagItem(enum Item itemId, u16 count)
     }
 }
 
-static u16 SanitizeItemId(enum Item itemId)
+u16 SanitizeItemId(enum Item itemId)
 {
     assertf(itemId < ITEMS_COUNT, "invalid item: %d", itemId)
     {
@@ -987,4 +1020,10 @@ bool32 IsItemShopCriteriaFulfilled(u32 itemId)
         return TRUE;
 
     return func(SanitizeItemId(itemId));
+}
+
+bool32 IsItemTMHM(enum Item itemId)
+{
+    enum TMHMIndex index = GetItemTMHMIndex(SanitizeItemId(itemId));
+    return index > 0 && index <= NUM_ALL_MACHINES;
 }

@@ -8,6 +8,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
+#include "berry_pouch.h"
 #include "bg.h"
 #include "contest.h"
 #include "data.h"
@@ -66,6 +67,7 @@
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
+#include "tm_case.h"
 #include "trade.h"
 #include "union_room.h"
 #include "window.h"
@@ -340,8 +342,6 @@ static void SlidePartyMenuBoxOneStep(u8);
 static void Task_SlideSelectedSlotsOffscreen(u8);
 static void SwitchPartyMon(void);
 static void Task_SlideSelectedSlotsOnscreen(u8);
-static void CB2_SelectBagItemToGive(void);
-static void CB2_GiveHoldItem(void);
 static void CB2_WriteMailToGiveMon(void);
 static void Task_SwitchHoldItemsPrompt(u8);
 static void Task_GiveHoldItem(u8);
@@ -382,6 +382,8 @@ static void UpdatePartyMonAilmentGfx(u8, struct PartyMenuBox *);
 static u8 GetPartyLayoutFromBattleType(void);
 static void Task_SetSacredAshCB(u8);
 static void CB2_ReturnToBagMenu(void);
+static void CB2_ReturnToTMCaseMenu(void);
+static void CB2_ReturnToBerryPouchMenu(void);
 static void Task_DisplayHPRestoredMessage(u8);
 static u16 ItemEffectToMonEv(struct Pokemon *, u8);
 static void ItemEffectToStatString(u8, u8 *);
@@ -515,7 +517,7 @@ static const u8 sText_CannotSendMonToBoxPartner[] = _("Cannot send a mon that do
 #include "data/party_menu.h"
 
 // code
-static void InitPartyMenu(enum PartyMenuType menuType, enum PartyMenuLayout layout, u8 partyAction, bool8 keepCursorPos, u8 messageId, TaskFunc task, MainCallback callback)
+void InitPartyMenu(enum PartyMenuType menuType, enum PartyMenuLayout layout, u8 partyAction, bool8 keepCursorPos, u8 messageId, TaskFunc task, MainCallback callback)
 {
     u16 i;
 
@@ -3467,15 +3469,16 @@ static void CursorCb_Give(u8 taskId)
     Task_ClosePartyMenu(taskId);
 }
 
-static void CB2_SelectBagItemToGive(void)
+void CB2_SelectBagItemToGive(void)
 {
+    u8 pocketsCount = FRLG_BAG_GFX ? POCKETS_COUNT_NO_CASES : POCKETS_COUNT;
     if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
-        GoToBagMenu(ITEMMENULOCATION_PARTY, POCKETS_COUNT, CB2_GiveHoldItem);
+        GoToBagMenu(ITEMMENULOCATION_PARTY, pocketsCount, CB2_GiveHoldItem);
     else
         GoToBattlePyramidBagMenu(PYRAMIDBAG_LOC_PARTY, CB2_GiveHoldItem);
 }
 
-static void CB2_GiveHoldItem(void)
+void CB2_GiveHoldItem(void)
 {
     if (gSpecialVar_ItemId == ITEM_NONE)
     {
@@ -4711,15 +4714,26 @@ void CB2_ShowPartyMenuForItemUse(void)
                 break;
             }
         }
+        if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+            callback = CB2_ReturnToBerryPouchMenu;
+
         task = Task_SetSacredAshCB;
         msgId = PARTY_MSG_NONE;
     }
     else
     {
         if (GetItemPocket(gSpecialVar_ItemId) == POCKET_TM_HM)
+        {
             msgId = PARTY_MSG_TEACH_WHICH_MON;
+            if (FRLG_BAG_GFX)
+                callback = CB2_ReturnToTMCaseMenu;
+        }
         else
+        {
             msgId = PARTY_MSG_USE_ON_WHICH_MON;
+            if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+                callback = CB2_ReturnToBerryPouchMenu;
+        }
 
         task = Task_HandleChooseMonInput;
     }
@@ -4729,10 +4743,21 @@ void CB2_ShowPartyMenuForItemUse(void)
 
 static void CB2_ReturnToBagMenu(void)
 {
+    u8 pocketsCount = FRLG_BAG_GFX ? POCKETS_COUNT_NO_CASES : POCKETS_COUNT;
     if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
-        GoToBagMenu(ITEMMENULOCATION_LAST, POCKETS_COUNT, NULL);
+        GoToBagMenu(ITEMMENULOCATION_LAST, pocketsCount, NULL);
     else
         GoToBattlePyramidBagMenu(PYRAMIDBAG_LOC_PREV, gPyramidBagMenuState.exitCallback);
+}
+
+static void CB2_ReturnToTMCaseMenu(void)
+{
+    InitTMCase(TMCASE_REOPENING, NULL, TMCASE_KEEP_PREV);
+}
+
+static void CB2_ReturnToBerryPouchMenu(void)
+{
+    InitBerryPouch(BERRYPOUCH_NA, NULL, 0xFF);
 }
 
 static void Task_SetSacredAshCB(u8 taskId)
@@ -7075,7 +7100,24 @@ void CB2_PartyMenuFromStartMenu(void)
 // As opposted to by selecting Give in the party menu, which is handled by CursorCb_Give
 void CB2_ChooseMonToGiveItem(void)
 {
-    MainCallback callback = (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE) ? CB2_ReturnToBagMenu : CB2_ReturnToPyramidBagMenu;
+    MainCallback callback;
+    if (FRLG_BAG_GFX && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+    {
+        switch (GetItemPocket(gSpecialVar_ItemId))
+        {
+        default:
+            callback = CB2_ReturnToBagMenu;
+            break;
+        case POCKET_TM_HM:
+            callback = CB2_ReturnToTMCaseMenu;
+            break;
+        case POCKET_BERRIES:
+            callback = CB2_ReturnToBerryPouchMenu;
+            break;
+        }
+    }
+    else
+        callback = (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE) ? CB2_ReturnToBagMenu : CB2_ReturnToPyramidBagMenu;
     InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_GIVE_ITEM, FALSE, PARTY_MSG_GIVE_TO_WHICH_MON, Task_HandleChooseMonInput, callback);
     gPartyMenu.bagItem = gSpecialVar_ItemId;
 }
@@ -7480,7 +7522,7 @@ static u8 GetPartyLayoutFromBattleType(void)
 
 void OpenPartyMenuInBattle(u8 partyAction)
 {
-    if (IS_FRLG && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU) && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
+    if (IS_FRLG && !SKIP_OAK_TUTORIAL && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU) && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
     {
         InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), partyAction, FALSE, PARTY_MSG_NONE, Task_FirstBattleEnterParty_WaitFadeIn, CB2_SetUpReshowBattleScreenAfterMenu);
         BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU);
@@ -7498,7 +7540,12 @@ void OpenPartyMenuInBattle(u8 partyAction)
 
 void ChooseMonForInBattleItem(void)
 {
-    InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), PARTY_ACTION_USE_ITEM, FALSE, PARTY_MSG_USE_ON_WHICH_MON, Task_HandleChooseMonInput, CB2_ReturnToBagMenu);
+    MainCallback callback;
+    if (FRLG_BAG_GFX && GetItemPocket(gSpecialVar_ItemId) == POCKET_BERRIES)
+        callback = CB2_ReturnToBerryPouchMenu;
+    else
+        callback = CB2_ReturnToBagMenu;
+    InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), PARTY_ACTION_USE_ITEM, FALSE, PARTY_MSG_USE_ON_WHICH_MON, Task_HandleChooseMonInput, callback);
     ReshowBattleScreenDummy();
     UpdatePartyToBattleOrder();
 }
@@ -8477,7 +8524,7 @@ static void PartyMenu_Oak_PrintText(u8 windowId, const u8 *str)
 {
     StringExpandPlaceholders(gStringVar4, str);
     gTextFlags.canABSpeedUpPrint = TRUE;
-    AddTextPrinterParameterized2(windowId, FONT_NORMAL, gStringVar4, GetPlayerTextSpeedDelay(), NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+    AddTextPrinterParameterized2(windowId, FONT_MALE, gStringVar4, GetPlayerTextSpeedDelay(), NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
 }
 
 static bool8 FirstBattleEnterParty_CreateWindowAndMsg1Printer(void)

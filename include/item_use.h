@@ -9,7 +9,9 @@ void ItemUseOutOfBattle_PokeblockCase(u8 taskId);
 void ItemUseOutOfBattle_CoinCase(u8 taskId);
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId);
 void ItemUseOutOfBattle_PowderJar(u8 taskId);
-void ItemUseOutOfBattle_SSTicket(u8 taskId);
+void ItemUseOutOfBattle_BerryPouch(u8 taskId);
+void ItemUseOutOfBattle_TmCase(u8 taskId);
+void ItemUseOutOfBattle_TeachyTv(u8 taskId);
 void ItemUseOutOfBattle_WailmerPail(u8 taskId);
 void ItemUseOutOfBattle_Medicine(u8 taskId);
 void ItemUseOutOfBattle_AbilityCapsule(u8 taskId);
@@ -51,6 +53,7 @@ void ItemUseOutOfBattle_PokeFlute(u8 taskId);
 void ItemUseOutOfBattle_TownMap(u8 taskId);
 bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *, u8);
 enum Direction GetDirectionToHiddenItem(s16, s16);
+void FieldCB_UseItemOnField(void);
 
 enum {
     BALL_THROW_UNABLE_TWO_MONS,
@@ -69,5 +72,7 @@ enum ItemTMHMOrEvolutionStone
     ITEM_IS_TM_HM,
     ITEM_IS_EVOLUTION_STONE,
 };
+
+extern void (*sItemUseOnFieldCB)(u8 taskId);
 
 #endif // GUARD_ITEM_USE_H

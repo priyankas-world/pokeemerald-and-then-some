@@ -2132,3 +2132,48 @@ const u16 gBattleIcons_Pal2[] = INCGFX_U16("graphics/types/battle_icons2.pal", "
 
 const u16 gGhostPalette[] = INCGFX_U16("graphics/pokemon/ghost/front.png", ".gbapal");
 const u32 gGhostFrontPic[] = INCGFX_U32("graphics/pokemon/ghost/front.png", ".4bpp.smol");
+
+// FRLG Bag
+const u32 gBagBg_Gfx[]                   = INCGFX_U32("graphics/item_menu/bg.png", ".4bpp.smol");
+const u32 gBagBg_Tilemap[]               = INCGFX_U32("graphics/item_menu/bg.bin", ".smolTM");
+const u32 gBagBg_ItemPC_Tilemap[]        = INCGFX_U32("graphics/item_menu/bg_item_pc.bin", ".smolTM");
+const u16 gBagBgPalette[]                = INCGFX_U16("graphics/item_menu/bg.png", ".gbapal"); // palette 1 (Boy + misc Pal)
+const u16 gBagBgPalette_FemaleOverride[] = INCGFX_U16("graphics/item_menu/bg_female.pal", ".gbapal"); // palette 2 (Girl)
+
+const u32 gBagMale_Gfx[]   = INCGFX_U32("graphics/interface/bag_male.png", ".4bpp.smol");
+const u32 gBagFemale_Gfx[] = INCGFX_U32("graphics/interface/bag_female.png", ".4bpp.smol");
+const u16 gBag_Pal[]       = INCGFX_U16("graphics/interface/bag.pal", ".gbapal");
+
+// FRLG TM case
+const u32 gTMCase_Gfx[]            = INCGFX_U32("graphics/tm_case/tm_case.png", ".4bpp.smol");
+const u32 gTMCaseMenu_Tilemap[]    = INCGFX_U32("graphics/tm_case/menu.bin", ".smolTM");
+const u32 gTMCase_Tilemap[]        = INCGFX_U32("graphics/tm_case/tm_case.bin", ".smolTM");
+const u16 gTMCaseMenu_Male_Pal[]   = INCGFX_U16("graphics/tm_case/menu_male.pal", ".gbapal");
+const u16 gTMCaseMenu_Female_Pal[] = INCGFX_U16("graphics/tm_case/menu_female.pal", ".gbapal");
+const u32 gTMCaseDisc_Gfx[]        = INCGFX_U32("graphics/tm_case/disc.png", ".4bpp.smol");
+const u16 gTMCaseDiscTypes1_Pal[]  = INCGFX_U16("graphics/tm_case/disc_types_1.pal", ".gbapal");
+const u16 gTMCaseDiscTypes2_Pal[]  = INCGFX_U16("graphics/tm_case/disc_types_2.pal", ".gbapal");
+const u16 gTMCaseDiscTypes_Pal[][256] = {
+    INCGFX_U16("graphics/tm_case/disc_types_1.pal", ".gbapal"),
+    INCGFX_U16("graphics/tm_case/disc_types_2.pal", ".gbapal"),
+};
+const u8 gTMCaseHM_Gfx[] = INCGFX_U8("graphics/tm_case/hm.png", ".4bpp");
+
+// FRLG item PC
+const u8 gItemPcTiles[]    = INCGFX_U8("graphics/item_pc/bg.png", ".4bpp.smol");
+const u16 gItemPcBgPals[]  = INCGFX_U16("graphics/item_pc/bg.png", ".gbapal");
+const u32 gItemPcTilemap[] = INCGFX_U32("graphics/item_pc/bg.bin", ".smolTM");
+
+// FRLG berry pouch
+const u32 gBerryPouchSpriteTiles[]          = INCGFX_U32("graphics/berry_pouch/berry_pouch.png", ".4bpp.smol");
+const u8 gBerryPouchBgGfx[]                 = INCGFX_U8("graphics/berry_pouch/background.png", ".4bpp.smol");
+const u16 gBerryPouchBgPals[]               = INCGFX_U16("graphics/berry_pouch/background.png", ".gbapal");
+const u16 gBerryPouchBgPal0FemaleOverride[] = INCGFX_U16("graphics/berry_pouch/background_female.pal", ".gbapal");
+const u16 gBerryPouchSpritePalette[]        = INCGFX_U16("graphics/berry_pouch/berry_pouch.png", ".gbapal");
+const u32 gBerryPouchBg1Tilemap[]           = INCGFX_U32("graphics/berry_pouch/background.bin", ".smolTM");
+
+// FRLG shop menu
+const u32 gBuyMenuFrame_Gfx[]         = INCGFX_U32("graphics/shop_menu/shop_menu.png", ".4bpp.smol");
+const u32 gBuyMenuFrame_Tilemap[]     = INCGFX_U32("graphics/shop_menu/shop_tilemap.bin", ".smolTM");
+const u32 gBuyMenuFrame_TmHmTilemap[] = INCGFX_U32("graphics/shop_menu/shop_tm_hm_tilemap.bin", ".smolTM");
+const u16 gBuyMenuFrame_Pal[]         = INCGFX_U16("graphics/shop_menu/shop_menu.png", ".gbapal");

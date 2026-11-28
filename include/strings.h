@@ -123,9 +123,10 @@ extern const u8 gMenuText_Use[];
 extern const u8 gMenuText_Toss[];
 extern const u8 gMenuText_Give[];
 extern const u8 gMenuText_Give2[];
+extern const u8 gMenuText_CheckTag[];
 extern const u8 gMenuText_Register[];
 extern const u8 gMenuText_Confirm[];
-extern const u8 gMenuText_Give2[];
+extern const u8 gMenuText_Open[];
 
 extern const u8 gText_EggNickname[];
 extern const u8 gText_Pokemon[];
@@ -224,6 +225,9 @@ extern const u8 gText_LinkStandby2[];
 
 // item menu screen text
 extern const u8 gText_CloseBag[];
+extern const u8 gText_Close[];
+extern const u8 gText_TMCase[];
+extern const u8 gText_BerryPouch[];
 extern const u8 gText_NumberItem_HM[];
 extern const u8 gText_NumberItem_TMBerry[];
 extern const u8 gText_xVar1[];
@@ -240,8 +244,10 @@ extern const u8 gText_Var1CantBeHeld[];
 extern const u8 gText_CantBuyKeyItem[];
 extern const u8 gText_HowManyToSell[];
 extern const u8 gText_ICanPayVar1[];
+extern const u8 gText_ICanPayVar3[];
 extern const u8 gText_TurnedOverVar1ForVar2[];
 extern const u8 gText_ThreeDashes[];
+extern const u8 gText_SevenDashes[];
 extern const u8 *const gPocketNamesStringsTable[];
 
 // party menu text
@@ -583,6 +589,7 @@ extern const u8 gText_MoveRelearnerAppeal[];
 extern const u8 gText_MoveRelearnerJam[];
 
 extern const u8 gText_DadsAdvice[];
+extern const u8 gText_OakForbidsUseOfItemHere[];
 extern const u8 gText_PlayerUsedVar2[];
 extern const u8 gText_RepelEffectsLingered[];
 extern const u8 gText_LureEffectsLingered[];
@@ -1850,6 +1857,8 @@ extern const u8 gText_Cancel5[];
 extern const u8 gText_Ok2[];
 extern const u8 gText_Quiz[];
 extern const u8 gText_Answer[];
+extern const u8 gText_FontSmall[];
+extern const u8 gText_FontNormal[];
 
 // Text Input Strings
 extern const u8 gText_EasyChatKeyboard_ABCDEFothers[];
@@ -1997,6 +2006,7 @@ extern const u8 gText_HaventReceivedGiftOkayToDiscard[];
 extern const u8 gText_SendingWonderCard[];
 extern const u8 gText_SendingWonderNews[];
 extern const u8 gText_WirelessCommStatus[];
+extern const u8 gText_DecimalPoint[];
 extern const u8 gText_PeopleTrading[];
 extern const u8 gText_PeopleBattling[];
 extern const u8 gText_PeopleInUnionRoom[];

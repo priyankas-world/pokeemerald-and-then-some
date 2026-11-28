@@ -7,6 +7,10 @@ extern const struct SpritePalette gBagPaletteTable;
 extern const struct CompressedSpriteSheet gBerryCheckCircleSpriteSheet;
 extern const struct SpritePalette gBerryCheckCirclePaletteTable;
 
+extern const struct CompressedSpriteSheet gSpriteSheet_BagMale;
+extern const struct CompressedSpriteSheet gSpriteSheet_BagFemale;
+extern const struct SpritePalette gSpritePalette_Bag;
+
 void RemoveBagSprite(u8 id);
 void AddBagVisualSprite(u8 bagPocketId);
 void SetBagVisualPocketId(u8 bagPocketId, bool8 isSwitchingPockets);

@@ -605,37 +605,37 @@ static void BufferTowerOpponentSpeech(void)
 
 static void TrainerTowerGetOpponentTextColor(u8 challengeType, u8 facilityClass)
 {
-    // u16 gender = MALE;
-    // int i;
-    // switch (challengeType)
-    // {
-    // case CHALLENGE_TYPE_SINGLE:
-    // case CHALLENGE_TYPE_KNOCKOUT:
-    //     for (i = 0; i < NELEMS(sSingleBattleTrainerInfo); i++)
-    //     {
-    //         if (sSingleBattleTrainerInfo[i].facilityClass == facilityClass)
-    //             break;
-    //     }
-    //     if (i != NELEMS(sSingleBattleTrainerInfo))
-    //         gender = sSingleBattleTrainerInfo[i].gender;
-    //     break;
-    // case CHALLENGE_TYPE_DOUBLE:
-    //     for (i = 0; i < NELEMS(sDoubleBattleTrainerInfo); i++)
-    //     {
-    //         if (sDoubleBattleTrainerInfo[i].facilityClass == facilityClass)
-    //             break;
-    //     }
-    //     if (i != NELEMS(sDoubleBattleTrainerInfo))
-    //     {
-    //         if (VarGet(VAR_TEMP_3))
-    //             gender = sDoubleBattleTrainerInfo[i].gender2;
-    //         else
-    //             gender = sDoubleBattleTrainerInfo[i].gender1;
-    //     }
-    //     break;
-    // }
-    // gSpecialVar_PrevTextColor = gSpecialVar_TextColor;
-    // gSpecialVar_TextColor = gender;
+    u16 gender = MALE;
+    int i;
+    switch (challengeType)
+    {
+    case CHALLENGE_TYPE_SINGLE:
+    case CHALLENGE_TYPE_KNOCKOUT:
+        for (i = 0; i < NELEMS(sSingleBattleTrainerInfo); i++)
+        {
+            if (sSingleBattleTrainerInfo[i].facilityClass == facilityClass)
+                break;
+        }
+        if (i != NELEMS(sSingleBattleTrainerInfo))
+            gender = sSingleBattleTrainerInfo[i].gender;
+        break;
+    case CHALLENGE_TYPE_DOUBLE:
+        for (i = 0; i < NELEMS(sDoubleBattleTrainerInfo); i++)
+        {
+            if (sDoubleBattleTrainerInfo[i].facilityClass == facilityClass)
+                break;
+        }
+        if (i != NELEMS(sDoubleBattleTrainerInfo))
+        {
+            if (VarGet(VAR_TEMP_3))
+                gender = sDoubleBattleTrainerInfo[i].gender2;
+            else
+                gender = sDoubleBattleTrainerInfo[i].gender1;
+        }
+        break;
+    }
+    gSpecialVar_PrevTextColor = gSpecialVar_TextColor;
+    gSpecialVar_TextColor = gender;
 }
 
 static void CB2_EndTrainerTowerBattle(void)

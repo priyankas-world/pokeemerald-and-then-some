@@ -40,7 +40,7 @@ struct PokenavListTemplate
     u8 item_X;
     u8 windowWidth;
     u8 listTop;
-    u8 maxShowed;
+    u8 maxShown;
     u8 fillValue;
     u8 fontId;
     PokenavListBufferItemFunc bufferItemFunc;

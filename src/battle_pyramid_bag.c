@@ -146,7 +146,7 @@ static const struct ListMenuTemplate sListMenuTemplate =
     .moveCursorFunc = BagCursorMoved,
     .itemPrintFunc = PrintItemQuantity,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = WIN_LIST,
     .header_X = 0,
     .item_X = 8,
@@ -612,7 +612,7 @@ static void SetBagItemsListTemplate(void)
     gMultiuseListMenuTemplate = sListMenuTemplate;
     gMultiuseListMenuTemplate.totalItems = gPyramidBagMenu->listMenuCount;
     gMultiuseListMenuTemplate.items = gPyramidBagMenu->bagListItems;
-    gMultiuseListMenuTemplate.maxShowed = gPyramidBagMenu->listMenuMaxShown;
+    gMultiuseListMenuTemplate.maxShown = gPyramidBagMenu->listMenuMaxShown;
 }
 
 static void CopyBagItemName(u8 *dst, enum Item itemId)

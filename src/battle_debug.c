@@ -479,7 +479,7 @@ static const struct ListMenuTemplate sMainListTemplate =
     .moveCursorFunc = NULL,
     .itemPrintFunc = NULL,
     .totalItems = ARRAY_COUNT(sMainListItems),
-    .maxShowed = 6,
+    .maxShown = 6,
     .windowId = 0,
     .header_X = 0,
     .item_X = 8,
@@ -501,7 +501,7 @@ static const struct ListMenuTemplate sSecondaryListTemplate =
     .moveCursorFunc = NULL,
     .itemPrintFunc = NULL,
     .totalItems = 0,
-    .maxShowed = 0,
+    .maxShown = 0,
     .windowId = 0,
     .header_X = 0,
     .item_X = 8,
@@ -1414,9 +1414,9 @@ static void CreateSecondaryListMenu(struct BattleDebugMenu *data)
     data->secondaryListWindowId = AddWindow(&winTemplate);
 
     listTemplate.totalItems = itemsCount;
-    listTemplate.maxShowed = itemsCount;
-    if (listTemplate.maxShowed > 7 && !sHasChangeableEntries[data->currentMainListItemId])
-        listTemplate.maxShowed = 7;
+    listTemplate.maxShown = itemsCount;
+    if (listTemplate.maxShown > 7 && !sHasChangeableEntries[data->currentMainListItemId])
+        listTemplate.maxShown = 7;
     listTemplate.windowId = data->secondaryListWindowId;
 
     data->secondaryListTaskId = ListMenuInit(&listTemplate, 0, 0);
