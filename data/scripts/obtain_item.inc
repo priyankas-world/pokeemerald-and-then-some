@@ -5,6 +5,7 @@ Std_ObtainItem::
 	copyvar VAR_0x8006, ITEMID
 	additem ITEMID, AMOUNT
 	copyvar VAR_0x8007, VAR_RESULT
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	call EventScript_ObtainItemMessage
 	return
 
@@ -32,7 +33,9 @@ EventScript_BufferItemsPocket::
 
 EventScript_BufferKeyItemsPocket::
 	bufferstdstring STR_VAR_3, STDSTRING_KEYITEMS
-	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
+	special CheckIsFrlg
+	call_if_eq VAR_RESULT, FALSE, EventScript_PlayFanfareObtainedItem
+	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedKeyItem
 	return
 
 EventScript_BufferPokeballsPocket::
@@ -51,6 +54,7 @@ EventScript_BufferBerriesPocket::
 	return
 
 EventScript_ObtainedItem::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	compare VAR_0x8001, TRUE
 	goto_if_eq EventScript_ObtainedItemMessage
 	buffernumberstring 0, VAR_0x8001
@@ -65,6 +69,7 @@ EventScript_ContinueObtainedItem:
 	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
 	hideitemdescription
 	setvar VAR_RESULT, TRUE
+	call EventScript_RestorePrevTextColor
 	return
 
 EventScript_NoRoomForItem::
@@ -75,6 +80,10 @@ EventScript_PlayFanfareObtainedItem::
 	playfanfare MUS_OBTAIN_ITEM
 	return
 
+EventScript_PlayFanfareObtainedKeyItem::
+	playfanfare FANFARE_RG_OBTAIN_KEY_ITEM
+	return
+
 EventScript_PlayFanfareObtainedTMHM::
 	playfanfare MUS_OBTAIN_TMHM
 	return
@@ -82,6 +91,7 @@ EventScript_PlayFanfareObtainedTMHM::
 Std_ObtainDecoration::
 	adddecoration ITEMID
 	copyvar VAR_0x8007, VAR_RESULT
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	call EventScript_ObtainDecorationMessage
 	return
 
@@ -93,10 +103,12 @@ EventScript_ObtainDecorationMessage::
 
 EventScript_ObtainedDecor::
 	playfanfare MUS_OBTAIN_ITEM
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message gText_ObtainedTheDecor
 	waitfanfare
 	msgbox gText_TheDecorWasTransferredToThePC, MSGBOX_DEFAULT
 	setvar VAR_RESULT, TRUE
+	call EventScript_RestorePrevTextColor
 	return
 
 EventScript_NoRoomForDecor::
@@ -239,7 +251,7 @@ EventScript_NoRoomForHiddenItem::
 	end
 
 EventScript_RestorePrevTextColor::
-	copyvar VAR_TEXT_COLOR, VAR_PREV_TEXT_COLOR
+	copyvar VAR_TEXT_COLOR, VAR_TEMP_1
 	return
 
 Std_PutItemAway::

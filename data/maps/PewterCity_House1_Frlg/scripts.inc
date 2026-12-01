@@ -21,13 +21,12 @@ PewterCity_House1_EventScript_Nidoran::
 	release
 	end
 
+@ Nidoran♂ text is displayed in blue because it is male 
 PewterCity_House1_EventScript_DoNidoranCry::
-	textcolor NPC_TEXT_COLOR_NEUTRAL
 	waitse
 	playmoncry SPECIES_NIDORAN_M, CRY_MODE_NORMAL
 	msgbox PewterCity_House1_Text_Nidoran
 	waitmoncry
-	call EventScript_RestorePrevTextColor
 	return
 
 PewterCity_House1_Text_Nidoran::

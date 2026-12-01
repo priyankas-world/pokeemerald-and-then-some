@@ -30,6 +30,7 @@ Std_MsgboxYesNo:
 	return
 
 Std_ReceivedItem::
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	call_if_eq VAR_0x8002, MUS_LEVEL_UP, EventScript_ReceivedItemFanfare1
 	call_if_eq VAR_0x8002, MUS_RG_OBTAIN_KEY_ITEM, EventScript_ReceivedItemFanfare2

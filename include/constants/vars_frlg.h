@@ -292,7 +292,7 @@
 #define VAR_LAST_TALKED            0x800F
 #define VAR_MON_BOX_ID_FRLG        0x8010
 #define VAR_MON_BOX_POS_FRLG       0x8011
-#define VAR_TEXT_COLOR             0x8012
+#define VAR_TEXT_COLOR_FRLG        0x8012
 #define VAR_PREV_TEXT_COLOR        0x8013
 #define VAR_0x8014                 0x8014 // Unknown/unused
 

@@ -3,6 +3,7 @@
 #include "dynamic_placeholder_text_util.h"
 #include "string_util.h"
 #include "constants/event_objects.h"
+#include "config/frlg_prefs.h"
 
 static EWRAM_DATA const u8 *sStringPointers[8] = {0};
 
@@ -73,6 +74,9 @@ u8 GetNpcTextColorByGfxId(u16 gfxId)
     case OBJ_EVENT_GFX_NOLAND:
     case OBJ_EVENT_GFX_BRANDON:
     case OBJ_EVENT_GFX_MYSTERY_GIFT_MAN:
+    case OBJ_EVENT_GFX_NIDORAN_M:
+    case OBJ_EVENT_GFX_NIDORINO:
+    case OBJ_EVENT_GFX_LATIOS:
         return NPC_TEXT_COLOR_MALE;
     case OBJ_EVENT_GFX_GREEN_NORMAL:
     case OBJ_EVENT_GFX_GREEN_BIKE:
@@ -112,9 +116,9 @@ u8 GetNpcTextColorByGfxId(u16 gfxId)
     case OBJ_EVENT_GFX_GRETA:
     case OBJ_EVENT_GFX_LUCY:
     case OBJ_EVENT_GFX_TEALA:
-        return NPC_TEXT_COLOR_FEMALE;
     case OBJ_EVENT_GFX_LATIAS:
-    case OBJ_EVENT_GFX_LATIOS:
+    case OBJ_EVENT_GFX_NIDORAN_F:
+        return NPC_TEXT_COLOR_FEMALE;
     case OBJ_EVENT_GFX_SUDOWOODO:
     case OBJ_EVENT_GFX_MEW:
     case OBJ_EVENT_GFX_DEOXYS:
@@ -133,9 +137,6 @@ u8 GetNpcTextColorByGfxId(u16 gfxId)
     case OBJ_EVENT_GFX_KANGASKHAN:
     case OBJ_EVENT_GFX_PIKACHU_FRLG:
     case OBJ_EVENT_GFX_PSYDUCK:
-    case OBJ_EVENT_GFX_NIDORAN_F:
-    case OBJ_EVENT_GFX_NIDORAN_M:
-    case OBJ_EVENT_GFX_NIDORINO:
     case OBJ_EVENT_GFX_MEOWTH:
     case OBJ_EVENT_GFX_SEEL:
     case OBJ_EVENT_GFX_VOLTORB:

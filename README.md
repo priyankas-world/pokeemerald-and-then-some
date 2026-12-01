@@ -1,34 +1,63 @@
 # About `pokeemerald-and-then-some
 
-This is a fork of a [fork](https://github.com/friend-safari) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because they only allow human contributions, and I intend to do the same. This branch has mostly optional features that can be toggled on or off, and a few fixes for Fire Red and Leaf Green.
+This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansion) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because of their commitment to preserve human-only contributions in rom hacking, and I intend to follow suit in this passion project of mine. This branch contains mostly optional features (specific to Fire Red and Leaf Green) that can be toggled on or off, and a few minor fixes.
 
 ## Features in this branch
-- Text Decap Script: for more info and how to run, check out the [README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
+### Text Decap Script
+For more info and how to run, check out the [Decap README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
 
-## Additional Flags
-- A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green - because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/frlg_prefs.h`)
-- A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/frlg_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but the flag does not reset.
-- A flag to skip Professor Oak's text during the first battle against the rival
+### Additional Flags
+- `DISABLE_FRLG_LINK_LOCK`: A flag to disable early game trade restrictions implemented in Fire Red and Leaf Green because it was frustrating that I couldn't trade with my sister and cousins until after I went on a wild goose chase in the Sevii Islands (can be toggled in `config/frlg_prefs.h`)
+- `ENABLE_RUNNING_SHOES_FRLG`: A flag to get running shoes at the beginning of Fire Red and Leaf Green, because I don't feel like waiting until Pewter City to run (can be toggled in `config/frlg_prefs.h`). The Aide still "gives" the running shoes after beating Brock, but this does not affect the flag.
+- `SKIP_OAK_TUTORIAL`: A flag to skip Professor Oak's text during the first battle against the rival
 
-## FRLG-specific additions
-- Window menu frames from Fire Red and Leaf Green - there are now 28 frames to choose from
-- Roaming Johto legendary spawns in the Fire Red/Leaf Green post game (Entei if player chose Bulbasaur, Raikou if player chose Squirtle, Suicune if player chose Charmander, just like the originals)
+### FRLG-specific additions
+- **Window menu frames from Fire Red and Leaf Green** - there are now 28 frames to choose from
+- **Roaming Johto legendary** spawns in the Fire Red/Leaf Green post game (Entei if player chose Bulbasaur, Raikou if player chose Squirtle, Suicune if player chose Charmander, just like the originals)
 - Fire Red and Leaf Green background music now plays on the start screen and during trainer encounters (previously, Ruby/Sapphire/Emerald music was played)
 - "Cha-ching" cash register sound effect plays when an item is purchased at the Poké Mart
-- Bag has three pockets: Items, Key Items, and Poké Balls. TMs/HMs and Berries are in their respective cases in the Key Items Pocket.
-- Bag interface uses the FRLG bag tiles
-- FRLG bag sound effects play when traversing through bag items
+- **FRLG Bag/Item PC/Poké Mart UI enabled**
+    - Bag has three pockets: Items, Key Items, and Poké Balls. TMs/HMs and Berries are in their respective cases in the Key Items Pocket.
+    - Bag, Item PC, and Poké Mart interfaces use FRLG tiles
+    - FRLG bag sound effects play when traversing through bag items
+    - Enabled by default in FRLG, can be toggled off/on via `RSE_ITEM_MENU_GFX` in `config/frlg_prefs.h` for those who prefer Emerald's bag/item interface
+    - Note: FRLG-specific interfaces are only available in FRLG for now
+    - Sources from [`pokefirered-expansion`](https://github.com/cawtds/pokefirered-expansion), adapted to work within the `pokeemerald-expansion` repo (I added the repo as a git remote and checked out files from specific commit hashes, but the proper authorship isn't showing up)
+        - [`berry_pouch.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/berry_pouch.c)
+        - [`tm_case.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/tm_case.c)
+        - [`item_pc.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/item_pc.c)
+        - [`berry_pouch.h`](https://github.com/cawtds/pokefirered-expansion/blob/master/include/berry_pouch.h)
+        - [`tm_case.h`](https://github.com/cawtds/pokefirered-expansion/blob/master/include/tm_case.h)
+        - [`item_pc.h`](https://github.com/cawtds/pokefirered-expansion/blob/master/include/item_pc.h)
+        - [`item_menu.h`](https://github.com/cawtds/pokefirered-expansion/blob/master/include/item_menu.h)
+        - [`item_menu.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/item_menu.c)
+        - [`item_use.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/item_use.c)
+        - [`item.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/item.c)
+- **Gender-specific text in FRLG:** Male NPCs use blue text and female NPCs use red text. Signs, objects, and Pokémon of unknown gender use black text. Can be toggled off/on via `DISABLE_GENDER_TEXT_COLOR` in `config/frlg_prefs.h`
+    - As of now, this feature is available only in FRLG
+    - Um... I noticed the special vars in `vars_frlg.h` were unused, even when building FR/LG. I decided to repurpose the unknown/unused special var `0x8014` for `VAR_TEXT_COLOR`. Previous text color is now stored in a temporary var, so there is no need to occupy another special var. I chose this implementation because I want to incorporate Pokémon contests in FRLG at some point, so I need to preserve the contest-specific special vars. No problems with it so far.
+    - NPC color text functions adapted from `pokefirered-expansion` [`field_specials.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/field_specials.c)
 
-## Fixes
+### Fixes
 - A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases (which I discovered when I was poking around the code)
 - Updated fatal assertf condition from `> 0` to `>= 0` in `bg.c`/`BgTileAllocOp`. In `BgTileAllocOpUnchecked`, 0 is a valid return value for modes 1 and 2 when all tiles have been allocated, but because of the prior assert condition, the game crashed during scenarios that involved decompressing and loading specific BG tiles (such as the starter Pokémon scenes during the end credits). **Do let me know if 0 is, in fact, an invalid return value in some cases, and I will update accordingly.**
 
-## Non-essential Tweaks
+### Non-essential Tweaks
 - Replaced remaining instances of "Item Finder" text with updated "Dowsing Machine" 
-- Koga's daughter is correctly named Janine in the Fame Checker (how did that make it into the original games?)
+- Koga's daughter is correctly named Janine in the Fame Checker (how did "Charine" make it into the original FRLG release when she had already existed by then?)
 - Changed "loto" to "lotto" because I'm pretty sure it's "lotto" (as in lottery ticket)
 - Changed "Winstrate's House" to "Winstrates' House" ...because the family lives there, not just one
 - Fixed the French spoken by one of the sailors on the S.S. Anne; he now refers to the female player as "ma petite" (feminine) instead of "mon petit" (masculine)
+- Changed `maxShowed`/`MaxShowed`/`MAXSHOWED` to `maxShown`/`MaxShowed`/`MAXSHOWN`
+- Changed `pallete` to `palette` in `PrintMoneyAmountInMoneyBoxWithBorder` in `money.c` and `money.h`
+
+### In progress
+- Character customization!!! It's on another branch because there were some tradeoffs regarding the palette number limit.
+- New music midi files (rearrangements of existing songs) and an all-instruments voicegroup
+
+### To-do
+- Update message box border gfx (currently uses Emerald-style gfx)...and possibly add customization
+- The narrow/small text looks odd at times when lengthy names need to be squashed to fit on the screen. Figuring out a way to mitigate this.
 
 
 # About `pokeemerald-expansion`

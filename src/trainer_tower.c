@@ -634,7 +634,7 @@ static void TrainerTowerGetOpponentTextColor(u8 challengeType, u8 facilityClass)
         }
         break;
     }
-    gSpecialVar_PrevTextColor = gSpecialVar_TextColor;
+//    gSpecialVar_PrevTextColor = gSpecialVar_TextColor;
     gSpecialVar_TextColor = gender;
 }
 

@@ -15,6 +15,8 @@
 
 #include "dexnav.h"
 
+extern void ResetContextNpcTextColor(void); // field_specials
+
 #define RAM_SCRIPT_MAGIC 51
 
 enum {
@@ -227,6 +229,11 @@ void UnlockPlayerFieldControls(void)
 bool8 ArePlayerFieldControlsLocked(void)
 {
     return sLockFieldControls;
+}
+
+void ResetFacingNpc(void)
+{
+    ResetContextNpcTextColor();
 }
 
 // The ScriptContext_* functions work with the primary script context,

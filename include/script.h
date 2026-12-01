@@ -63,6 +63,7 @@ const u8 *GetRamScript(u8 objectId, const u8 *script);
 bool32 ValidateSavedRamScript(void);
 u8 *GetSavedRamScriptIfValid(void);
 void InitRamScript_NoObjectEvent(u8 *script, u16 scriptSize);
+void ResetFacingNpc(void);
 
 bool32 Script_MatchesCallNative(const u8 *script, void *funcPtr, bool32 requestEffects);
 bool32 Script_MatchesSpecial(const u8 *script, void *funcPtr);

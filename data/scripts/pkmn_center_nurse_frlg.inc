@@ -14,7 +14,7 @@ EventScript_AfterWhiteOutHeal_Frlg::
 EventScript_PkmnCenterNurse_Frlg::
 	message Text_WelcomeWantToHealPkmn_Frlg
 	waitmessage
-	multichoice 19, 8, MULTI_YESNO, FALSE | (TRUE << 1)
+	multichoice 19, 8, MULTI_YESNO, FALSE
 	switch VAR_RESULT
 	case 0, EventScript_PkmnCenterNurse_HealPkmn_Frlg
 	case 1 EventScript_PkmnCenterNurse_Goodbye_Frlg
