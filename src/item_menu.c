@@ -3343,8 +3343,16 @@ static void Task_WallyTutorialBagMenu(u8 taskId)
         switch (tTimer)
         {
         case WALLY_BAG_DELAY * 1:
-            PlaySE(SE_SELECT);
-            SwitchBagPocket(taskId, MENU_CURSOR_DELTA_RIGHT, FALSE);
+            if (RSE_BAG_GFX)
+            {
+                PlaySE(SE_SELECT);
+                SwitchBagPocket(taskId, MENU_CURSOR_DELTA_RIGHT, FALSE);
+            }
+            else
+            {
+                PlaySE(SE_RG_BAG_POCKET);
+                SwitchBagPocket(taskId, MENU_CURSOR_DELTA_LEFT, FALSE);
+            }
             tTimer++;
             break;
         case WALLY_BAG_DELAY * 2:

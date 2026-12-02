@@ -369,6 +369,7 @@ static void DebugAction_BerryFunctions_Pests(u8 taskId);
 static void DebugAction_BerryFunctions_Weeds(u8 taskId);
 
 static void DebugAction_Player_Name(u8 taskId);
+static void DebugAction_Rival_Name(u8 taskId);
 static void DebugAction_Player_Gender(u8 taskId);
 static void DebugAction_Player_Id(u8 taskId);
 
@@ -661,6 +662,9 @@ static const struct DebugMenuOption sDebugMenu_Actions_Player[] =
     { COMPOUND_STRING("Player name"),    DebugAction_Player_Name },
     { COMPOUND_STRING("Toggle gender"),  DebugAction_Player_Gender },
     { COMPOUND_STRING("New Trainer ID"), DebugAction_Player_Id },
+    #if IS_FRLG
+    { COMPOUND_STRING("Rival name"),     DebugAction_Rival_Name },
+    #endif
     { NULL }
 };
 
@@ -1721,6 +1725,14 @@ static void DebugAction_Util_WatchCredits(u8 taskId)
 static void DebugAction_Player_Name(u8 taskId)
 {
     DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_ReturnToFieldContinueScript);
+}
+
+// FRLG only
+static void DebugAction_Rival_Name(u8 taskId)
+{
+    #if IS_FRLG
+    DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, CB2_ReturnToFieldContinueScript);
+    #endif
 }
 
 static void DebugAction_Player_Gender(u8 taskId)

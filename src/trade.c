@@ -51,6 +51,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/union_room.h"
+#include "config/frlg_prefs.h"
 
 // IDs for RunTradeMenuCallback
 enum {
@@ -2464,12 +2465,12 @@ s32 GetGameProgressForLinkTrade(void)
         if (versionId > 0)
         {
             // Is player champion
-            if (gLinkPlayers[GetMultiplayerId()].progressFlagsCopy & 0xF0)
+            if (DISABLE_FRLG_LINK_LOCK || (gLinkPlayers[GetMultiplayerId()].progressFlagsCopy & 0xF0))
             {
                 if (versionId == 2) // Check is only relevant in FRLG, this will always be true
                 {
                     // Has FRLG partner finished the Sevii Islands
-                    if (gLinkPlayers[GetMultiplayerId() ^ 1].progressFlagsCopy & 0xF0)
+                    if (DISABLE_FRLG_LINK_LOCK || (gLinkPlayers[GetMultiplayerId() ^ 1].progressFlagsCopy & 0xF0))
                         return TRADE_BOTH_PLAYERS_READY;
                     else
                         return TRADE_PARTNER_NOT_READY;
