@@ -203,6 +203,7 @@ CableClub_EventScript_UnusedWelcomeToCableClub_Frlg::
 
 CableClub_EventScript_SelectCableClubRoom_Frlg::
 	setvar VAR_0x8004, 0
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	multichoice 0, 0, MULTI_CABLE_CLUB_NO_RECORD_MIX, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_TradeCenter_Frlg

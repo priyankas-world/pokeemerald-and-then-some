@@ -21,6 +21,7 @@ FiveIsland_WaterLabyrinth_EventScript_MonDaisyComment::
 
 FiveIsland_WaterLabyrinth_EventScript_LeadMonMaxFriendship::
 	msgbox FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	goto FiveIsland_WaterLabyrinth_EventScript_TryGiveEgg
 	end
 

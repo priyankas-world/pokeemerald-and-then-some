@@ -117,6 +117,7 @@ FourIsland_PokemonDayCare_RetrieveMon::
 	msgbox DayCare_Text_HeresYourMon
 	waitse
 	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox DayCare_Text_TookBackMon
 	call EventScript_RestorePrevTextColor

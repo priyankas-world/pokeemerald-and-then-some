@@ -134,6 +134,7 @@ CeladonCity_DepartmentStore_Roof_EventScript_GiveLemonade::
 	end
 
 CeladonCity_DepartmentStore_Roof_EventScript_GiveDrink::
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	bufferitemname STR_VAR_1, VAR_0x8008
 	bufferitemname STR_VAR_2, VAR_0x8009
 	removeitem VAR_0x8008
