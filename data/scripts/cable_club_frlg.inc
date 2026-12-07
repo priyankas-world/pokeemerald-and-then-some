@@ -355,6 +355,7 @@ CableClub_EventScript_TradeCenter_Frlg::
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink_Frlg
 	message CableClub_Text_PleaseWaitBCancel_Frlg
 	waitmessage
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special TryTradeLinkup
 	call EventScript_RestorePrevTextColor

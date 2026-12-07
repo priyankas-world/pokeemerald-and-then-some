@@ -216,7 +216,7 @@ static void DestroyLevitateMovementTask(u8);
 const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species, bool32 shiny, bool32 female);
 static bool8 NpcTakeStep(struct Sprite *);
 static void CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(u16 graphicsId, u16 movementType, struct SpriteTemplate *spriteTemplate, const struct SubspriteTable **subspriteTables);
-static const u16 *GetCurrentPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender);
+static const u16 *GetCurrentPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender);
 static bool8 PalTagIsPlayer(u16 paletteTag);
 static bool8 PalTagIsPlayerClothes(u16 paletteTag);
 
@@ -3424,12 +3424,23 @@ u8 LoadPlayerClothesPalette(enum Gender gender)
     return paletteNum;
 }
 
-const u16 *GetClothesPaletteByGenderAndVersion(enum Gender gender, enum GameVersion version, u8 outfit)
+const u16 *GetClothesPaletteByClothesGfxId(u8 outfit, u16 clothesGfxId)
 {
-    if (outfit >= OUTFIT_COUNT) outfit = OUTFIT_1;
-    return (version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN) ? 
-        sPlayerFrlgOutfitPalettes[gender][outfit] : sPlayerOutfitPalettes[gender][outfit];
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
 
+    switch (clothesGfxId)
+    {
+    case OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES:
+    default:
+        return sPlayerOutfitPalettes[MALE][outfit];
+    case OBJ_EVENT_GFX_LINK_MAY_CLOTHES:
+        return sPlayerOutfitPalettes[FEMALE][outfit];
+    case OBJ_EVENT_GFX_LINK_RED_CLOTHES:
+        return sPlayerFrlgOutfitPalettes[MALE][outfit];
+    case OBJ_EVENT_GFX_LINK_LEAF_CLOTHES:
+        return sPlayerFrlgOutfitPalettes[FEMALE][outfit]; 
+    }
 }
 
 u8 LoadPlayerObjectEventPalette(enum Gender gender)
@@ -3506,7 +3517,7 @@ const u16 *GetPlayerSkinHairPalette(enum Gender gender)
     return GetCurrentPlayerSkinHairPalette(skinTone, hairColor, gender);
 }
 
-static const u16 *GetCurrentPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender)
+static const u16 *GetCurrentPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender)
 {
     if (skinTone  >= SKIN_TONE_COUNT)  
         skinTone = SKIN_TONE_LIGHT;
@@ -3526,7 +3537,7 @@ static const u16 *GetCurrentPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enu
     }
 }
 
-const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender, enum GameVersion version)
+const u16 *GetLinkPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender, enum GameVersion version)
 {
     if (skinTone  >= SKIN_TONE_COUNT)  
         skinTone = SKIN_TONE_LIGHT;
@@ -3538,8 +3549,6 @@ const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender g
     case VERSION_FIRE_RED:
     case VERSION_LEAF_GREEN:
         return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
-    case VERSION_RUBY:
-    case VERSION_SAPPHIRE:
     case VERSION_EMERALD:
     default:
         return (gender == MALE) ? sBrendanSkinHairPalettes[skinTone][hairColor] : sMaySkinHairPalettes[skinTone][hairColor];            
@@ -3553,6 +3562,22 @@ const u16 *GetPlayerClothesPalette(enum Gender gender)
         outfit = OUTFIT_1;
     
     return (IS_FRLG) ? sPlayerFrlgOutfitPalettes[gender][outfit] : sPlayerOutfitPalettes[gender][outfit];
+}
+
+const u16 *GetLinkPlayerClothesPaletteByGenderAndVersion(enum Gender gender, enum Outfit outfit, enum GameVersion version)
+{
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
+    
+    switch(version)
+    {
+    case VERSION_EMERALD:
+    default:
+        return sPlayerOutfitPalettes[gender][outfit];
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return sPlayerFrlgOutfitPalettes[gender][outfit];
+    }
 }
 
 void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)

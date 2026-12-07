@@ -1273,16 +1273,6 @@ const struct TrainerPicInfo gPlayerCharacterPicInfo[END_PLAYER_CHARACTERS] =
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Leaf, gTrainerPalette_FrlgPlayer_1a),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Leaf, gTrainerPalette_FrlgPlayerBackPic_1a, sBackAnims_Kanto),
     },
-    [TRAINER_PIC_RS_BRENDAN] =
-    {
-        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan_1a),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan_1a, sBackAnims_Hoenn),
-    },
-    [TRAINER_PIC_RS_MAY] =
-    {
-        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May_1a),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May_1a, sBackAnims_Hoenn),
-    },
 };
 
 const struct TrainerPicInfo gPlayerCharacterClothesPicInfo[END_PLAYER_CHARACTERS] = 
@@ -1311,17 +1301,7 @@ const struct TrainerPicInfo gPlayerCharacterClothesPicInfo[END_PLAYER_CHARACTERS
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeafClothes, gTrainerPalette_LeafFrontPic_Clothes),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_LeafClothes, gTrainerPalette_LeafBackPic_Clothes, sBackAnims_Kanto),
-    },
-    [TRAINER_PIC_RS_BRENDAN] =
-    {
-        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BrendanClothes, gTrainerPalette_Brendan_Clothes),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_BrendanClothes, gTrainerPalette_Brendan_Clothes, sBackAnims_Hoenn),
-    },
-    [TRAINER_PIC_RS_MAY] =
-    {
-        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MayClothes, gTrainerPalette_May_Clothes),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_MayClothes, gTrainerPalette_May_Clothes, sBackAnims_Hoenn),
-    },
+    }
 };
 
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =

@@ -233,6 +233,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkBrendan
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkBrendan_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkMay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkMay_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkRed;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkRed_Clothes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkLeaf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkLeaf_Clothes;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Juan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scott;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Poochyena;
@@ -668,6 +672,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES] =       &gObjectEventGraphicsInfo_LinkBrendan_Clothes,
     [OBJ_EVENT_GFX_LINK_MAY] =                   &gObjectEventGraphicsInfo_LinkMay,
     [OBJ_EVENT_GFX_LINK_MAY_CLOTHES] =           &gObjectEventGraphicsInfo_LinkMay_Clothes,
+    [OBJ_EVENT_GFX_LINK_RED] =                   &gObjectEventGraphicsInfo_LinkRed,
+    [OBJ_EVENT_GFX_LINK_RED_CLOTHES] =           &gObjectEventGraphicsInfo_LinkRed_Clothes,
+    [OBJ_EVENT_GFX_LINK_LEAF] =                  &gObjectEventGraphicsInfo_LinkLeaf,
+    [OBJ_EVENT_GFX_LINK_LEAF_CLOTHES] =          &gObjectEventGraphicsInfo_LinkLeaf_Clothes,
     [OBJ_EVENT_GFX_JUAN] =                       &gObjectEventGraphicsInfo_Juan,
     [OBJ_EVENT_GFX_SCOTT] =                      &gObjectEventGraphicsInfo_Scott,
     [OBJ_EVENT_GFX_POOCHYENA] =                  &gObjectEventGraphicsInfo_Poochyena,

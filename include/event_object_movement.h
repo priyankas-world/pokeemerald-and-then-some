@@ -577,7 +577,8 @@ void TurnClothesSprite(struct Sprite *sprite, enum Direction direction);
 void MoveClothesSpriteToMapCoords(struct Sprite *sprite, s16 x, s16 y);
 const u16 *GetPlayerSkinHairPalette(enum Gender gender);
 const u16 *GetPlayerClothesPalette(enum Gender gender);
-const u16 *GetLinkPlayerSkinHairPalette(u8 skinTone, u8 hairColor, enum Gender gender, enum GameVersion version);
-const u16 *GetClothesPaletteByGenderAndVersion(enum Gender gender, enum GameVersion version, u8 outfit);
+const u16 *GetLinkPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender, enum GameVersion version);
+const u16 *GetClothesPaletteByClothesGfxId(u8 outfit, u16 clothesGfxId);
+const u16 *GetLinkPlayerClothesPaletteByGenderAndVersion(enum Gender gender, enum Outfit outfit, enum GameVersion version);
 
 #endif //GUARD_EVENT_OBJECT_MOVEMENT_H

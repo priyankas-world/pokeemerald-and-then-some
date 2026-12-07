@@ -79,6 +79,10 @@ void ResetSpinTimer(void);
 bool32 CanTriggerSpinEvolution();
 void ReloadPlayerClothesSprite(void);
 void SetPlayerAvatarHairSkinPalette(void);
-u16 GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(enum Gender gender, enum GameVersion version);
+u16 GetLinkPlayerAvatarClothesGraphicsId(u16 gfxId);
+u16 GetFRLGLinkPlayerGraphicsIdsByGender(enum Gender gender);
+u16 GetFRLGLinkPlayerClothesGraphicsIdsByGender(enum Gender gender);
+u16 GetLinkPlayerGraphicsIdsByGender(enum Gender gender);
+u16 GetLinkPlayerClothesGraphicsIdsByGender(enum Gender gender);
 
 #endif // GUARD_FIELD_PLAYER_AVATAR_H

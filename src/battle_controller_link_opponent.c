@@ -279,6 +279,7 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
     enum TrainerPicID trainerPicId;
     enum BattlerPosition position = GetBattlerPosition(battler);
     s32 linkBattlerId;
+    struct LinkPlayer linkPlayer;
 
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
@@ -297,25 +298,26 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
-            if ((gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_FIRE_RED
-            || (gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_LEAF_GREEN)
+            linkPlayer = gLinkPlayers[GetBattlerMultiplayerId(battler)];
+            if ((linkPlayer.version & 0xFF) == VERSION_FIRE_RED
+            || (linkPlayer.version & 0xFF) == VERSION_LEAF_GREEN)
             {
-                if (gLinkPlayers[GetBattlerMultiplayerId(battler)].gender != MALE)
+                if (linkPlayer.gender != MALE)
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_LEAF];
                 else
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RED];
             }
-            else if ((gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_RUBY
-                     || (gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_SAPPHIRE)
+            else if ((linkPlayer.version & 0xFF) == VERSION_RUBY
+                     || (linkPlayer.version & 0xFF) == VERSION_SAPPHIRE)
             {
-                if (gLinkPlayers[GetBattlerMultiplayerId(battler)].gender != MALE)
+                if (linkPlayer.gender != MALE)
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_MAY];
                 else
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_BRENDAN];
             }
             else
             {
-                trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetBattlerMultiplayerId(battler)].gender);
+                trainerPicId = GetFrontTrainerPicIdByGenderAndVersion(linkPlayer.gender, linkPlayer.version);
             }
         }
     }
@@ -323,29 +325,30 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
     {
         xPos = 176;
         linkBattlerId = GetMultiplayerId() ^ BIT_SIDE;
+        linkPlayer = gLinkPlayers[linkBattlerId];
         if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_UNION_ROOM)
         {
             trainerPicId = GetUnionRoomTrainerPic();
         }
-        else if ((gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_FIRE_RED
-                 || (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_LEAF_GREEN)
+        else if ((linkPlayer.version & 0xFF) == VERSION_FIRE_RED
+                 || (linkPlayer.version & 0xFF) == VERSION_LEAF_GREEN)
         {
-            if (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender != MALE)
+            if (linkPlayer.gender != MALE)
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_LEAF];
             else
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RED];
         }
-        else if ((gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_RUBY
-                 || (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_SAPPHIRE)
+        else if ((linkPlayer.version & 0xFF) == VERSION_RUBY
+                 || (linkPlayer.version & 0xFF) == VERSION_SAPPHIRE)
         {
-            if (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender != MALE)
+            if (linkPlayer.gender != MALE)
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_MAY];
             else
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_BRENDAN];
         }
         else
         {
-            trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender);
+            trainerPicId = GetFrontTrainerPicIdByGenderAndVersion(linkPlayer.gender, linkPlayer.version);
         }
     }
 

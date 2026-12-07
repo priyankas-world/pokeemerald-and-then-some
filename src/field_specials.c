@@ -174,7 +174,7 @@ static enum Species SampleResortGorgeousMon(void);
 static u16 SampleResortGorgeousReward(void);
 static void Task_ShakeScreen(u8 taskId);
 static void Task_EndScreenShake(u8 taskId);
-static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId);
+static void LoadLinkPartnerClothesSprite(u16 gfxId, u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId);
 static void SpriteCB_MirrorLinkPlayer(struct Sprite *sprite);
 
 static const u8 sText_BigGuy[] = _("Big guy");
@@ -576,7 +576,7 @@ void SpawnLinkPartnerObjectEvent(void)
     };
     u8 myLinkPlayerNumber;
     enum Direction playerFacingDirection;
-    u16 linkSpriteId;
+    u16 linkPlayerGfxId;
     u8 i;
 
     myLinkPlayerNumber = GetMultiplayerId();
@@ -615,34 +615,34 @@ void SpawnLinkPartnerObjectEvent(void)
             case VERSION_RUBY:
             case VERSION_SAPPHIRE:
                 if (gLinkPlayers[i].gender == 0)
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_RS_BRENDAN;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_RS_BRENDAN;
                 else
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_RS_MAY;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_RS_MAY;
                 break;
             case VERSION_EMERALD:
                 if (gLinkPlayers[i].gender == 0)
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_BRENDAN;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_BRENDAN;
                 else
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_MAY;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_MAY;
                 break;
             case VERSION_FIRE_RED:
             case VERSION_LEAF_GREEN:
                 if (gLinkPlayers[i].gender == 0)
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_RED;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_RED;
                 else
-                    linkSpriteId = OBJ_EVENT_GFX_LINK_LEAF;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_LINK_LEAF;
                 break;
             default:
                 if (gLinkPlayers[i].gender == 0)
-                    linkSpriteId = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
                 else
-                    linkSpriteId = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
+                    linkPlayerGfxId = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
                 break;
             }
-            u8 objEventId = SpawnSpecialObjectEventParameterized(linkSpriteId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
-            LoadLinkPartnerObjectEventSpritePalette(linkSpriteId, LOCALID_BERRY_BLENDER_PLAYER_END - i, i);
+            u8 objEventId = SpawnSpecialObjectEventParameterized(linkPlayerGfxId, movementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
+            LoadLinkPartnerObjectEventSpritePalette(linkPlayerGfxId, LOCALID_BERRY_BLENDER_PLAYER_END - i, i);
             if (version == VERSION_EMERALD || version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN)
-                LoadLinkPartnerClothesSprite(i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j], objEventId);
+                LoadLinkPartnerClothesSprite(linkPlayerGfxId, i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, movementTypes[j], objEventId);
 
             j++;
             if (j == MAX_LINK_PLAYERS)
@@ -651,15 +651,13 @@ void SpawnLinkPartnerObjectEvent(void)
     }
 }
 
-static void LoadLinkPartnerClothesSprite(u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId)
+static void LoadLinkPartnerClothesSprite(u16 gfxId, u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId)
 {
     const u16 *palette;
-    enum GameVersion version = (u8)gLinkPlayers[linkPlayerNumber].version;
-    enum Gender gender = (u8) gLinkPlayers[linkPlayerNumber].gender;
     u8 outfit = gLinkPlayers[linkPlayerNumber].outfit;
-    u16 playerClothesGfxId = GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(gender, version);
+    u16 playerClothesGfxId = GetLinkPlayerAvatarClothesGraphicsId(gfxId);
     u8 playerClothesSpriteId = CreateObjectGraphicsSprite(playerClothesGfxId, SpriteCB_MirrorLinkPlayer, x, y, 0);
-    palette = GetClothesPaletteByGenderAndVersion(gender, version, outfit);
+    palette = GetClothesPaletteByClothesGfxId(outfit, playerClothesGfxId);
     u8 adjustedPaletteNum = linkPlayerNumber + 6 + MAX_LINK_PLAYERS;
     LoadPalette(palette, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
     gSprites[playerClothesSpriteId].oam.paletteNum = adjustedPaletteNum;
@@ -701,7 +699,9 @@ static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEven
         graphicsId == OBJ_EVENT_GFX_LINK_BRENDAN ||
         graphicsId == OBJ_EVENT_GFX_LINK_MAY ||
         graphicsId == OBJ_EVENT_GFX_LINK_RED ||
-        graphicsId == OBJ_EVENT_GFX_LINK_LEAF
+        graphicsId == OBJ_EVENT_GFX_LINK_LEAF ||
+        graphicsId == OBJ_EVENT_GFX_RED ||
+        graphicsId == OBJ_EVENT_GFX_LEAF
     )
     {
         u8 obj = GetObjectEventIdByLocalIdAndMap(localEventId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
@@ -728,6 +728,12 @@ static void LoadLinkPartnerObjectEventSpritePalette(u16 graphicsId, u8 localEven
                 break;
             case OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
                 LoadPalette(gObjectEventPal_May_Rival, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+                break;
+            case OBJ_EVENT_GFX_RED:
+                LoadPalette(gObjectEventPal_RedLeaf, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
+                break;
+            case OBJ_EVENT_GFX_LEAF:
+                LoadPalette(gObjectEventPal_RedLeaf, OBJ_PLTT_ID(adjustedPaletteNum), PLTT_SIZE_4BPP);
                 break;
             case OBJ_EVENT_GFX_LINK_BRENDAN:
             case OBJ_EVENT_GFX_LINK_MAY:

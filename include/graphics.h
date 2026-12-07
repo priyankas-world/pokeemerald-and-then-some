@@ -3388,6 +3388,7 @@ extern const u16 gObjectEventPal_Brendan_Rival[];
 extern const u16 gObjectEventPal_May_Rival[];
 extern const u16 gObjectEventPal_RubySapphireBrendan[];
 extern const u16 gObjectEventPal_RubySapphireMay[];
+extern const u16 gObjectEventPal_RedLeaf[];
 
 // Mail
 extern const u16 gMailPalette_Orange[];

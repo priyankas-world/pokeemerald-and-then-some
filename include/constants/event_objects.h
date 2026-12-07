@@ -627,6 +627,16 @@ enum
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
+#define OBJ_EVENT_PAL_TAG_LINK_1                  0x1134
+#define OBJ_EVENT_PAL_TAG_LINK_2                  0x1135
+#define OBJ_EVENT_PAL_TAG_LINK_3                  0x1136
+#define OBJ_EVENT_PAL_TAG_LINK_4                  0x1137
+#define OBJ_EVENT_PAL_TAG_LINK_5                  0x1138
+#define OBJ_EVENT_PAL_TAG_LINK_1_CLOTHES          0x1139
+#define OBJ_EVENT_PAL_TAG_LINK_2_CLOTHES          0x113A
+#define OBJ_EVENT_PAL_TAG_LINK_3_CLOTHES          0x113B
+#define OBJ_EVENT_PAL_TAG_LINK_4_CLOTHES          0x113C
+#define OBJ_EVENT_PAL_TAG_LINK_5_CLOTHES          0x113D
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

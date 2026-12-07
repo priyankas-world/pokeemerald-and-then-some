@@ -5826,6 +5826,19 @@ enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
         return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_RED : FACILITY_CLASS_BRENDAN);
 }
 
+enum TrainerPicID GetFrontTrainerPicIdByGenderAndVersion(enum Gender playerGender, enum GameVersion version)
+{
+    switch (version)
+    {
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return FacilityClassToPicIndex((playerGender == MALE) ? FACILITY_CLASS_RED : FACILITY_CLASS_LEAF);
+    case VERSION_EMERALD:
+    default:
+        return FacilityClassToPicIndex((playerGender == MALE)  ? FACILITY_CLASS_BRENDAN : FACILITY_CLASS_MAY);
+    }
+}
+
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality)
 {
     u8 getFlagCaseId = (caseId == FLAG_SET_SEEN) ? FLAG_GET_SEEN : FLAG_GET_CAUGHT;

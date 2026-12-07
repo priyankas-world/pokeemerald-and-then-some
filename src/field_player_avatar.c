@@ -317,6 +317,12 @@ static const u16 sLinkAvatarGfxIds[GENDER_COUNT][2] =
     [FEMALE] = {OBJ_EVENT_GFX_LINK_MAY,     OBJ_EVENT_GFX_LINK_MAY_CLOTHES}
 };
 
+static const u16 sFRLGLinkAvatarGfxIds[GENDER_COUNT][2] =
+{
+    [MALE]   = {OBJ_EVENT_GFX_LINK_RED,   OBJ_EVENT_GFX_LINK_RED_CLOTHES},
+    [FEMALE] = {OBJ_EVENT_GFX_LINK_LEAF,  OBJ_EVENT_GFX_LINK_LEAF_CLOTHES}
+};
+
 static const struct PACKED
 {
     u16 graphicsId;
@@ -1705,6 +1711,26 @@ u16 GetFRLGAvatarClothesGraphicsIdByGender(enum Gender gender)
     return sFRLGAvatarGfxIds[gender][1];
 }
 
+u16 GetFRLGLinkPlayerGraphicsIdsByGender(enum Gender gender)
+{
+    return sFRLGLinkAvatarGfxIds[gender][0];
+}
+
+u16 GetFRLGLinkPlayerClothesGraphicsIdsByGender(enum Gender gender)
+{
+    return sFRLGLinkAvatarGfxIds[gender][1];
+}
+
+u16 GetLinkPlayerGraphicsIdsByGender(enum Gender gender)
+{
+    return sLinkAvatarGfxIds[gender][0];
+}
+
+u16 GetLinkPlayerClothesGraphicsIdsByGender(enum Gender gender)
+{
+    return sLinkAvatarGfxIds[gender][1];
+}
+
 u16 GetRSAvatarGraphicsIdByGender(enum Gender gender)
 {
     return sRSAvatarGfxIds[gender];
@@ -1720,16 +1746,20 @@ u16 GetPlayerAvatarClothesGraphicsIdByStateId(u8 state)
     return GetPlayerAvatarClothesGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender);
 }
 
-u16 GetLinkPlayerAvatarClothesGraphicsIdByGenderAndVersion(enum Gender gender, enum GameVersion version)
+u16 GetLinkPlayerAvatarClothesGraphicsId(u16 gfxId)
 {
-    switch (version)
+    switch (gfxId)
     {
-    case VERSION_FIRE_RED:
-    case VERSION_LEAF_GREEN:
-        return (gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL_CLOTHES : OBJ_EVENT_GFX_GREEN_NORMAL_CLOTHES;
-    case VERSION_EMERALD:
+    case OBJ_EVENT_GFX_LINK_BRENDAN:
+        return OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES;
+    case OBJ_EVENT_GFX_LINK_MAY:
+        return OBJ_EVENT_GFX_LINK_MAY_CLOTHES;
+    case OBJ_EVENT_GFX_LINK_RED:
+        return OBJ_EVENT_GFX_LINK_RED_CLOTHES;
+    case OBJ_EVENT_GFX_LINK_LEAF:
+        return OBJ_EVENT_GFX_LINK_LEAF_CLOTHES;
     default:
-        return (gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL_CLOTHES : OBJ_EVENT_GFX_MAY_NORMAL_CLOTHES;
+        return OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES;
     }
 }
 

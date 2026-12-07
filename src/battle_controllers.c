@@ -2470,6 +2470,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
         if (isLinkPlayer)
         {
+            u16 clothesTag = GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId);
             u8 outfit = gLinkPlayers[linkBattlerId].outfit;
             DecompressLinkTrainerClothesFrontPic(trainerPicId, battler, outfit, linkBattlerId);
             SetMultiuseSpriteTemplateToLinkTrainerClothesFront(trainerPicId, GetBattlerPosition(battler), linkBattlerId);
@@ -2479,7 +2480,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
                                                    yPos,
                                                    subpriority);
 
-            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId));
+            gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(clothesTag);
             gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
             gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].sSpeedX = 2;
             gSprites[gBattleStruct->trainerClothesSpriteIds[battler]].oam.affineParam = trainerPicId;

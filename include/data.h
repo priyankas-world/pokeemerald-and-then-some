@@ -495,10 +495,8 @@ static inline const u16 *GetPlayerCharacterClothesFrontPicPalette(enum TrainerPi
     switch (trainerPic)
     {
         case TRAINER_PIC_BRENDAN:
-        case TRAINER_PIC_RS_BRENDAN:
             return sPlayerTrainerPicOutfitPalettes[MALE][outfit];
         case TRAINER_PIC_MAY:
-        case TRAINER_PIC_RS_MAY:
             return sPlayerTrainerPicOutfitPalettes[FEMALE][outfit];
         case TRAINER_PIC_RED:
             return sPlayerFrlgFrontPicOutfitPalettes[MALE][outfit];
@@ -514,10 +512,8 @@ static const u16 *GetPlayerCharacterBackPicPalette(enum TrainerPicID trainerPic,
     switch (trainerPic)
     {
         case TRAINER_PIC_BRENDAN:
-        case TRAINER_PIC_RS_BRENDAN:
             return sBrendanTrainerPicSkinHairPalettes[skinTone][hairColor];
         case TRAINER_PIC_MAY:
-        case TRAINER_PIC_RS_MAY:
             return sMayTrainerPicSkinHairPalettes[skinTone][hairColor];
         case TRAINER_PIC_RED:
             return sPlayerFrlgBackPicSkinHairPalettes[skinTone][hairColor];
@@ -533,10 +529,8 @@ static inline const u16 *GetPlayerCharacterClothesBackPicPalette(enum TrainerPic
     switch (trainerPic)
     {
         case TRAINER_PIC_BRENDAN:
-        case TRAINER_PIC_RS_BRENDAN:
             return sPlayerTrainerPicOutfitPalettes[MALE][outfit];
         case TRAINER_PIC_MAY:
-        case TRAINER_PIC_RS_MAY:
             return sPlayerTrainerPicOutfitPalettes[FEMALE][outfit];
         case TRAINER_PIC_RED:
             return sPlayerFrlgBackPicOutfitPalettes[MALE][outfit];

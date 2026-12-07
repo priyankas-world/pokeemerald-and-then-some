@@ -15,23 +15,23 @@ static inline u16 GetTrainerPicTag(enum TrainerPicID trainerPicId, bool32 isFron
 
 static inline u16 GetPlayerClothesPicTag(enum TrainerPicID trainerPicId, bool32 isFrontPic)
 {
-    return isFrontPic ? TRAINER_PIC_COUNT * 2 + trainerPicId : TRAINER_PIC_COUNT * 2 + NUM_PLAYER_CHARACTERS + trainerPicId;
+    return isFrontPic ? TRAINER_PIC_COUNT * 2 : TRAINER_PIC_COUNT * 2 + 1;
 }
 
+// any two link trainers may have the same trainer pic IDs but different color palettes, so all link players'
+// pic tags are defined like so:
 static inline u16 GetLinkTrainerPicTag(enum TrainerPicID trainerPicId, bool32 isFrontPic, s32 linkBattlerId)
 {
     assertf(linkBattlerId >= 0 && linkBattlerId < MAX_LINK_PLAYERS, "invalid link player id %d", linkBattlerId);
     s32 offset = linkBattlerId + 1;
-    return isFrontPic ? TRAINER_PIC_COUNT * 2 + (NUM_PLAYER_CHARACTERS * 2) + offset 
-        : TRAINER_PIC_COUNT * 2 + (NUM_PLAYER_CHARACTERS * 3) + offset;
+    return isFrontPic ? TRAINER_PIC_COUNT * 2 + offset : TRAINER_PIC_COUNT * 2 + offset + 1;
 }
 
 static inline u16 GetLinkTrainerClothesPicTag(enum TrainerPicID trainerPicId, bool32 isFrontPic, s32 linkBattlerId)
 {
     assertf(linkBattlerId >= 0 && linkBattlerId < MAX_LINK_PLAYERS, "invalid link player id %d", linkBattlerId);
-    s32 offset = linkBattlerId + 1;
-    return isFrontPic ? TRAINER_PIC_COUNT * 2 + (NUM_PLAYER_CHARACTERS * 4) + offset 
-        : TRAINER_PIC_COUNT * 2 + (NUM_PLAYER_CHARACTERS * 5) + offset;
+    s32 offset = linkBattlerId + MAX_LINK_PLAYERS + 1;
+    return isFrontPic ? TRAINER_PIC_COUNT * 2 + offset : TRAINER_PIC_COUNT * 2 + offset + 1;
 }
 
 #endif // GUARD_TRAINER_H
