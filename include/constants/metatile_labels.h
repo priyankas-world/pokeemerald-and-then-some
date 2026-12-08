@@ -1,6 +1,7 @@
 #ifndef GUARD_METATILE_LABELS_H
 #define GUARD_METATILE_LABELS_H
 
+#if !IS_FRLG
 // gTileset_BattleArena
 #define METATILE_BattleArena_Door  0x21B
 
@@ -73,6 +74,8 @@
 // gTileset_BattlePyramid
 #define METATILE_BattlePyramid_Exit   0x28E
 #define METATILE_BattlePyramid_Floor  0x28D
+
+#endif // !IS_FRLG
 
 // gTileset_BattleTent
 #define METATILE_BattleTent_Door  0x26B
@@ -1078,5 +1081,108 @@
 #define METATILE_RSMossdeepGym_RedArrow_Up           0x20D
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
+
+// FRLG Battle Frontier Metatiles
+// gTileset_BattleDome_Frlg
+#define METATILE_BattleDome_PCOff     0x359
+
+// gTileset_BattleFactory_Frlg
+#define METATILE_BattleFactory_PCOff  0x2B2
+
+// gTileset_BattleFrontierInside FRLG
+#define METATILE_BattleFrontierInside_PCOff  0x004
+#define METATILE_BattleFrontierInside_PCOn   0x005
+#define METATILE_BattleFrontierInside_TVOff  0x002
+#define METATILE_BattleFrontierInside_TVOn   0x003
+
+// gTileset_BattleFrontierOutside FRLG
+#define METATILE_BattleFrontierOutside_Door1            0x0D2
+#define METATILE_BattleFrontierOutside_Door2            0x0EE
+#define METATILE_BattleFrontierOutside_Door_PokeCenter  0x037
+#define METATILE_BattleFrontierOutside_Door_PokeMart    0x01C
+
+// gTileset_BattlePalaceBuilding FRLG
+#define METATILE_BattlePalaceBuilding_Door   0x295
+#define METATILE_BattlePalaceBuilding_PCOff  0x29E
+
+// gTileset_BattlePalaceGeneral FRLG
+#define METATILE_BattlePalaceGeneral_Door  0x290
+
+// gTileset_BattlePike_Frlg
+#define METATILE_BattlePike_PCOff  0x303
+
+// gTileset_BattlePyramid_Frlg
+#define METATILE_BattlePyramid_PCOff  0x2A3
+
+#if IS_FRLG
+// gTileset_BattleFrontierBuilding FRLG
+#define METATILE_BattleFrontier_CorridorOpenDoor_Bottom  0x281
+#define METATILE_BattleFrontier_CorridorOpenDoor_Top     0x280
+#define METATILE_BattleFrontier_Door_Elevator            0x294
+#define METATILE_BattleFrontier_Door_MultiCorridor       0x2EF
+#define METATILE_BattleFrontier_Elevator_Bottom0         0x288
+#define METATILE_BattleFrontier_Elevator_Bottom1         0x289
+#define METATILE_BattleFrontier_Elevator_Bottom2         0x28A
+#define METATILE_BattleFrontier_Elevator_Mid0            0x285
+#define METATILE_BattleFrontier_Elevator_Mid1            0x286
+#define METATILE_BattleFrontier_Elevator_Mid2            0x287
+#define METATILE_BattleFrontier_Elevator_Top0            0x282
+#define METATILE_BattleFrontier_Elevator_Top1            0x283
+#define METATILE_BattleFrontier_Elevator_Top2            0x284
+
+// gTileset_BattleArena_Frlg
+#define METATILE_BattleArena_Door  0x291
+
+// gTileset_BattleDome_Frlg
+#define METATILE_BattleDome_Door_Corridor       0x2B9
+#define METATILE_BattleDome_Door_Lobby          0x286
+#define METATILE_BattleDome_Door_PreBattleRoom  0x287
+
+// gTileset_BattleFrontierOutsideEast_Frlg
+#define METATILE_BattleFrontierOutsideEast_Door_BattleArena  0x320
+#define METATILE_BattleFrontierOutsideEast_Door_BattleTower  0x3A4
+#define METATILE_BattleFrontierOutsideEast_Door_Sliding      0x297
+
+// gTileset_BattleFrontierOutsideWest_Frlg
+#define METATILE_BattleFrontierOutsideWest_Door_BattleDome     0x304
+#define METATILE_BattleFrontierOutsideWest_Door_BattleFactory  0x2E4
+#define METATILE_BattleFrontierOutsideWest_Door_Sliding        0x297
+
+// gTileset_BattlePike_Frlg
+#define METATILE_BattlePike_CurtainFrames_Start   0x280
+#define METATILE_BattlePike_Curtain_Stage0_Tile0  0x284
+#define METATILE_BattlePike_Curtain_Stage0_Tile1  0x286
+#define METATILE_BattlePike_Curtain_Stage0_Tile2  0x287
+#define METATILE_BattlePike_Curtain_Stage0_Tile3  0x288
+#define METATILE_BattlePike_Curtain_Stage0_Tile4  0x289
+#define METATILE_BattlePike_Curtain_Stage0_Tile5  0x28A
+#define METATILE_BattlePike_Curtain_Stage0_Tile6  0x28B
+#define METATILE_BattlePike_Curtain_Stage1_Tile0  0x290
+#define METATILE_BattlePike_Curtain_Stage1_Tile1  0x292
+#define METATILE_BattlePike_Curtain_Stage1_Tile2  0x293
+#define METATILE_BattlePike_Curtain_Stage1_Tile3  0x294
+#define METATILE_BattlePike_Curtain_Stage1_Tile4  0x295
+#define METATILE_BattlePike_Curtain_Stage1_Tile5  0x296
+#define METATILE_BattlePike_Curtain_Stage1_Tile6  0x297
+#define METATILE_BattlePike_Curtain_Stage2_Tile0  0x29C
+#define METATILE_BattlePike_Curtain_Stage2_Tile1  0x29E
+#define METATILE_BattlePike_Curtain_Stage2_Tile2  0x29F
+#define METATILE_BattlePike_Curtain_Stage2_Tile3  0x2A0
+#define METATILE_BattlePike_Curtain_Stage2_Tile4  0x2A1
+#define METATILE_BattlePike_Curtain_Stage2_Tile5  0x2A2
+#define METATILE_BattlePike_Curtain_Stage2_Tile6  0x2A3
+#define METATILE_BattlePike_Curtain_Stage3_Tile0  0x2A8
+#define METATILE_BattlePike_Curtain_Stage3_Tile1  0x2AA
+#define METATILE_BattlePike_Curtain_Stage3_Tile2  0x2AB
+#define METATILE_BattlePike_Curtain_Stage3_Tile3  0x2AC
+#define METATILE_BattlePike_Curtain_Stage3_Tile4  0x2AD
+#define METATILE_BattlePike_Curtain_Stage3_Tile5  0x2AE
+#define METATILE_BattlePike_Curtain_Stage3_Tile6  0x2AF
+
+// gTileset_BattlePyramid_Frlg
+#define METATILE_BattlePyramid_Exit   0x2E8
+#define METATILE_BattlePyramid_Floor  0x2E7
+
+#endif // IS_FRLG
 
 #endif // GUARD_METATILE_LABELS_H

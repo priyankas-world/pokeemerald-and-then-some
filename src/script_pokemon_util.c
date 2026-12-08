@@ -48,11 +48,6 @@ void HealPlayerParty(void)
         FlagSet(B_FLAG_TERA_ORB_CHARGED);
 }
 
-bool8 CheckIsFrlg(void)
-{
-    return IS_FRLG;
-}
-
 static void HealPlayerBoxes(void)
 {
     int boxId, boxPosition;

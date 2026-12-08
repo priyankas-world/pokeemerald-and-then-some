@@ -1648,8 +1648,10 @@ static void InitFrontierMapSprites(void)
     {
         s8 mapNum = gSaveBlock1Ptr->location.mapNum;
 
-        if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_WEST)
-            || (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST) && (x = 55)))
+        if ((mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_WEST) 
+            || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_WEST_FRLG))
+            || ((mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST)
+                || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST_FRLG)) && (x = 55)))
         {
             x += gSaveBlock1Ptr->pos.x;
             y = gSaveBlock1Ptr->pos.y;
@@ -1670,7 +1672,8 @@ static void InitFrontierMapSprites(void)
             else
             {
                 // Handle Artisan Cave.
-                if (gSaveBlock1Ptr->escapeWarp.mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST))
+                if (gSaveBlock1Ptr->escapeWarp.mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST)
+                    || gSaveBlock1Ptr->escapeWarp.mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_OUTSIDE_EAST_FRLG))
                     x = gSaveBlock1Ptr->escapeWarp.x + 55;
                 else
                     x = gSaveBlock1Ptr->escapeWarp.x;

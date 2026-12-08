@@ -33,9 +33,15 @@ EventScript_BufferItemsPocket::
 
 EventScript_BufferKeyItemsPocket::
 	bufferstdstring STR_VAR_3, STDSTRING_KEYITEMS
-	special CheckIsFrlg
-	call_if_eq VAR_RESULT, FALSE, EventScript_PlayFanfareObtainedItem
+#ifdef FIRERED
 	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedKeyItem
+#else
+#ifdef LEAFGREEN
+	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedKeyItem
+#else
+	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
+#endif
+#endif
 	return
 
 EventScript_BufferPokeballsPocket::

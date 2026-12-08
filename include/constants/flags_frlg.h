@@ -148,24 +148,26 @@
 #define FLAG_HIDE_MISC_KANTO_ROCKETS                       0x0AD
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0x0AE
 
+// Frontier flags
+#define FLAG_HIDE_BATTLE_FRONTIER_SUDOWOODO                 0x0AF
+#define FLAG_DEFEATED_SUDOWOODO                             0x0B0
+#define FLAG_SYS_CTRL_OBJ_DELETE                            0x0B1
+#define FLAG_HIDE_BATTLE_TOWER_REPORTER                     0x0B2
+#define FLAG_HIDE_APPRENTICE                                0x0B3
+#define FLAG_HIDE_BATTLE_TOWER_OPPONENT                     0x0B4
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1       0x0B5
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2       0x0B6
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3       0x0B7
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_4       0x0B8
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_5       0x0B9
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_6       0x0BA
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_ALT_1   0x0BB
+#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_ALT_2   0x0BC
+#define FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT      0x0BD
+#define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE                   0x0BE
+#define FLAG_BATTLE_FRONTIER_UNLOCKED                       0x0BF
+
 // Unused?
-#define FLAG_0x0AF               0x0AF
-#define FLAG_0x0B0               0x0B0
-#define FLAG_0x0B1               0x0B1
-#define FLAG_0x0B2               0x0B2
-#define FLAG_0x0B3               0x0B3
-#define FLAG_0x0B4               0x0B4
-#define FLAG_0x0B5               0x0B5
-#define FLAG_0x0B6               0x0B6
-#define FLAG_0x0B7               0x0B7
-#define FLAG_0x0B8               0x0B8
-#define FLAG_0x0B9               0x0B9
-#define FLAG_0x0BA               0x0BA
-#define FLAG_0x0BB               0x0BB
-#define FLAG_0x0BC               0x0BC
-#define FLAG_0x0BD               0x0BD
-#define FLAG_0x0BE               0x0BE
-#define FLAG_0x0BF               0x0BF
 #define FLAG_0x0C0               0x0C0
 #define FLAG_0x0C1               0x0C1
 #define FLAG_0x0C2               0x0C2
@@ -487,10 +489,10 @@
 #define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY       0x1FC
 #define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE_LUCKY_PUNCH 0x1FD
 #define FLAG_HIDE_SILPH_CO_4F_TM41                              0x1FE
+#define FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS                        0x1FF
+#define FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP                        0x200
 
 // Unused?
-#define FLAG_0x1FF               0x1FF
-#define FLAG_0x200               0x200
 #define FLAG_0x201               0x201
 #define FLAG_0x202               0x202
 #define FLAG_0x203               0x203
@@ -1186,10 +1188,12 @@
 #define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  (FLAG_HIDDEN_ITEMS_START + 188)
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     (FLAG_HIDDEN_ITEMS_START + 189)
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC                             (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM                          (FLAG_HIDDEN_ITEMS_START + 192)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN                          (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON                             (FLAG_HIDDEN_ITEMS_START + 192)
 
 // Unused hidden item flags
-#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
 #define FLAG_UNUSED_0x4A9               0x4A9 // Unused Flag
 #define FLAG_UNUSED_0x4AA               0x4AA // Unused Flag
 #define FLAG_UNUSED_0x4AB               0x4AB // Unused Flag
@@ -1297,7 +1301,6 @@
 #define FLAG_SYS_ENC_DOWN_ITEM                                      (SYS_FLAGS + 0x4)
 #define FLAG_SYS_USE_STRENGTH                                       (SYS_FLAGS + 0x5)
 #define FLAG_SYS_USE_FLASH                                          (SYS_FLAGS + 0x6)
-#define FLAG_SYS_CTRL_OBJ_DELETE                                    (SYS_FLAGS + 0x7)
 #define FLAG_SYS_QL_DEPARTED                                        (SYS_FLAGS + 0x8)
 #define FLAG_0x809                                                  (SYS_FLAGS + 0x9)
 #define FLAG_0x80A                                                  (SYS_FLAGS + 0xA)
@@ -1543,8 +1546,6 @@
 #define FLAG_ADVENTURE_STARTED               0 // RECEIVED Pokédex.
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0 // Set when Team Magma is defeated at Mossdeep's Space Center.
 #define FLAG_MET_HIDDEN_POWER_GIVER          0
-
-#define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0
 #define FLAG_RECEIVED_TM_BRICK_BREAK         0
@@ -1868,7 +1869,6 @@
 #define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0
 #define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0
 #define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0
-#define FLAG_DEFEATED_SUDOWOODO              0
 #define FLAG_DEFEATED_MEW                    0
 #define FLAG_DEFEATED_LATIAS_OR_LATIOS       0
 #define FLAG_CAUGHT_LATIAS_OR_LATIOS         0
@@ -1995,10 +1995,6 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET                    0
 #define FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP                     0
 #define FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE                0
-#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM            0
-#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC               0
-#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN            0
-#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON               0
 #define FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_FULL_RESTORE 0
 #define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY   0
 #define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC         0
@@ -2010,14 +2006,7 @@
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0
-#define FLAG_HIDE_APPRENTICE                                        0
 #define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3               0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_4               0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_5               0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_6               0
 #define FLAG_HIDE_SAFARI_ZONE_SOUTH_CONSTRUCTION_WORKERS            0
 #define FLAG_HIDE_MEW                                               0
 #define FLAG_HIDE_ROUTE_104_RIVAL                                   0
@@ -2134,13 +2123,11 @@
 #define FLAG_HIDE_GRANITE_CAVE_STEVEN                               0
 #define FLAG_HIDE_ROUTE_128_STEVEN                                  0
 #define FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY                       0
-#define FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT              0
 #define FLAG_HIDE_ROUTE_110_BIRCH                                   0
 #define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA     0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1                             0
 #define FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN                      0
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN               0
-#define FLAG_HIDE_BATTLE_FRONTIER_SUDOWOODO                         0
 #define FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY                      0
 #define FLAG_HIDE_RUSTBORO_CITY_SCIENTIST                           0
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_AQUA_GRUNT                  0
@@ -2162,8 +2149,6 @@
 #define FLAG_HIDE_LILYCOVE_HARBOR_SSTIDAL                           0
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA          0
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN              0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_ALT_1           0
-#define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_ALT_2           0
 #define FLAG_HIDE_PETALBURG_GYM_WALLY                               0
 #define FLAG_UNKNOWN_0x363                                          0 // Set, however has no purpose.
 #define FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN                           0
@@ -2186,7 +2171,6 @@
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2     0
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE           0
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN    0
-#define FLAG_HIDE_BATTLE_TOWER_OPPONENT                             0
 #define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL                  0
 #define FLAG_HIDE_ROUTE_119_TEAM_AQUA                               0
 #define FLAG_HIDE_ROUTE_116_MR_BRINEY                               0
@@ -2216,7 +2200,6 @@
 #define FLAG_UNKNOWN_0x393                                          0 // Set, however has no purpose.
 #define FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE                             0
 #define FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA                          0
-#define FLAG_HIDE_BATTLE_TOWER_REPORTER                             0
 #define FLAG_HIDE_ROUTE_110_RIVAL                                   0
 #define FLAG_HIDE_CHAMPIONS_ROOM_RIVAL                              0
 #define FLAG_HIDE_CHAMPIONS_ROOM_BIRCH                              0
@@ -2462,8 +2445,6 @@
 #define FLAG_ITEM_ROUTE_134_STAR_PIECE                              0
 #define FLAG_ITEM_ROUTE_114_ENERGY_POWDER                           0
 #define FLAG_ITEM_ROUTE_115_PP_UP                                   0
-#define FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP                            0
-#define FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS                            0
 #define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR                    0
 #define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_FULL_RESTORE                  0
 #define FLAG_ITEM_MAGMA_HIDEOUT_3F_1R_NUGGET                        0
