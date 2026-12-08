@@ -809,6 +809,7 @@
 #define TRAINER_ANGELO                      802
 #define TRAINER_DARIUS                      803
 #define TRAINER_STEVEN                      804
+#if !IS_FRLG
 #define TRAINER_ANABEL                      805
 #define TRAINER_TUCKER                      806
 #define TRAINER_SPENSER                     807
@@ -816,6 +817,7 @@
 #define TRAINER_NOLAND                      809
 #define TRAINER_LUCY                        810
 #define TRAINER_BRANDON                     811
+#endif
 #define TRAINER_ANDRES_2                    812
 #define TRAINER_ANDRES_3                    813
 #define TRAINER_ANDRES_4                    814
