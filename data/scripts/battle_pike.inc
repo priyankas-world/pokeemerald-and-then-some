@@ -53,7 +53,15 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_InitRoomObjects::
 	goto_if_eq VAR_RESULT, PIKE_ROOM_HARD_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom
 	goto_if_eq VAR_RESULT, PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom
 	goto_if_eq VAR_RESULT, PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeRoomNormal_EventScript_InitBrainRoomObjects
+#ifdef FIRERED
+	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG
+#else
+#ifdef LEAFGREEN
+	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG
+#else
 	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL
+#endif
+#endif
 	setvar VAR_TEMP_4, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	end
@@ -66,22 +74,54 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom::
 BattleFrontier_BattlePikeRoomNormal_EventScript_InitBrainRoomObjects::
 	setvar VAR_TEMP_4, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH
+#ifdef FIRERED
+	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG  @ Pike Queen hidden initially
+#else
+#ifdef LEAFGREEN
+	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG  @ Pike Queen hidden initially
+#else
 	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL  @ Pike Queen hidden initially
+#endif
+#endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_LEFT
+#ifdef FIRERED
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
+#ifdef LEAFGREEN
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
+#endif
+#endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_CENTER
+#ifdef FIRERED
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
+#ifdef LEAFGREEN
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
+#endif
+#endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_RightRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_RIGHT
+#ifdef FIRERED
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
+#ifdef LEAFGREEN
+	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
+#else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
+#endif
+#endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp::
@@ -106,6 +146,28 @@ BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp::
 	case PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpNPCRoom
 	end
 
+BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp::
+	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	pike_get PIKE_DATA_WIN_STREAK
+	addvar VAR_RESULT, 1
+	pike_set PIKE_DATA_WIN_STREAK, VAR_RESULT
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	pike_setnextroom
+	pike_getroomtype
+	switch VAR_RESULT
+	case PIKE_ROOM_SINGLE_BATTLE, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_HEAL_FULL, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_NPC, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_STATUS, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_HEAL_PART, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_WILD_MONS, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpWildMonRoom
+	case PIKE_ROOM_HARD_BATTLE, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	case PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom
+	end
+
 BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpNPCRoom::
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoom_Movement_HidePlayer
 	waitmovement 0
@@ -119,6 +181,22 @@ BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpWildMonRoom::
 	waitmovement 0
 	call BattleFrontier_BattlePike_EventScript_CloseCurtain
 	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS, 4, 19
+	waitstate
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpNPCRoom::
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoom_Movement_HidePlayer
+	waitmovement 0
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG, 4, 7
+	waitstate
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_WarpWildMonRoom::
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoom_Movement_HidePlayer
+	waitmovement 0
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS_FRLG, 4, 19
 	waitstate
 	end
 
@@ -166,6 +244,22 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_Exit::
 	waitstate
 	end
 
+BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_Exit::
+	pike_ispartyfullhealth
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_EventScript_DisableHealing
+	call_if_ne VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_EventScript_EnableHealing
+	pike_get PIKE_DATA_WIN_STREAK
+	addvar VAR_RESULT, 1
+	pike_set PIKE_DATA_WIN_STREAK, VAR_RESULT
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	pike_isfinalroom
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToFinalRoom
+	call_if_eq VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToThreePathRoom
+	waitstate
+	end
+
 BattleFrontier_BattlePikeRoom_EventScript_DisableHealing::
 	pike_nohealing TRUE
 	return
@@ -188,6 +282,20 @@ BattleFrontier_BattlePikeRoom_EventScript_WarpToThreePathRoom::
 	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM, 6, 10
 	return
 
+BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToFinalRoom::
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoom_Movement_HidePlayer
+	waitmovement 0
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL_FRLG, 2, 7
+	return
+
+BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToThreePathRoom::
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoom_Movement_HidePlayer
+	waitmovement 0
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM_FRLG, 6, 10
+	return
+
 BattleFrontier_BattlePikeRoomWildMons_EventScript_Exit::
 	pike_exitwildmonroom
 	pike_ispartyfullhealth
@@ -202,6 +310,23 @@ BattleFrontier_BattlePikeRoomWildMons_EventScript_Exit::
 	pike_isfinalroom
 	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_EventScript_WarpToFinalRoom
 	call_if_eq VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoom_EventScript_WarpToThreePathRoom
+	waitstate
+	end
+
+BattleFrontier_BattlePikeRoomWildMons_Frlg_EventScript_Exit::
+	pike_exitwildmonroom
+	pike_ispartyfullhealth
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_EventScript_DisableHealing
+	call_if_ne VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_EventScript_EnableHealing
+	pike_get PIKE_DATA_WIN_STREAK
+	addvar VAR_RESULT, 1
+	pike_set PIKE_DATA_WIN_STREAK, VAR_RESULT
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	pike_isfinalroom
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToFinalRoom
+	call_if_eq VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoom_Frlg_EventScript_WarpToThreePathRoom
 	waitstate
 	end
 
@@ -222,6 +347,12 @@ BattleFrontier_BattlePikeRoomWildMons_EventScript_NoTurningBack::
 BattleFrontier_BattlePike_EventScript_Retire::
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS CHALLENGE_STATUS_LOST
 	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
+	waitstate
+	end
+
+BattleFrontier_BattlePike_Frlg_EventScript_Retire::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS CHALLENGE_STATUS_LOST
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY_FRLG, 5, 6
 	waitstate
 	end
 

@@ -3075,10 +3075,10 @@ void SetBattleTowerLinkPlayerGfx(void)
     u8 i;
     for (i = 0; i < 2; i++)
     {
-        if (gLinkPlayers[i].gender == MALE)
-            VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_MALE_NORMAL);
+        if (gLinkPlayers[i].version == VERSION_FIRE_RED || gLinkPlayers[i].version == VERSION_LEAF_GREEN)
+            VarSet(VAR_OBJ_GFX_ID_F - i, (gLinkPlayers[i].gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL : OBJ_EVENT_GFX_GREEN_NORMAL);
         else
-            VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_FEMALE_NORMAL);
+            VarSet(VAR_OBJ_GFX_ID_F - i, (gLinkPlayers[i].gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL : OBJ_EVENT_GFX_MAY_NORMAL);
     }
 }
 

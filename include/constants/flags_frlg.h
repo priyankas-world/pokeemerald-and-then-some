@@ -902,7 +902,7 @@
 
 #define DAILY_FLAGS_START                           (FLAG_0x38F + (8 - FLAG_0x38F % 8))
 
-#define FLAG_0x390               0x390
+#define FLAG_DAILY_APPRENTICE_LEAVES     0x390
 #define FLAG_0x391               0x391
 #define FLAG_0x392               0x392
 #define FLAG_0x393               0x393
@@ -1429,27 +1429,26 @@
 #define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                (SYS_FLAGS + 0xC0)
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       (SYS_FLAGS + 0xC1)
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        (SYS_FLAGS + 0xC2)
-
-#define FLAG_0x8C3                                                  (SYS_FLAGS + 0xC3)
-#define FLAG_0x8C4                                                  (SYS_FLAGS + 0xC4)
+#define FLAG_WORLD_MAP_BATTLE_FRONTIER                              (SYS_FLAGS + 0xC3)
+#define FLAG_WORLD_ARTISAN_CAVE                                     (SYS_FLAGS + 0xC4)
 #define FLAG_0x8C5                                                  (SYS_FLAGS + 0xC5)
 #define FLAG_0x8C6                                                  (SYS_FLAGS + 0xC6)
 #define FLAG_0x8C7                                                  (SYS_FLAGS + 0xC7)
-#define FLAG_0x8C8                                                  (SYS_FLAGS + 0xC8)
-#define FLAG_0x8C9                                                  (SYS_FLAGS + 0xC9)
-#define FLAG_0x8CA                                                  (SYS_FLAGS + 0xCA)
-#define FLAG_0x8CB                                                  (SYS_FLAGS + 0xCB)
-#define FLAG_0x8CC                                                  (SYS_FLAGS + 0xCC)
-#define FLAG_0x8CD                                                  (SYS_FLAGS + 0xCD)
-#define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
-#define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
-#define FLAG_0x8D0                                                  (SYS_FLAGS + 0xD0)
-#define FLAG_0x8D1                                                  (SYS_FLAGS + 0xD1)
-#define FLAG_0x8D2                                                  (SYS_FLAGS + 0xD2)
-#define FLAG_0x8D3                                                  (SYS_FLAGS + 0xD3)
-#define FLAG_0x8D4                                                  (SYS_FLAGS + 0xD4)
-#define FLAG_0x8D5                                                  (SYS_FLAGS + 0xD5)
-#define FLAG_0x8D6                                                  (SYS_FLAGS + 0xD6)
+#define FLAG_SYS_TOWER_SILVER                                       (SYS_FLAGS + 0xC8)
+#define FLAG_SYS_TOWER_GOLD                                         (SYS_FLAGS + 0xC9)
+#define FLAG_SYS_DOME_SILVER                                        (SYS_FLAGS + 0xCA)
+#define FLAG_SYS_DOME_GOLD                                          (SYS_FLAGS + 0xCB)
+#define FLAG_SYS_PALACE_SILVER                                      (SYS_FLAGS + 0xCC)
+#define FLAG_SYS_PALACE_GOLD                                        (SYS_FLAGS + 0xCD)
+#define FLAG_SYS_ARENA_SILVER                                       (SYS_FLAGS + 0xCE)
+#define FLAG_SYS_ARENA_GOLD                                         (SYS_FLAGS + 0xCF)
+#define FLAG_SYS_FACTORY_SILVER                                     (SYS_FLAGS + 0xD0)
+#define FLAG_SYS_FACTORY_GOLD                                       (SYS_FLAGS + 0xD1)
+#define FLAG_SYS_PIKE_SILVER                                        (SYS_FLAGS + 0xD2)
+#define FLAG_SYS_PIKE_GOLD                                          (SYS_FLAGS + 0xD3)
+#define FLAG_SYS_PYRAMID_SILVER                                     (SYS_FLAGS + 0xD4)
+#define FLAG_SYS_PYRAMID_GOLD                                       (SYS_FLAGS + 0xD5)
+#define FLAG_SYS_FRONTIER_PASS                                      (SYS_FLAGS + 0xD6)
 #define FLAG_0x8D7                                                  (SYS_FLAGS + 0xD7)
 #define FLAG_0x8D8                                                  (SYS_FLAGS + 0xD8)
 #define FLAG_0x8D9                                                  (SYS_FLAGS + 0xD9)
@@ -2542,21 +2541,6 @@
 #define FLAG_LANDMARK_SKY_PILLAR                    0
 #define FLAG_SYS_SHOAL_ITEM                         0
 #define FLAG_LANDMARK_BERRY_MASTERS_HOUSE           0
-#define FLAG_SYS_TOWER_SILVER                       0
-#define FLAG_SYS_TOWER_GOLD                         0
-#define FLAG_SYS_DOME_SILVER                        0
-#define FLAG_SYS_DOME_GOLD                          0
-#define FLAG_SYS_PALACE_SILVER                      0
-#define FLAG_SYS_PALACE_GOLD                        0
-#define FLAG_SYS_ARENA_SILVER                       0
-#define FLAG_SYS_ARENA_GOLD                         0
-#define FLAG_SYS_FACTORY_SILVER                     0
-#define FLAG_SYS_FACTORY_GOLD                       0
-#define FLAG_SYS_PIKE_SILVER                        0
-#define FLAG_SYS_PIKE_GOLD                          0
-#define FLAG_SYS_PYRAMID_SILVER                     0
-#define FLAG_SYS_PYRAMID_GOLD                       0
-#define FLAG_SYS_FRONTIER_PASS                      0
 #define FLAG_MAP_SCRIPT_CHECKED_DEOXYS              0
 #define FLAG_ENABLE_SHIP_FARAWAY_ISLAND             0
 #define FLAG_ARRIVED_ON_FARAWAY_ISLAND              0
@@ -2654,7 +2638,6 @@
 #define FLAG_DAILY_BERRY_MASTERS_WIFE               0
 #define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY        0
 #define FLAG_UNUSED_0x933                           0
-#define FLAG_DAILY_APPRENTICE_LEAVES                0
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

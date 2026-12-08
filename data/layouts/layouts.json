@@ -9334,7 +9334,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_ArtisanCave",
       "border_filepath": "data/layouts/ArtisanCave_B1F_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/ArtisanCave_B1F_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/ArtisanCave_B1F_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_ARTISAN_CAVE_1F_FRLG",
@@ -9346,7 +9347,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_ArtisanCave",
       "border_filepath": "data/layouts/ArtisanCave_1F_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/ArtisanCave_1F_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/ArtisanCave_1F_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_OUTSIDE_WEST_FRLG",
@@ -9358,7 +9360,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_BattleFrontierOutsideWest_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_OutsideWest_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_OutsideWest_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_OutsideWest_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_OUTSIDE_EAST_FRLG",
@@ -9370,7 +9373,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_BattleFrontierOutsideEast_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_OutsideEast_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_OutsideEast_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_OutsideEast_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY_FRLG",
@@ -9382,7 +9386,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattleTowerLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM_FRLG",
@@ -9394,7 +9399,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattleTowerBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_ELEVATOR_FRLG",
@@ -9406,7 +9412,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleElevator_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleElevator_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleElevator_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR_FRLG",
@@ -9418,7 +9425,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattleTowerCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM_FRLG",
@@ -9430,7 +9438,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattleTowerMultiPartnerRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerMultiPartnerRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerMultiPartnerRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG",
@@ -9442,7 +9451,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattleTowerMultiCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerMultiCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleTowerMultiCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY_FRLG",
@@ -9454,7 +9464,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleArena_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleArenaLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR_FRLG",
@@ -9466,7 +9477,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleArena_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleArenaCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM_FRLG",
@@ -9478,7 +9490,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleArena_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleArenaBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleArenaBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY_FRLG",
@@ -9490,7 +9503,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePalaceBuilding",
       "border_filepath": "data/layouts/BattleFrontier_BattlePalaceLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR_FRLG",
@@ -9502,7 +9516,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_BattlePalaceGeneral",
       "border_filepath": "data/layouts/BattleFrontier_BattlePalaceCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM_FRLG",
@@ -9514,7 +9529,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_BattlePalaceGeneral",
       "border_filepath": "data/layouts/BattleFrontier_BattlePalaceBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePalaceBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY_FRLG",
@@ -9526,7 +9542,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePyramidLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_FRLG",
@@ -9538,7 +9555,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePyramidFloor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidFloor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidFloor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE01_FRLG",
@@ -9550,7 +9568,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare01_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare01_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare01_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE02_FRLG",
@@ -9562,7 +9581,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare02_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare02_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare02_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE03_FRLG",
@@ -9574,7 +9594,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare03_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare03_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare03_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE04_FRLG",
@@ -9586,7 +9607,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare04_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare04_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare04_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE05_FRLG",
@@ -9598,7 +9620,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare05_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare05_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare05_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE06_FRLG",
@@ -9610,7 +9633,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare06_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare06_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare06_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE07_FRLG",
@@ -9622,7 +9646,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare07_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare07_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare07_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE08_FRLG",
@@ -9634,7 +9659,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare08_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare08_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare08_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE09_FRLG",
@@ -9646,7 +9672,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare09_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare09_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare09_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE10_FRLG",
@@ -9658,7 +9685,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare10_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare10_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare10_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE11_FRLG",
@@ -9670,7 +9698,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare11_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare11_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare11_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE12_FRLG",
@@ -9682,7 +9711,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare12_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare12_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare12_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE13_FRLG",
@@ -9694,7 +9724,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare13_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare13_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare13_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE14_FRLG",
@@ -9706,7 +9737,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare14_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare14_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare14_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE15_FRLG",
@@ -9718,7 +9750,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare15_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare15_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare15_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_PYRAMID_SQUARE16_FRLG",
@@ -9730,7 +9763,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattlePyramidSquare16_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattlePyramidSquare16_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattlePyramidSquare16_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP_FRLG",
@@ -9742,7 +9776,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePyramid_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePyramidTop_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidTop_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePyramidTop_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_RANKING_HALL_FRLG",
@@ -9754,7 +9789,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierRankingHall_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_RankingHall_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_RankingHall_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_RankingHall_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER_FRLG",
@@ -9766,7 +9802,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_ExchangeServiceCorner_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_ExchangeServiceCorner_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_ExchangeServiceCorner_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_LOUNGE1_FRLG",
@@ -9778,7 +9815,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_Lounge1_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_Lounge1_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_Lounge1_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_LOUNGE2_FRLG",
@@ -9790,7 +9828,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_Lounge2_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_Lounge2_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_Lounge2_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS_FRLG",
@@ -9802,7 +9841,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeRoomWildMons_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomWildMons_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomWildMons_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY_FRLG",
@@ -9814,7 +9854,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR_FRLG",
@@ -9826,7 +9867,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM_FRLG",
@@ -9838,7 +9880,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeThreePathRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeThreePathRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeThreePathRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG",
@@ -9850,7 +9893,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeRoomNormal_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomNormal_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomNormal_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL_FRLG",
@@ -9862,7 +9906,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattlePike_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattlePikeRoomFinal_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomFinal_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattlePikeRoomFinal_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_LOBBY_FRLG",
@@ -9874,7 +9919,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleDome_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleDomeLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR_FRLG",
@@ -9886,7 +9932,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleDome_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleDomeCorridor_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeCorridor_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeCorridor_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM_FRLG",
@@ -9898,7 +9945,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleDome_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleDomePreBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomePreBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomePreBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM_FRLG",
@@ -9910,7 +9958,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleDome_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleDomeBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY_FRLG",
@@ -9922,7 +9971,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFactory_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleFactoryLobby_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryLobby_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryLobby_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM_FRLG",
@@ -9934,7 +9984,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFactory_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleFactoryPreBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryPreBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryPreBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG",
@@ -9946,7 +9997,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFactory_Frlg",
       "border_filepath": "data/layouts/BattleFrontier_BattleFactoryBattleRoom_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryBattleRoom_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_BattleFactoryBattleRoom_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_RECEPTION_GATE_FRLG",
@@ -9958,7 +10010,8 @@
       "primary_tileset": "gTileset_BattleFrontierOutside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_ReceptionGate_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_ReceptionGate_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_ReceptionGate_Frlg/map.bin",
+      "layout_version": "frlg"
     },
     {
       "id": "LAYOUT_BATTLE_FRONTIER_SCOTTS_HOUSE_FRLG",
@@ -9970,7 +10023,8 @@
       "primary_tileset": "gTileset_BattleFrontierInside",
       "secondary_tileset": "gTileset_BattleFrontierBuilding",
       "border_filepath": "data/layouts/BattleFrontier_ScottsHouse_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BattleFrontier_ScottsHouse_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BattleFrontier_ScottsHouse_Frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

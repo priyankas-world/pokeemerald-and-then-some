@@ -1,8 +1,8 @@
 {
   "id": "MAP_BATTLE_FRONTIER_MART_FRLG",
   "name": "BattleFrontier_Mart_Frlg",
-  "layout": "LAYOUT_MART",
-  "music": "MUS_POKE_CENTER",
+  "layout": "LAYOUT_MART_FRLG",
+  "music": "MUS_RG_POKE_CENTER",
   "region_map_section": "MAPSEC_BATTLE_FRONTIER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

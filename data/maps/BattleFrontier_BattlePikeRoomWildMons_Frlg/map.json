@@ -24,7 +24,7 @@
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
-      "script": "BattleFrontier_BattlePikeRoomWildMons_EventScript_Exit"
+      "script": "BattleFrontier_BattlePikeRoomWildMons_Frlg_EventScript_Exit"
     },
     {
       "type": "trigger",

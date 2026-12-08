@@ -94,12 +94,28 @@ BattlePyramid_WarpToNextFloor::
 	pyramid_seedfloor
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
 	setvar VAR_RESULT, 0
+#ifdef FIRERED
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_FRLG, 1, 1
+#else
+#ifdef LEAFGREEN
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_FRLG, 1, 1
+#else
 	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 1, 1
+#endif
+#endif
 	waitstate
 	end
 
 BattlePyramid_WarpToTop::
+#ifdef FIRERED
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP_FRLG, 17, 17
+#else
+#ifdef LEAFGREEN
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP_FRLG, 17, 17
+#else
 	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP, 17, 17
+#endif
+#endif
 	waitstate
 	end
 

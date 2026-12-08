@@ -21,6 +21,7 @@ enum InGameTradeID
     INGAME_TRADE_ELECTRODE,
     INGAME_TRADE_TANGELA,
     INGAME_TRADE_SEEL,
+    INGAME_TRADE_SKITTY, // for battle frontier, inverse of meowth trade
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon
