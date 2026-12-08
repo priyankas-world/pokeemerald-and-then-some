@@ -2,7 +2,15 @@ EventScript_FieldPoison::
 	lockall
 	special TryFieldPoisonWhiteOut
 	goto_if_eq VAR_RESULT, FLDPSN_WHITEOUT, EventScript_FieldWhiteOut
+#ifdef FIRERED
+	goto_if_eq VAR_RESULT, FLDPSN_FRONTIER_WHITEOUT, EventScript_FrontierFieldWhiteOut_Frlg
+#else
+#ifdef LEAFGREEN
+	goto_if_eq VAR_RESULT, FLDPSN_FRONTIER_WHITEOUT, EventScript_FrontierFieldWhiteOut_Frlg
+#else
 	goto_if_eq VAR_RESULT, FLDPSN_FRONTIER_WHITEOUT, EventScript_FrontierFieldWhiteOut
+#endif
+#endif
 	releaseall
 	end
 
@@ -26,6 +34,22 @@ EventScript_FrontierFieldWhiteOut::
 	waitbuttonpress
 	pike_inchallenge
 	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePike_EventScript_Retire
+	pyramid_getlocation
+	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_FLOOR, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_TOP, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+	trainerhill_inchallenge
+	goto_if_eq VAR_RESULT, TRUE, TrainerHill_1F_EventScript_Lost
+	special Script_FadeOutMapMusic
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	end
+
+EventScript_FrontierFieldWhiteOut_Frlg::
+	message gText_PlayerWhitedOut
+	waitmessage
+	waitbuttonpress
+	pike_inchallenge
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePike_Frlg_EventScript_Retire
 	pyramid_getlocation
 	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_FLOOR, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
 	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_TOP, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost

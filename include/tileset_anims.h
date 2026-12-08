@@ -20,6 +20,8 @@ void InitTilesetAnim_Mossdeep(void);
 void InitTilesetAnim_EverGrande(void);
 void InitTilesetAnim_Pacifidlog(void);
 void InitTilesetAnim_Sootopolis(void);
+void InitTilesetAnim_BattleFrontierOutside(void);
+void InitTilesetAnim_BattleFrontierInside(void);
 void InitTilesetAnim_BattleFrontierOutsideWest(void);
 void InitTilesetAnim_BattleFrontierOutsideEast(void);
 void InitTilesetAnim_Building(void);

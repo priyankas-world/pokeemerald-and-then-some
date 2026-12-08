@@ -1,0 +1,370 @@
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_DOME_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
+@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by dome_setopponentgfx.
+
+.set NO_DRAW,       0
+.set DRAW_TRAINER,  1
+.set DRAW_TUCKER,   2
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleDomeBattleRoom_Frlg_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleDomeBattleRoom_Frlg_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleDomeBattleRoom_Frlg_OnWarp
+	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattleDomeBattleRoom_Frlg_OnResume
+	.byte 0
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_OnTransition:
+	setflag FLAG_TEMP_HIDE_FOLLOWER
+	dome_setopponentgfx
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	copyvar VAR_TEMP_F, VAR_RESULT
+	call_if_eq VAR_RESULT, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_EventScript_SetWalkingAudienceMemberPos
+	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx
+	end
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxMale
+	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxFemale
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxMale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RED_NORMAL
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom::
+	lockall
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_GetRoundNum
+	call_if_eq VAR_RESULT, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_EventScript_TryDoAudienceMemberWalkToSeat
+	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
+	waitmovement 0
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AnnouncePlayer
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_PlayerHasEnteredDome, MSGBOX_DEFAULT
+	closemessage
+	showobjectat LOCALID_DOME_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM
+	goto_if_ne VAR_TEMP_F, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnter
+	goto_if_ne VAR_TEMP_E, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnterForTucker
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnter::
+	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_PlayerEnter
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceReactToPlayer
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnterForTucker::
+	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_PlayerEnterForTucker
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceReactToPlayer::
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitmovement 0
+	goto_if_ne VAR_TEMP_F, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent
+	goto_if_ne VAR_TEMP_E, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTucker
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent::
+	dome_getopponentname
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTrainer, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_PlayerStepForward
+	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Movement_OpponentStepForward
+	waitmovement 0
+	tower_getopponentintro 0
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	dome_initopponentparty
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle
+	setvar VAR_TEMP_2, NO_DRAW
+	switch VAR_RESULT
+	case B_OUTCOME_WON, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent
+	case B_OUTCOME_LOST, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent
+	case B_OUTCOME_FORFEITED, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent
+	setvar VAR_TEMP_2, DRAW_TRAINER
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_Draw::
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_RefereeDecisionPleaseWait, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	delay 60
+	applymovement LOCALID_DOME_REFEREE, BattleFrontier_BattleDomeBattleRoom_Movement_RefereeEnter
+	waitmovement 0
+	applymovement LOCALID_DOME_ANNOUNCER, BattleFrontier_BattleDomeBattleRoom_Movement_AnnouncerFaceLeft
+	waitmovement 0
+	delay 180
+	applymovement LOCALID_DOME_REFEREE, BattleFrontier_BattleDomeBattleRoom_Movement_RefereeExit
+	waitmovement 0
+	goto_if_eq VAR_TEMP_2, DRAW_TUCKER, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToOpponent @ Tucker always wins on a draw
+	dome_compareseeds
+	switch VAR_RESULT
+	case 1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WarpToLobbyLost::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WarpToLobby
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent::
+	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
+	waitmovement 0
+	call_if_eq VAR_TEMP_2, NO_DRAW, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWon
+	call_if_eq VAR_TEMP_2, DRAW_TRAINER, BattleFrontier_BattleDomeBattleRoom_EventScript_PlayerWonDraw
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	delay 60
+	dome_getroundtext
+	dome_resolvewinners DOME_PLAYER_WON_MATCH
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	switch VAR_RESULT
+	case DOME_ROUNDS_COUNT, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney
+	setvar VAR_0x8006, 1
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM_FRLG, 5, 3
+	waitstate
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney::
+	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_PlayerApproachAudience
+	waitmovement 0
+	frontier_get FRONTIER_DATA_LVL_MODE
+	switch VAR_RESULT
+	case FRONTIER_LVL_OPEN, BattleFrontier_BattleDomeBattleRoom_EventScript_WonLvOpenTourney
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_CelebrateWin
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_CelebrateWin::
+	special DoDomeConfetti
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	delay 60
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WarpToLobby
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTucker::
+	switch VAR_TEMP_E
+	case FRONTIER_BRAIN_SILVER, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerSilver
+	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerGold
+	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerSilver
+	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerGold
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerSilver::
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_MakeWayForDomeAceTucker, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerEnter
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerGold::
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_LegendHasReturnedDomeAceTucker, MSGBOX_DEFAULT
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerEnter::
+	closemessage
+	applymovement LOCALID_DOME_AUDIENCE_TWIN, BattleFrontier_BattleDomeBattleRoom_Movement_AudienceTwinJump
+	applymovement LOCALID_DOME_ANNOUNCER, BattleFrontier_BattleDomeBattleRoom_Movement_AnnouncerMoveForTuckerEntrance
+	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Movement_TuckerEnterAndDance
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	waitmovement 0
+	message BattleFrontier_BattleDomeBattleRoom_Text_SpectatorTuckerChant
+	waitmessage
+	playse SE_M_ENCORE2
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_AudienceLookAround
+	waitse
+	switch VAR_TEMP_E
+	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerGoldIntro
+	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerSilver
+	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerGold
+	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerSilver
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_TuckerSilverIntro, MSGBOX_DEFAULT
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerSilver::
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_LetsSeeYourStrategy, MSGBOX_DEFAULT
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoTuckerBattle
+	switch VAR_RESULT
+	case B_OUTCOME_LOST, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
+	case B_OUTCOME_FORFEITED, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
+	case B_OUTCOME_DREW, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerDraw
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer, MSGBOX_DEFAULT
+	dome_resolvewinners DOME_PLAYER_WON_MATCH
+	frontier_getsymbols
+	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney
+	closemessage
+	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Movement_TuckerApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_SeeYourFrontierPass, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_SYMBOL
+	message BattleFrontier_BattleDomeBattleRoom_Text_ReceivedTacticsSymbol
+	waitmessage
+	waitfanfare
+	frontier_givesymbol
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_WontUnderestimateYouNextTime, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerGoldIntro::
+	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerGold
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_TuckerGoldIntro, MSGBOX_DEFAULT
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerGold::
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_UnleashAllPowerIPossess, MSGBOX_DEFAULT
+	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoTuckerBattle
+	switch VAR_RESULT
+	case B_OUTCOME_LOST, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
+	case B_OUTCOME_FORFEITED, BattleFrontier_BattleDomeBattleRoom_EventScript_LostToTucker
+	case B_OUTCOME_DREW, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerDraw
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer, MSGBOX_DEFAULT
+	dome_resolvewinners DOME_PLAYER_WON_MATCH
+	frontier_getsymbols
+	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney
+	closemessage
+	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Movement_TuckerApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_NeverLostWhenPowerUnleashed, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_SYMBOL
+	message BattleFrontier_BattleDomeBattleRoom_Text_TacticsSymbolTookGoldenShine
+	waitmessage
+	waitfanfare
+	frontier_givesymbol
+	msgbox BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerDraw::
+	setvar VAR_TEMP_2, DRAW_TUCKER
+	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_Draw
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetUpObjects
+	.2byte 0
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetUpObjects::
+	hideobjectat LOCALID_DOME_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM
+	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddAudience
+	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx
+	setvar VAR_TEMP_1, 1
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_SetInvisible
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	goto_if_ne VAR_RESULT, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects
+	frontier_getbrainstatus
+	copyvar VAR_TEMP_E, VAR_RESULT
+	goto_if_eq VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects
+	call BattleFrontier_EventScript_SetBrainObjectGfx
+	setobjectxyperm LOCALID_DOME_OPPONENT, 13, 9
+	removeobject LOCALID_DOME_OPPONENT
+	delay 1
+	addobject LOCALID_DOME_OPPONENT
+	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Movement_SetInvisibleFacingUp
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_OnResume:
+	call_if_eq VAR_TEMP_9, 1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_CallAddAudience
+	end
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_CallAddAudience::
+	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddAudience
+	return
+
+@ Add audience members to supplement the permanent object event audience
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddAudience::
+	call_if_eq VAR_TEMP_F, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddRound1Audience
+	call_if_eq VAR_TEMP_F, DOME_ROUND2, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddRound2Audience
+	call_if_eq VAR_TEMP_F, DOME_SEMIFINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddSemifinalAudience
+	call_if_eq VAR_TEMP_F, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddFinalAudience
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddRound1Audience::
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddRound2Audience::
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 1, 3, 0
+	createvobject OBJ_EVENT_GFX_EXPERT_F, 4, 6, 0
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 6, 8, 0
+	createvobject OBJ_EVENT_GFX_LITTLE_GIRL, 9, 11, 0
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 11, 13, 0
+	createvobject OBJ_EVENT_GFX_MAN_5, 13, 15, 0
+	createvobject OBJ_EVENT_GFX_BEAUTY, 19, 7, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_5, 22, 11, 1
+	createvobject OBJ_EVENT_GFX_LITTLE_BOY, 25, 15, 1
+	createvobject OBJ_EVENT_GFX_YOUNGSTER, 26, 2, 2
+	createvobject OBJ_EVENT_GFX_SCHOOL_KID_M, 29, 5, 1
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddSemifinalAudience::
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 1, 3, 0
+	createvobject OBJ_EVENT_GFX_EXPERT_F, 4, 6, 0
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 6, 8, 0
+	createvobject OBJ_EVENT_GFX_WOMAN_2, 7, 9, 0
+	createvobject OBJ_EVENT_GFX_LITTLE_GIRL, 9, 11, 0
+	createvobject OBJ_EVENT_GFX_LASS, 10, 12, 0
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 11, 13, 0
+	createvobject OBJ_EVENT_GFX_MAN_5, 13, 15, 0
+	createvobject OBJ_EVENT_GFX_GENTLEMAN, 15, 2, 1
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 16, 3, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_2, 17, 4, 1
+	createvobject OBJ_EVENT_GFX_BEAUTY, 19, 7, 1
+	createvobject OBJ_EVENT_GFX_EXPERT_F, 20, 9, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_5, 22, 11, 1
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 23, 13, 1
+	createvobject OBJ_EVENT_GFX_LITTLE_BOY, 25, 15, 1
+	createvobject OBJ_EVENT_GFX_YOUNGSTER, 26, 2, 2
+	createvobject OBJ_EVENT_GFX_HEX_MANIAC, 28, 5, 2
+	createvobject OBJ_EVENT_GFX_SCHOOL_KID_M, 29, 5, 1
+	createvobject OBJ_EVENT_GFX_MART_EMPLOYEE, 30, 6, 2
+	createvobject OBJ_EVENT_GFX_WOMAN_5, 31, 8, 2
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddFinalAudience::
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 0, 2, 0
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 1, 3, 0
+	createvobject OBJ_EVENT_GFX_BEAUTY, 2, 15, 0
+	createvobject OBJ_EVENT_GFX_MAN_5, 3, 5, 0
+	createvobject OBJ_EVENT_GFX_EXPERT_F, 4, 6, 0
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 5, 7, 0
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 6, 8, 0
+	createvobject OBJ_EVENT_GFX_WOMAN_2, 7, 9, 0
+	createvobject OBJ_EVENT_GFX_WOMAN_3, 8, 10, 0
+	createvobject OBJ_EVENT_GFX_LITTLE_GIRL, 9, 11, 0
+	createvobject OBJ_EVENT_GFX_LASS, 10, 12, 0
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 11, 13, 0
+	createvobject OBJ_EVENT_GFX_BEAUTY, 12, 14, 0
+	createvobject OBJ_EVENT_GFX_MAN_5, 13, 15, 2
+	createvobject OBJ_EVENT_GFX_HIKER, 14, 12, 2
+	createvobject OBJ_EVENT_GFX_GENTLEMAN, 15, 2, 1
+	createvobject OBJ_EVENT_GFX_NINJA_BOY, 16, 3, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_2, 17, 4, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_3, 18, 6, 1
+	createvobject OBJ_EVENT_GFX_BEAUTY, 19, 7, 1
+	createvobject OBJ_EVENT_GFX_EXPERT_F, 20, 9, 1
+	createvobject OBJ_EVENT_GFX_MAN_2, 21, 10, 1
+	createvobject OBJ_EVENT_GFX_WOMAN_5, 22, 11, 1
+	createvobject OBJ_EVENT_GFX_SCIENTIST, 23, 13, 1
+	createvobject OBJ_EVENT_GFX_GENTLEMAN, 24, 14, 1
+	createvobject OBJ_EVENT_GFX_LITTLE_BOY, 25, 15, 1
+	createvobject OBJ_EVENT_GFX_YOUNGSTER, 26, 2, 2
+	createvobject OBJ_EVENT_GFX_FAT_MAN, 27, 3, 2
+	createvobject OBJ_EVENT_GFX_HEX_MANIAC, 28, 5, 2
+	createvobject OBJ_EVENT_GFX_SCHOOL_KID_M, 29, 5, 1
+	createvobject OBJ_EVENT_GFX_MART_EMPLOYEE, 30, 6, 2
+	createvobject OBJ_EVENT_GFX_WOMAN_5, 31, 8, 2
+	return
+
+BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WarpToLobby::
+	copyvar VAR_RESULT, VAR_FRONTIER_BATTLE_MODE
+	goto_if_eq VAR_RESULT, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleDomePreBattleRoom_Frlg_EventScript_WarpToLobbyDoubles
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY_FRLG, 5, 11
+	waitstate
+	end
+
+BattleFrontier_BattleDomePreBattleRoom_Frlg_EventScript_WarpToLobbyDoubles::
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY_FRLG, 17, 11
+	waitstate
+	end

@@ -1,0 +1,22 @@
+BattleFrontier_BattleTowerCorridor_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, BattleFrontier_BattleTowerCorridor_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerCorridor_Frlg_OnFrame
+	.byte 0
+
+BattleFrontier_BattleTowerCorridor_Frlg_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTowerCorridor_Frlg_EventScript_EnterCorridor
+	.2byte 0
+
+BattleFrontier_BattleTowerCorridor_Frlg_EventScript_EnterCorridor::
+	setvar VAR_TEMP_0, 1
+	goto_if_eq VAR_0x8006, 1, BattleFrontier_BattleTowerCorridor_EventScript_WalkToFarDoor
+	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleFrontier_BattleTowerCorridor_Movement_AttendantWalkToDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerCorridor_Movement_PlayerWalkToDoor
+	waitmovement 0
+	goto BattleFrontier_BattleTowerCorridor_Frlg_EventScript_WarpToBattleRoom
+
+BattleFrontier_BattleTowerCorridor_Frlg_EventScript_WarpToBattleRoom::
+	setvar VAR_TEMP_0, 0
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM_FRLG, 4, 8
+	waitstate
+	end

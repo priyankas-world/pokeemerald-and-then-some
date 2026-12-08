@@ -1,0 +1,16 @@
+BattleFrontier_BattlePikeRoomWildMons_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattlePikeRoomWildMons_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeRoomWildMons_Frlg_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeRoomWildMons_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeRoomWildMons_Frlg_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePikeRoomWildMons_EventScript_SetInWildMonRoom
+	map_script_2 VAR_TEMP_1, 1, BattleFrontier_BattlePikeRoomWildMons_Frlg_EventScript_WarpToLobbyLost
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomWildMons_Frlg_EventScript_WarpToLobbyLost::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY_FRLG, 5, 6
+	waitstate
+	end

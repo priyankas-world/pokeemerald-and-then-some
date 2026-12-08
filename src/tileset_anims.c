@@ -764,6 +764,19 @@ void InitTilesetAnim_Sootopolis(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Sootopolis;
 }
 
+void InitTilesetAnim_BattleFrontierOutside(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_General;
+}
+
+void InitTilesetAnim_BattleFrontierInside(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+}
+
 void InitTilesetAnim_BattleFrontierOutsideWest(void)
 {
     sSecondaryTilesetAnimCounter = 0;

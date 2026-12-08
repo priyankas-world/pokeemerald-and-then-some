@@ -1,0 +1,35 @@
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_TOWER_MULTI_BATTLE_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_F.
+@ The graphics of the partner are represented with VAR_OBJ_GFX_ID_E, which will ultimately be set by tower_setpartnergfx.
+@ The graphics of the opponents are represented with VAR_OBJ_GFX_ID_0 and OBJ_EVENT_GFX_VAR_1, which will ultimately be set by tower_setopponent.
+
+BattleFrontier_BattleTowerMultiBattleRoom_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiBattleRoom_Frlg_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_Frlg_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_OnFrame
+	.byte 0
+
+BattleFrontier_BattleTowerMultiBattleRoom_Frlg_OnTransition:
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTowerMultiBattleRoomFrlg_EventScript_SetObjGfx
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoomFrlg_EventScript_SetObjGfx::
+	tower_setpartnergfx
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleTowerMultiBattleRoomFrlg_EventScript_SetPlayerGfxFemale
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_RED_NORMAL
+	return
+
+BattleFrontier_BattleTowerMultiBattleRoomFrlg_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_GREEN_NORMAL
+	return
+
+BattleFrontier_BattleTowerMultiBattleRoom_Frlg_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerMultiBattleRoom_Frlg_EventScript_HidePlayerObj
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiBattleRoom_Frlg_EventScript_HidePlayerObj::
+	hideobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM_FRLG
+	end

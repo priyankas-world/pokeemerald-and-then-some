@@ -1,0 +1,131 @@
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattleTowerMultiPartnerRoom_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiPartnerRoom_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiPartnerRoom_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_OnFrame
+	.byte 0
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom
+	map_script_2 VAR_TEMP_3, 1, BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_ExitRoom
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_ExitRoom::
+	lockall
+	setvar VAR_TEMP_3, 0
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_EnterElevator
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Attendant::
+	lock
+	faceplayer
+	message BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
+	waitmessage
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_QuitChallenge
+	msgbox BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_QuitChallenge::
+	frontier_set FRONTIER_DATA_RECORD_DISABLED, TRUE
+	goto BattleFrontier_BattleTower_Frlg_EventScript_WarpToLobbyLost
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_EnterElevator::
+	msgbox BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_TOWER_PARTNER_ROOM_ATTENDANT, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	opendoor 10, 1
+	waitdooranim
+	call BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_MoveToElevator
+	closedoor 10, 1
+	waitdooranim
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_ELEVATOR_FRLG, 1, 6
+	waitstate
+	releaseall
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner1::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 0
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner::
+	goto_if_set FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
+	tower_dopartnermsg PARTNER_MSGID_INTRO
+	waitmessage
+	waitbuttonpress
+	tower_dopartnermsg PARTNER_MSGID_MON1
+	waitmessage
+	waitbuttonpress
+	tower_dopartnermsg PARTNER_MSGID_MON2_ASK
+	waitmessage
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+	switch VAR_RESULT
+	case 1, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
+	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
+	tower_dopartnermsg PARTNER_MSGID_ACCEPT
+	waitmessage
+	waitbuttonpress
+	closemessage
+	call_if_ne VAR_FACING, DIR_SOUTH, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExit
+	call_if_eq VAR_FACING, DIR_SOUTH, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExitSouth
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM_FRLG, 10, 3
+	waitstate
+	release
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner2::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 1
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner3::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 2
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner4::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 3
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner5::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 4
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner6::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 5
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner7::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 6
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_Partner8::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, 7
+	goto BattleFrontier_BattleTowerMultiPartnerRoom_Frlg_EventScript_TalkToPotentialPartner
+	end

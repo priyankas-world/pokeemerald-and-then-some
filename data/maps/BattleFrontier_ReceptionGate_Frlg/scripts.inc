@@ -1,0 +1,8 @@
+BattleFrontier_ReceptionGate_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_ReceptionGate_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_ReceptionGate_Frlg_OnTransition
+	.byte 0
+
+BattleFrontier_ReceptionGate_Frlg_OnTransition:
+	setflag FLAG_WORLD_MAP_BATTLE_FRONTIER
+	end

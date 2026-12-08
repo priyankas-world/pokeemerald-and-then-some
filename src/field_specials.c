@@ -174,6 +174,7 @@ static enum Species SampleResortGorgeousMon(void);
 static u16 SampleResortGorgeousReward(void);
 static void Task_ShakeScreen(u8 taskId);
 static void Task_EndScreenShake(u8 taskId);
+static u16 GetPcAnimationMetatileId(void);
 static void LoadLinkPartnerClothesSprite(u16 gfxId, u8 linkPlayerNumber, s16 x, s16 y, u8 movementType, u8 playerObjEventId);
 static void SpriteCB_MirrorLinkPlayer(struct Sprite *sprite);
 
@@ -1285,18 +1286,69 @@ static void PCTurnOffEffect(void)
         break;
     }
 
-    if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-        metatileId = IS_FRLG ? METATILE_BuildingFrlg_PCOff : METATILE_Building_PC_Off;
-    else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-        metatileId = METATILE_BrendansMaysHouse_BrendanPC_Off;
-    else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-        metatileId = METATILE_BrendansMaysHouse_MayPC_Off;
-    else if (gSpecialVar_0x8004 == PC_LOCATION_PLAYER_HOUSE_FRLG)
-        metatileId = METATILE_GenericBuilding1_PlayersPCOff;
+    if (IS_FRLG)
+    {
+        metatileId = GetPcAnimationMetatileId();
+    }
+    else
+    {
+        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
+            metatileId = METATILE_Building_PC_Off;
+        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
+            metatileId = METATILE_BrendansMaysHouse_BrendanPC_Off;
+        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
+            metatileId = METATILE_BrendansMaysHouse_MayPC_Off;
+        else if (gSpecialVar_0x8004 == PC_LOCATION_PLAYER_HOUSE_FRLG)
+            metatileId = METATILE_GenericBuilding1_PlayersPCOff;
+    }
 
     MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + MAP_OFFSET, gSaveBlock1Ptr->pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
     DrawWholeMapView();
 }
+
+struct PcAnimation
+{
+    const struct Tileset *tileset;
+    u16 onTileId;
+    u16 offTileId;
+};
+
+static const struct PcAnimation sPcAnimationsFrlg[] =
+{
+    {&gTileset_BuildingFrlg,            METATILE_BuildingFrlg_PCOn,             METATILE_BuildingFrlg_PCOff },
+    {&gTileset_BuildingFrlg,            METATILE_GenericBuilding1_PlayersPCOn,  METATILE_GenericBuilding1_PlayersPCOff},
+    {&gTileset_BattleFrontierInside,    METATILE_BattleFrontierInside_PCOn,     METATILE_BattleFrontierInside_PCOff},
+    {&gTileset_BattlePyramid_Frlg,      METATILE_BattleFrontierInside_PCOn,     METATILE_BattlePyramid_PCOff},
+    {&gTileset_BattlePike_Frlg,         METATILE_BattleFrontierInside_PCOn,     METATILE_BattlePike_PCOff},
+    {&gTileset_BattlePalaceBuilding,    METATILE_BattleFrontierInside_PCOn,     METATILE_BattlePalaceBuilding_PCOff},
+    {&gTileset_BattleDome_Frlg,         METATILE_BattleFrontierInside_PCOn,     METATILE_BattleDome_PCOff},
+    {&gTileset_BattleFactory_Frlg,      METATILE_BattleFrontierInside_PCOn,     METATILE_BattleFactory_PCOff},
+};
+
+static u16 GetPcAnimationMetatileId(void)
+{
+    const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+    s16 x, y;
+    u16 pcTileId;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    pcTileId = MapGridGetMetatileIdAt(x, y);
+
+    for (u32 i = 0; i < ARRAY_COUNT(sPcAnimationsFrlg); i++)
+    {
+        struct PcAnimation anim = sPcAnimationsFrlg[i];
+        if (pcTileId == anim.offTileId && (anim.tileset == primary || anim.tileset == secondary))
+            return anim.onTileId;
+
+        if (pcTileId == anim.onTileId && (anim.tileset == primary || anim.tileset == secondary))
+            return anim.offTileId;
+    }
+
+    errorf("Unknown PC animation: %d", pcTileId);
+    return 0;
+}
+
 
 void DoLotteryCornerComputerEffect(void)
 {
@@ -3094,10 +3146,10 @@ void SetBattleTowerLinkPlayerGfx(void)
     u8 i;
     for (i = 0; i < 2; i++)
     {
-        if (gLinkPlayers[i].gender == MALE)
-            VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_MALE_NORMAL);
+        if (gLinkPlayers[i].version == VERSION_FIRE_RED || gLinkPlayers[i].version == VERSION_LEAF_GREEN)
+            VarSet(VAR_OBJ_GFX_ID_F - i, (gLinkPlayers[i].gender == MALE) ? OBJ_EVENT_GFX_RED_NORMAL : OBJ_EVENT_GFX_GREEN_NORMAL);
         else
-            VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_FEMALE_NORMAL);
+            VarSet(VAR_OBJ_GFX_ID_F - i, (gLinkPlayers[i].gender == MALE) ? OBJ_EVENT_GFX_BRENDAN_NORMAL : OBJ_EVENT_GFX_MAY_NORMAL);
     }
 }
 

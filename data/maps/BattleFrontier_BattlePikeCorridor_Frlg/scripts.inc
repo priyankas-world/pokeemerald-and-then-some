@@ -1,0 +1,28 @@
+BattleFrontier_BattlePikeCorridor_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeCorridor_Frlg_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeCorridor_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeCorridor_Frlg_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePikeCorridor_Frlg_EventScript_EnterCorridor
+	.2byte 0
+
+BattleFrontier_BattlePikeCorridor_Frlg_EventScript_EnterCorridor::
+	delay 16
+	frontier_set FRONTIER_DATA_BATTLE_NUM, 1
+	pike_cleartrainerids
+	pike_nohealing TRUE
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeCorridor_Movement_PlayerEnterCorridor
+	applymovement LOCALID_PIKE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePikeCorridor_Movement_AttendantEnterCorridor
+	waitmovement 0
+	lockall
+	msgbox BattleFrontier_BattlePikeCorridor_Text_YourChallengeHasBegun, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeCorridor_Movement_PlayerExitCorridor
+	waitmovement 0
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 99
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM_FRLG, 6, 10
+	waitstate
+	end

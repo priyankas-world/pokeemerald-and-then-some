@@ -407,4 +407,49 @@ const u16 gMetatileAttributes_PokemonLeague[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatiles.bin");
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
+const u16 gMetatiles_BattleFrontierOutside[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierOutside[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierInside[] = INCBIN_U16("data/tilesets/primary/battle_frontier_inside/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierInside[] = INCBIN_U16("data/tilesets/primary/battle_frontier_inside/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierOutsideWest_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierOutsideWest_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierOutsideEast_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierOutsideEast_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierGeneral[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_general/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierGeneral[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_general/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierBuilding[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_building/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierBuilding[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_building/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleArena_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_arena_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleArena_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_arena_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalaceGeneral[] = INCBIN_U16("data/tilesets/secondary/battle_palace_general/metatiles.bin");
+const u16 gMetatileAttributes_BattlePalaceGeneral[] = INCBIN_U16("data/tilesets/secondary/battle_palace_general/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalaceBuilding[] = INCBIN_U16("data/tilesets/secondary/battle_palace_building/metatiles.bin");
+const u16 gMetatileAttributes_BattlePalaceBuilding[] = INCBIN_U16("data/tilesets/secondary/battle_palace_building/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePyramid_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattlePyramid_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierRankingHall_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_ranking_hall_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleFrontierRankingHall_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_ranking_hall_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_ArtisanCave_Frlg[] = INCBIN_U16("data/tilesets/secondary/artisan_cave_frlg/metatiles.bin");
+const u16 gMetatileAttributes_ArtisanCave_Frlg[] = INCBIN_U16("data/tilesets/secondary/artisan_cave_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePike_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_pike_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattlePike_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_pike_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleDome_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_dome_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleDome_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_dome_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFactory_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_factory_frlg/metatiles.bin");
+const u16 gMetatileAttributes_BattleFactory_Frlg[] = INCBIN_U16("data/tilesets/secondary/battle_factory_frlg/metatile_attributes.bin");
+
 #endif // IS_FRLG
