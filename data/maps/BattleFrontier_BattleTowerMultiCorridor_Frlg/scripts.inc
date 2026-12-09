@@ -88,3 +88,9 @@ BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_WarpToMultiBattleRoom::
 	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM_FRLG, 4, 5
 	waitstate
 	return
+
+@ Unnecessary duplicate of the above
+BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_WarpToLinkMultiBattleRoom::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM, 4, 5
+	waitstate
+	return

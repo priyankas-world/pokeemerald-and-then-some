@@ -32,6 +32,18 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_SetPlayerGfxFemale::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL
 	return
 
+BattleFrontier_BattleArenaBattleRoom_Frlg_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_SetUpRoomObjects
+	.2byte 0
+
+BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_SetUpRoomObjects::
+	hideobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM_FRLG
+	removeobject LOCALID_ARENA_BATTLE_OPPONENT
+	call BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_SetPlayerGfx
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_SetInvisible
+	setvar VAR_TEMP_1, 1
+	end
+
 BattleFrontier_BattleArenaBattleRoom_Frlg_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_EnterRoom
 	.2byte 0

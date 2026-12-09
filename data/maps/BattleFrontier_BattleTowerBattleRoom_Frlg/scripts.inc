@@ -105,7 +105,7 @@ BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_AskRetireChallenge::
 	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_AskReadyForOpponent
-	case 0, BattleFrontier_BattleTowerBattleRoom_EventScript_RetireChallenge
+	case 0, BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_RetireChallenge
 	case MULTI_B_PRESSED, BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_AskReadyForOpponent
 
 BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_ContinueChallenge::
@@ -232,7 +232,7 @@ BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_WarpToLobbyLinkMultis::
 	waitstate
 	end
 
-BattleFrontier_BattleTowerBattleRoom_EventScript_RetireChallenge::
+BattleFrontier_BattleTowerBattleRoom_Frlg_EventScript_RetireChallenge::
 	setflag FLAG_CANCEL_BATTLE_ROOM_CHALLENGE
 	goto BattleFrontier_BattleTower_Frlg_EventScript_WarpToLobbyLost
 	end
