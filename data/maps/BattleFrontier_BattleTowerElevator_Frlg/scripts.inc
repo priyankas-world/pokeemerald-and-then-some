@@ -1,6 +1,6 @@
 BattleFrontier_BattleTowerElevator_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerElevator_Frlg_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerElevator_OnWarp
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerElevator_Frlg_OnWarp
 	.byte 0
 
 BattleFrontier_BattleTowerElevator_Frlg_OnFrame:
@@ -9,16 +9,15 @@ BattleFrontier_BattleTowerElevator_Frlg_OnFrame:
 
 BattleFrontier_BattleTowerElevator_Frlg_EventScript_EnterElevator::
 	setvar VAR_TEMP_0, 1
-	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Movement_AttendantEnter
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Movement_PlayerEnter
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Frlg_Movement_AttendantEnter
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Frlg_Movement_PlayerEnter
 	waitmovement 0
 	special BufferBattleTowerElevatorFloors
 	waitse
 	special MoveElevator
-	waitstate
 	delay 48
-	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Movement_AttendantExit
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Movement_PlayerExit
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Frlg_Movement_AttendantExit
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Frlg_Movement_PlayerExit
 	waitmovement 0
 	call BattleFrontier_BattleTowerElevator_Frlg_EventScript_WarpToNextRoom
 	end
@@ -50,3 +49,37 @@ BattleFrontier_BattleTowerElevator_Frlg_EventScript_WarpToPartnerRoom::
 	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM_FRLG, 10, 1
 	waitstate
 	return
+
+BattleFrontier_BattleTowerElevator_Frlg_Movement_AttendantEnter:
+	walk_up
+	walk_right
+	face_down
+	step_end
+
+BattleFrontier_BattleTowerElevator_Frlg_Movement_PlayerEnter:
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+BattleFrontier_BattleTowerElevator_Frlg_Movement_AttendantExit:
+	walk_down
+	walk_down
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerElevator_Frlg_Movement_PlayerExit:
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+BattleFrontier_BattleTowerElevator_Frlg_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerElevator_Frlg_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleTowerElevator_Frlg_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+

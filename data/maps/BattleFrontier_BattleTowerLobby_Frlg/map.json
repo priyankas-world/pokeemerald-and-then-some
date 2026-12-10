@@ -3,7 +3,8 @@
   "name": "BattleFrontier_BattleTowerLobby_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY_FRLG",
   "music": "MUS_B_TOWER",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -26,7 +27,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_SinglesAttendant",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_SinglesAttendant",
       "flag": "0"
     },
     {
@@ -39,7 +40,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_FeelingsMan",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_FeelingsMan",
       "flag": "0"
     },
     {
@@ -52,7 +53,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_Woman",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_Woman",
       "flag": "0"
     },
     {
@@ -65,7 +66,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_Boy",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_Boy",
       "flag": "0"
     },
     {
@@ -79,7 +80,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_Reporter",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_Reporter",
       "flag": "FLAG_HIDE_BATTLE_TOWER_REPORTER"
     },
     {
@@ -107,7 +108,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_DoublesAttendant",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_DoublesAttendant",
       "flag": "0"
     },
     {
@@ -121,7 +122,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_MultisAttendant",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_MultisAttendant",
       "flag": "0"
     },
     {
@@ -135,7 +136,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_LinkMultisAttendant",
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_LinkMultisAttendant",
       "flag": "0"
     }
   ],
@@ -170,7 +171,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowSinglesResults"
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_ShowSinglesResults"
     },
     {
       "type": "sign",
@@ -178,7 +179,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowDoublesResults"
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_ShowDoublesResults"
     },
     {
       "type": "sign",
@@ -186,7 +187,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowMultisResults"
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_ShowMultisResults"
     },
     {
       "type": "sign",
@@ -194,7 +195,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowLinkMultisResults"
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_ShowLinkMultisResults"
     },
     {
       "type": "sign",
@@ -202,7 +203,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_RulesBoard"
+      "script": "BattleFrontier_BattleTowerLobby_Frlg_EventScript_RulesBoard"
     }
   ]
 }

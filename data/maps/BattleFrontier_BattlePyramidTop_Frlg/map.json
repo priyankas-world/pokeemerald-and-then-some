@@ -3,7 +3,8 @@
   "name": "BattleFrontier_BattlePyramidTop_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP_FRLG",
   "music": "MUS_NONE",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -26,7 +27,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "BattleFrontier_BattlePyramidTop_EventScript_Attendant",
+      "script": "BattleFrontier_BattlePyramidTop_Frlg_EventScript_Attendant",
       "flag": "0"
     },
     {

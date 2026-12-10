@@ -20,8 +20,6 @@ void InitTilesetAnim_Mossdeep(void);
 void InitTilesetAnim_EverGrande(void);
 void InitTilesetAnim_Pacifidlog(void);
 void InitTilesetAnim_Sootopolis(void);
-void InitTilesetAnim_BattleFrontierOutside(void);
-void InitTilesetAnim_BattleFrontierInside(void);
 void InitTilesetAnim_BattleFrontierOutsideWest(void);
 void InitTilesetAnim_BattleFrontierOutsideEast(void);
 void InitTilesetAnim_Building(void);
@@ -41,5 +39,11 @@ void InitTilesetAnim_VermilionGym(void);
 void InitTilesetAnim_CeladonGym(void);
 void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
+void InitTilesetAnim_BattleFrontierOutside(void);
+void InitTilesetAnim_BattleFrontierInside(void);
+void InitTilesetAnim_BattleFrontierOutsideWest_Frlg(void);
+void InitTilesetAnim_BattleFrontierOutsideEast_Frlg(void);
+void InitTilesetAnim_BattlePyramid_Frlg(void);
+void InitTilesetAnim_BattleDome_Frlg(void);
 
 #endif // GUARD_TILESET_ANIMS_H

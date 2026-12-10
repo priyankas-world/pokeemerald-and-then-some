@@ -550,8 +550,7 @@ EventScript_ChooseMoveTutorMon::
 	return
 
 EventScript_CanOnlyBeLearnedOnce::
-	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
-	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call EventScript_SaveTextColorUseDefault
 	special DisableMsgBoxWalkaway
 	signmsg
 	msgbox Text_MoveCanOnlyBeLearnedOnce, MSGBOX_YESNO

@@ -116,8 +116,7 @@ FuchsiaCity_SafariZone_Entrance_EventScript_TryEnterSafariZone::
 	removemoney 500
 	updatemoneybox
 	msgbox FuchsiaCity_SafariZone_Entrance_Text_ThatllBe500WeOnlyUseSpecialBalls
-	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
-	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call EventScript_SaveTextColorUseDefault
 	playfanfare MUS_LEVEL_UP
 	message FuchsiaCity_SafariZone_Entrance_Text_PlayerReceived30SafariBalls
 	waitfanfare

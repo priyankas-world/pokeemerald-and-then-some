@@ -3,7 +3,8 @@
   "name": "BattleFrontier_Lounge5_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_LOUNGE1_FRLG",
   "music": "MUS_B_TOWER_RS",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -25,7 +26,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_Lounge5_EventScript_NatureGirl",
+      "script": "BattleFrontier_Lounge5_Frlg_EventScript_NatureGirl",
       "flag": "0"
     },
     {
@@ -38,7 +39,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_Lounge5_EventScript_Gentleman",
+      "script": "BattleFrontier_Lounge5_Frlg_EventScript_Gentleman",
       "flag": "0"
     },
     {
@@ -51,7 +52,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_Lounge5_EventScript_BlackBelt",
+      "script": "BattleFrontier_Lounge5_Frlg_EventScript_BlackBelt",
       "flag": "0"
     },
     {
@@ -64,7 +65,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_Lounge5_EventScript_LittleBoy",
+      "script": "BattleFrontier_Lounge5_Frlg_EventScript_LittleBoy",
       "flag": "0"
     }
   ],
