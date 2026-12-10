@@ -5,7 +5,7 @@
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleFactoryBattleRoom_Frlg_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleFactoryBattleRoom_OnWarp
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleFactoryBattleRoom_Frlg_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleFactoryBattleRoom_Frlg_OnFrame
 	.byte 0
 
@@ -16,7 +16,24 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_OnTransition:
 	call_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxFemale
 	frontier_getbrainstatus
 	copyvar VAR_TEMP_F, VAR_RESULT
-	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_EventScript_SetUpFactoryHeadObj
+	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetUpFactoryHeadObj
+	end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetUpFactoryHeadObj::
+	call BattleFrontier_Frlg_EventScript_SetBrainObjectGfx
+	setobjectxyperm LOCALID_FACTORY_BATTLE_OPPONENT, 7, 9
+	end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_HideObjects
+	.2byte 0
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_HideObjects::
+	setvar VAR_TEMP_1, 1
+	hideobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG	
+	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects
+	hideobjectat LOCALID_FACTORY_BATTLE_OPPONENT, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects::
 	end
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxMale::
@@ -32,27 +49,27 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_OnFrame:
 	.2byte 0
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBattle::
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_GetAMoveOn, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_GetAMoveOn, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Movement_NolandMoveToBattle
-	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerEnterRoom
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerEnterRoom
+	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_NolandMoveToBattle
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
 	waitmovement 0
-	call BattleFrontier_BattleFactoryBattleRoom_EventScript_ScientistsFaceBattle
+	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_ScientistsFaceBattle
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleOpponent
 	end
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoom::
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBattle
-	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerEnterRoom
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerEnterRoom
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
 	waitmovement 0
-	call BattleFrontier_BattleFactoryBattleRoom_EventScript_ScientistsFaceBattle
+	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_ScientistsFaceBattle
 	factory_setopponentgfx
 	removeobject LOCALID_FACTORY_BATTLE_OPPONENT
 	setobjectxyperm LOCALID_FACTORY_BATTLE_OPPONENT, 7, 1
 	addobject LOCALID_FACTORY_BATTLE_OPPONENT
-	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Movement_OpponentEnter
+	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_OpponentEnter
 	waitmovement 0
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleOpponent::
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNoland
@@ -66,11 +83,19 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleOpponent::
 	dofacilitytrainerbattle FRONTIER_FACILITY_FACTORY
 	waitstate
 	switch VAR_RESULT
-	case 1, BattleFrontier_BattleFactoryBattleRoom_EventScript_DefeatedOpponent
+	case 1, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedOpponent
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyLost::
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobby
 
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedOpponent::
+	factory_get FACTORY_DATA_WIN_STREAK_SWAPS
+	goto_if_eq VAR_RESULT, MAX_STREAK, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IncrementWinStreak
+	addvar VAR_RESULT, 1
+	setorcopyvar VAR_0x8006, VAR_RESULT
+	factory_set FACTORY_DATA_WIN_STREAK_SWAPS  @ uses VAR_0x8006 above
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IncrementWinStreak::
+	call BattleFrontier_Frlg_EventScript_IncrementWinStreak
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IncrementBattleNum::
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	addvar VAR_RESULT, 1
@@ -91,58 +116,66 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNoland::
 	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandGold
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandSilver
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_NolandImFactoryHead, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NolandImFactoryHead, MSGBOX_DEFAULT
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandSilver::
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_ShakeOutKnowledgeBringItOn, MSGBOX_DEFAULT
-	call BattleFrontier_BattleFactoryBattleRoom_EventScript_DoNolandBattle
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_ShakeOutKnowledgeBringItOn, MSGBOX_DEFAULT
+	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DoNolandBattle
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandSilver
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyLost
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandSilver::
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_NolandLetsSeeFrontierPass, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NolandLetsSeeFrontierPass, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerApproachNoland
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
 	waitmovement 0
 	playfanfare MUS_OBTAIN_SYMBOL
-	message BattleFrontier_BattleFactoryBattleRoom_Text_ReceivedKnowledgeSymbol
+	message BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_ReceivedKnowledgeSymbol
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_NextTimeNoHoldsBarred, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NextTimeNoHoldsBarred, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IntroNolandGold::
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandGold
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_HarderLookThanLastTime, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_HarderLookThanLastTime, MSGBOX_DEFAULT
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandGold::
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_AllRightBringItOn, MSGBOX_DEFAULT
-	call BattleFrontier_BattleFactoryBattleRoom_EventScript_DoNolandBattle
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_AllRightBringItOn, MSGBOX_DEFAULT
+	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DoNolandBattle
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandGold
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyLost
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandGold::
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_OutOfMyLeagueLetsSeePass, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_OutOfMyLeagueLetsSeePass, MSGBOX_DEFAULT
 	waitmessage
-	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Movement_PlayerApproachNoland
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
 	waitmovement 0
 	playfanfare MUS_OBTAIN_SYMBOL
-	message BattleFrontier_BattleFactoryBattleRoom_Text_KnowledgeSymbolTookGoldenShine
+	message BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_KnowledgeSymbolTookGoldenShine
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
-	msgbox BattleFrontier_BattleFactoryBattleRoom_Text_LastTimeILoseToYou, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_LastTimeILoseToYou, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DoNolandBattle::
+	closemessage
+	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
+	special HealPlayerParty
+	dofacilitytrainerbattle FACILITY_BATTLE_FACTORY
+	waitstate
+	return
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland::
 	factory_get FACTORY_DATA_WIN_STREAK_SWAPS
-	goto_if_eq VAR_RESULT, MAX_STREAK, BattleFrontier_BattleFactoryBattleRoom_EventScript_IncrementWinStreak
+	goto_if_eq VAR_RESULT, MAX_STREAK, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IncrementWinStreak
 	addvar VAR_RESULT, 1
 	setorcopyvar VAR_0x8006, VAR_RESULT
 	factory_set FACTORY_DATA_WIN_STREAK_SWAPS  @ uses VAR_0x8006 above
@@ -155,6 +188,35 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland::
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyWon
 	end
 
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland:
+	walk_right
+	step_end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_OpponentEnter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_NolandMoveToBattle:
+	walk_up
+	walk_up
+	walk_up
+	face_left
+	step_end
+
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobby::
 	copyvar VAR_RESULT, VAR_FRONTIER_BATTLE_MODE
 	goto_if_eq VAR_RESULT, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyDoubles
@@ -166,3 +228,83 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyDoubles::
 	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY_FRLG, 14, 8
 	waitstate
 	end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_ScientistsFaceBattle::
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_1, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_2, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_3, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_4, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_5, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_FACTORY_BATTLE_SCIENTIST_6, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_GetAMoveOn:
+	.string "Hey, hey!\n"
+	.string "Get a move on!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NolandImFactoryHead:
+	.string "Hey, my name's NOLAND!\n"
+	.string "I'm basically in charge of this place,\l"
+	.string "which is why I'm the FACTORY HEAD!\p"
+	.string "I had a look at your Battle Swap data.\p"
+	.string "You seem to have the right idea,\n"
+	.string "but you're still square in your head!\p"
+	.string "Listen up, okay? Knowledge isn't only\n"
+	.string "about reading books or doing desk work.\p"
+	.string "Just doing that sort of thing…\n"
+	.string "It may as well be useless!\p"
+	.string "You have to experience things with\n"
+	.string "your heart and your body, understand?\p"
+	.string "I'll take you on under the same\n"
+	.string "conditions as you.\p"
+	.string "I'll be using rental POKéMON, too!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_ShakeOutKnowledgeBringItOn:
+	.string "Shake out every last bit of your\n"
+	.string "knowledge and bring it on!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NolandLetsSeeFrontierPass:
+	.string "NOLAND: Smart going!\n"
+	.string "Let's see your FRONTIER PASS.$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_ReceivedKnowledgeSymbol:
+	.string "The Knowledge Symbol was embossed\n"
+	.string "on the FRONTIER PASS!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NextTimeNoHoldsBarred:
+	.string "Heh…\n"
+	.string "You're a pretty bright spark…\p"
+	.string "Next time, I'll come after you hard.\n"
+	.string "No holds barred, understand?\p"
+	.string "You keep up your studies!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_HarderLookThanLastTime:
+	.string "NOLAND: Hey, hey! How's it going?\n"
+	.string "You keeping up with your studies?\p"
+	.string "…Oh?\p"
+	.string "You've taken on a harder look than\n"
+	.string "the last time I saw you.\p"
+	.string "Now, this should be fun!\n"
+	.string "I'm getting excited, hey!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_AllRightBringItOn:
+	.string "All right!\n"
+	.string "Bring it on!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_OutOfMyLeagueLetsSeePass:
+	.string "NOLAND: What the…\n"
+	.string "You're getting out of my league!\p"
+	.string "Sheesh!\n"
+	.string "Let's see that FRONTIER PASS!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_KnowledgeSymbolTookGoldenShine:
+	.string "The Knowledge Symbol took on\n"
+	.string "a golden shine!$"
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_LastTimeILoseToYou:
+	.string "Pfft, man!\p"
+	.string "That's absolutely the last time\n"
+	.string "I lose to you!\p"
+	.string "We have to do this again, hey?$"
+

@@ -6,8 +6,7 @@ Route1_EventScript_MartClerk::
 	faceplayer
 	goto_if_set FLAG_GOT_POTION_ON_ROUTE_1, Route1_EventScript_AlreadyGotPotion
 	msgbox Route1_Text_WorkAtPokeMartTakeSample
-	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
-	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call EventScript_SaveTextColorUseDefault
 	checkitemspace ITEM_POTION
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
 	bufferitemname STR_VAR_2, ITEM_POTION

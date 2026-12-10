@@ -3,7 +3,8 @@
   "name": "BattleFrontier_BattleDomeLobby_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_LOBBY_FRLG",
   "music": "MUS_B_DOME_LOBBY",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -26,7 +27,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_SinglesAttendant",
       "flag": "0"
     },
     {
@@ -39,7 +40,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_Man",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_Man",
       "flag": "0"
     },
     {
@@ -52,7 +53,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_Lass",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_Lass",
       "flag": "0"
     },
     {
@@ -65,7 +66,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_FatMan",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_FatMan",
       "flag": "0"
     },
     {
@@ -78,7 +79,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_Maniac",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_Maniac",
       "flag": "0"
     },
     {
@@ -92,7 +93,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant",
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_DoublesAttendant",
       "flag": "0"
     }
   ],
@@ -120,7 +121,7 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_ShowSinglesResults"
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_ShowSinglesResults"
     },
     {
       "type": "sign",
@@ -128,7 +129,7 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_ShowPrevTourneyTree"
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_ShowPrevTourneyTree"
     },
     {
       "type": "sign",
@@ -136,7 +137,7 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_ShowDoublesResults"
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_ShowDoublesResults"
     },
     {
       "type": "sign",
@@ -144,7 +145,7 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleDomeLobby_EventScript_RulesBoard"
+      "script": "BattleFrontier_BattleDomeLobby_Frlg_EventScript_RulesBoard"
     }
   ]
 }

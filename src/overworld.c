@@ -882,7 +882,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
+    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER_FRLG)
         TransitionMapMusic();
 
     ApplyCurrentWarp();
@@ -926,7 +926,8 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     }
     else
     {
-        if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
+        if ((gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER 
+            && gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER_FRLG)
          || gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
     }

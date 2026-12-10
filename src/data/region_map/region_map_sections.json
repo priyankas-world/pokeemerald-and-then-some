@@ -1432,6 +1432,14 @@
       "height": 1
     },
     {
+      "id": "MAPSEC_BATTLE_FRONTIER_FRLG",
+      "name": "BATTLE FRONTIER",
+      "x": 9,
+      "y": 10,
+      "width": 1,
+      "height": 1
+    },
+    {
       "id": "MAPSEC_TANOBY_CHAMBERS",
       "name": "TANOBY CHAMBERS",
       "x": 9,

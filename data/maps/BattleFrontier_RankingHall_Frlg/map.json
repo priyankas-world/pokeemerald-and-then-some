@@ -3,7 +3,8 @@
   "name": "BattleFrontier_RankingHall_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_RANKING_HALL_FRLG",
   "music": "MUS_LILYCOVE_MUSEUM",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -25,7 +26,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_RankingHall_EventScript_Attendant",
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_Attendant",
       "flag": "0"
     },
     {
@@ -38,7 +39,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_RankingHall_EventScript_NinjaBoy",
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_NinjaBoy",
       "flag": "0"
     },
     {
@@ -51,7 +52,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_RankingHall_EventScript_Boy",
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_Boy",
       "flag": "0"
     }
   ],
@@ -79,7 +80,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_TowerSinglesRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_TowerSinglesRecords"
     },
     {
       "type": "sign",
@@ -87,7 +88,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_TowerDoublesRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_TowerDoublesRecords"
     },
     {
       "type": "sign",
@@ -95,7 +96,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_TowerMultisRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_TowerMultisRecords"
     },
     {
       "type": "sign",
@@ -103,7 +104,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_TowerLinkRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_TowerLinkRecords"
     },
     {
       "type": "sign",
@@ -111,7 +112,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_ArenaRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_ArenaRecords"
     },
     {
       "type": "sign",
@@ -119,7 +120,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_PalaceRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_PalaceRecords"
     },
     {
       "type": "sign",
@@ -127,7 +128,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_FactoryRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_FactoryRecords"
     },
     {
       "type": "sign",
@@ -135,7 +136,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_DomeRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_DomeRecords"
     },
     {
       "type": "sign",
@@ -143,7 +144,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_PikeRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_PikeRecords"
     },
     {
       "type": "sign",
@@ -151,7 +152,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_RankingHall_EventScript_PyramidRecords"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_PyramidRecords"
     },
     {
       "type": "sign",
@@ -159,7 +160,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_RankingHall_EventScript_DomePikeFactoryRecordsSign"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_DomePikeFactoryRecordsSign"
     },
     {
       "type": "sign",
@@ -167,7 +168,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_RankingHall_EventScript_PalaceArenaPyramidRecordsSIgn"
+      "script": "BattleFrontier_RankingHall_Frlg_EventScript_PalaceArenaPyramidRecordsSIgn"
     }
   ]
 }

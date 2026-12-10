@@ -260,6 +260,11 @@ EventScript_RestorePrevTextColor::
 	copyvar VAR_TEXT_COLOR, VAR_TEMP_1
 	return
 
+EventScript_SaveTextColorUseDefault::
+	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	return
+
 Std_PutItemAway::
 	bufferitemnameplural STR_VAR_2, VAR_0x8000, VAR_0x8001
 	checkitemtype VAR_0x8000

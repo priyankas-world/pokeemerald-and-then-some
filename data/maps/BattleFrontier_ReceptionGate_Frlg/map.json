@@ -3,7 +3,8 @@
   "name": "BattleFrontier_ReceptionGate_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_RECEPTION_GATE_FRLG",
   "music": "MUS_B_TOWER_RS",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -26,7 +27,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_ReceptionGate_EventScript_Greeter",
+      "script": "BattleFrontier_ReceptionGate_Frlg_EventScript_Greeter",
       "flag": "0"
     },
     {
@@ -40,7 +41,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_ReceptionGate_EventScript_FacilityGuide",
+      "script": "BattleFrontier_ReceptionGate_Frlg_EventScript_FacilityGuide",
       "flag": "0"
     },
     {
@@ -53,7 +54,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_ReceptionGate_EventScript_RulesGuide",
+      "script": "BattleFrontier_ReceptionGate_Frlg_EventScript_RulesGuide",
       "flag": "0"
     },
     {
@@ -80,7 +81,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide",
+      "script": "BattleFrontier_ReceptionGate_Frlg_EventScript_FrontierPassGuide",
       "flag": "0"
     }
   ],

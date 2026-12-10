@@ -3,7 +3,8 @@
   "name": "BattleFrontier_BattlePyramidLobby_Frlg",
   "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY_FRLG",
   "music": "MUS_B_PYRAMID",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -26,7 +27,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_Attendant",
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_Attendant",
       "flag": "0"
     },
     {
@@ -40,7 +41,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_HintGiver",
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_HintGiver",
       "flag": "0"
     },
     {
@@ -53,7 +54,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_Woman",
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_Woman",
       "flag": "0"
     },
     {
@@ -66,7 +67,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_FatMan",
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_FatMan",
       "flag": "0"
     }
   ],
@@ -87,7 +88,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_ShowResults"
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_ShowResults"
     },
     {
       "type": "sign",
@@ -95,7 +96,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattlePyramidLobby_EventScript_RulesBoard"
+      "script": "BattleFrontier_BattlePyramidLobby_Frlg_EventScript_RulesBoard"
     }
   ]
 }

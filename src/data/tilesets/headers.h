@@ -1570,7 +1570,7 @@ const struct Tileset gTileset_BattleFrontierOutsideWest_Frlg =
     .palettes = gTilesetPalettes_BattleFrontierOutsideWest,
     .metatiles = gMetatiles_BattleFrontierOutsideWest_Frlg,
     .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideWest_Frlg,
-    .callback = InitTilesetAnim_BattleFrontierOutsideWest,
+    .callback = InitTilesetAnim_BattleFrontierOutsideWest_Frlg,
 };
 
 const struct Tileset gTileset_BattleFrontierOutsideEast_Frlg =
@@ -1581,7 +1581,7 @@ const struct Tileset gTileset_BattleFrontierOutsideEast_Frlg =
     .palettes = gTilesetPalettes_BattleFrontierOutsideEast,
     .metatiles = gMetatiles_BattleFrontierOutsideEast_Frlg,
     .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideEast_Frlg,
-    .callback = InitTilesetAnim_BattleFrontierOutsideEast,
+    .callback = InitTilesetAnim_BattleFrontierOutsideEast_Frlg,
 };
 
 const struct Tileset gTileset_BattleFrontierGeneral =
@@ -1636,7 +1636,7 @@ const struct Tileset gTileset_BattleDome_Frlg =
     .palettes = gTilesetPalettes_BattleDome_Frlg,
     .metatiles = gMetatiles_BattleDome_Frlg,
     .metatileAttributes = gMetatileAttributes_BattleDome_Frlg,
-    .callback = InitTilesetAnim_BattleDome,
+    .callback = InitTilesetAnim_BattleDome_Frlg,
 };
 
 const struct Tileset gTileset_BattleFactory_Frlg =
@@ -1680,7 +1680,7 @@ const struct Tileset gTileset_BattlePyramid_Frlg =
     .palettes = gTilesetPalettes_BattlePyramid_Frlg,
     .metatiles = gMetatiles_BattlePyramid_Frlg,
     .metatileAttributes = gMetatileAttributes_BattlePyramid_Frlg,
-    .callback = InitTilesetAnim_BattlePyramid,
+    .callback = InitTilesetAnim_BattlePyramid_Frlg,
 };
 
 const struct Tileset gTileset_BattleFrontierRankingHall_Frlg =

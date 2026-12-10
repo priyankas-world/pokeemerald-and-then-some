@@ -282,8 +282,7 @@ TrainerTower_Roof_EventScript_GivePrize:
 
 TrainerTower_Roof_EventScript_ReceivePrize:
 	msgbox TrainerTower_Roof_Text_ThisIsForYou
-	copyvar VAR_TEMP_1, VAR_TEXT_COLOR
-	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call EventScript_SaveTextColorUseDefault
 	playfanfare MUS_LEVEL_UP
 	message gText_ObtainedTheItem
 	waitfanfare

@@ -175,6 +175,7 @@ static void UpdateAreaHighlight(u8, u8);
 static void PrintAreaDescription(u8);
 static void ShowHideZoomingArea(bool8, bool8);
 static void SpriteCB_PlayerHead(struct Sprite *);
+static u8 MapNumToFrontierFacilityIdFrlg(u16 mapNum);
 
 static const u16 sMaleHead_Pal[]                 = INCGFX_U16("graphics/frontier_pass/map_heads.png", ".gbapal");
 static const u16 sFemaleHead_Pal[]               = INCGFX_U16("graphics/frontier_pass/map_heads_female.pal", ".gbapal");
@@ -608,7 +609,7 @@ static u32 AllocateFrontierPassData(MainCallback callback)
 
     sPassData->callback = callback;
     i = GetCurrentRegionMapSectionId();
-    if (i != MAPSEC_BATTLE_FRONTIER && i != MAPSEC_ARTISAN_CAVE)
+    if (i != MAPSEC_BATTLE_FRONTIER && i != MAPSEC_BATTLE_FRONTIER_FRLG && i != MAPSEC_ARTISAN_CAVE)
     {
         // Player is not in the frontier, set
         // cursor position to the Trainer Card
@@ -1619,6 +1620,57 @@ static u8 MapNumToFrontierFacilityId(u16 mapNum) // id + 1, zero means not a fro
         return 0;
 }
 
+static u8 MapNumToFrontierFacilityIdFrlg(u16 mapNum) // id + 1, zero means not a frontier map number
+{
+    // In Battle Tower
+    if ((mapNum >= MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY_FRLG) && mapNum <= MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM_FRLG))
+     || (mapNum >= MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM_FRLG) && mapNum <= MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM_FRLG)))
+        return FRONTIER_FACILITY_TOWER + 1;
+
+    // In Battle Dome
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM_FRLG))
+        return FRONTIER_FACILITY_DOME + 1;
+
+    // In Battle Palace
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM_FRLG))
+        return FRONTIER_FACILITY_PALACE + 1;
+
+    // In Battle Arena
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM_FRLG))
+        return FRONTIER_FACILITY_ARENA + 1;
+
+    // In Battle Factory
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG))
+        return FRONTIER_FACILITY_FACTORY + 1;
+
+    // In Battle Pike
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL_FRLG)
+             || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS_FRLG))
+        return FRONTIER_FACILITY_PIKE + 1;
+
+    // In Battle Pyramid
+    else if (mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_FRLG)
+        || mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP_FRLG))
+        return FRONTIER_FACILITY_PYRAMID + 1;
+
+    else
+        return 0;
+}
+
 static void InitFrontierMapSprites(void)
 {
     struct SpriteTemplate sprite;
@@ -1644,7 +1696,7 @@ static void InitFrontierMapSprites(void)
 
     // Create player indicator head sprite only if it's in vicinity of battle frontier.
     id = GetCurrentRegionMapSectionId();
-    if (id == MAPSEC_BATTLE_FRONTIER || id == MAPSEC_ARTISAN_CAVE)
+    if (id == MAPSEC_BATTLE_FRONTIER || id == MAPSEC_BATTLE_FRONTIER_FRLG || id == MAPSEC_ARTISAN_CAVE)
     {
         s8 mapNum = gSaveBlock1Ptr->location.mapNum;
 
@@ -1663,7 +1715,7 @@ static void InitFrontierMapSprites(void)
         }
         else
         {
-            id = MapNumToFrontierFacilityId(mapNum);
+            id = IS_FRLG ? MapNumToFrontierFacilityIdFrlg(mapNum) : MapNumToFrontierFacilityId(mapNum);
             if (id != 0)
             {
                 x = sMapLandmarks[id - 1].x;

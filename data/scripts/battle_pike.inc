@@ -53,14 +53,10 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_InitRoomObjects::
 	goto_if_eq VAR_RESULT, PIKE_ROOM_HARD_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom
 	goto_if_eq VAR_RESULT, PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom
 	goto_if_eq VAR_RESULT, PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeRoomNormal_EventScript_InitBrainRoomObjects
-#ifdef FIRERED
-	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG
-#else
-#ifdef LEAFGREEN
+#if IS_FRLG
 	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG
 #else
 	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL
-#endif
 #endif
 	setvar VAR_TEMP_4, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH
@@ -74,53 +70,37 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_InitTwoObjectRoom::
 BattleFrontier_BattlePikeRoomNormal_EventScript_InitBrainRoomObjects::
 	setvar VAR_TEMP_4, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH
-#ifdef FIRERED
-	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG  @ Pike Queen hidden initially
-#else
-#ifdef LEAFGREEN
+#if IS_FRLG
 	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL_FRLG  @ Pike Queen hidden initially
 #else
 	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL  @ Pike Queen hidden initially
-#endif
 #endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_LEFT
-#ifdef FIRERED
-	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
-#else
-#ifdef LEAFGREEN
+#if IS_FRLG
 	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
 #else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
-#endif
 #endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_CENTER
-#ifdef FIRERED
-	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
-#else
-#ifdef LEAFGREEN
+#if IS_FRLG
 	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
 #else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
-#endif
 #endif
 	end
 
 BattleFrontier_BattlePikeThreePathRoom_EventScript_RightRoomWarp::
 	setvar VAR_0x8007, PIKE_ROOM_RIGHT
-#ifdef FIRERED
-	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
-#else
-#ifdef LEAFGREEN
+#if IS_FRLG
 	goto BattleFrontier_BattlePikeThreePathRoom_Frlg_EventScript_RoomWarp
 #else
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
-#endif
 #endif
 	end
 

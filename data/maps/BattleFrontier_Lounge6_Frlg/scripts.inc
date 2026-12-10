@@ -9,11 +9,11 @@ BattleFrontier_Lounge6_Frlg_EventScript_Trader::
 	end
 
 BattleFrontier_Lounge6_Frlg_EventScript_TradeCompleted::
-	msgbox BattleFrontier_Lounge6_Text_MeowthSoMuchCuterThanImagined, MSGBOX_DEFAULT
+	msgbox BattleFrontier_Lounge6_Frlg_Text_MeowthSoMuchCuterThanImagined, MSGBOX_DEFAULT
 	release
 	end
 
-BattleFrontier_Lounge6_Text_MeowthSoMuchCuterThanImagined:
+BattleFrontier_Lounge6_Frlg_Text_MeowthSoMuchCuterThanImagined:
 	.string "Giggle!\n"
 	.string "A MEOWTH is so much cuter than I had\l"
 	.string "imagined. I'm delighted!$"
