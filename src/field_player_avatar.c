@@ -448,7 +448,7 @@ static void SpriteCB_MirrorPlayer(struct Sprite *sprite)
     sprite->centerToCornerVecX = playerSprite->centerToCornerVecX;
     sprite->centerToCornerVecY = playerSprite->centerToCornerVecY;
     sprite->oam.priority = playerSprite->oam.priority;
-    sprite->subpriority = playerSprite->subpriority > 0 ? playerSprite->subpriority - 1 : 0;
+    sprite->subpriority = playerSprite->subpriority;
     sprite->invisible = playerSprite->invisible;
     sprite->coordOffsetEnabled = playerSprite->coordOffsetEnabled;
     sprite->hFlip = playerSprite->hFlip;

@@ -580,5 +580,6 @@ const u16 *GetPlayerClothesPalette(enum Gender gender);
 const u16 *GetLinkPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender, enum GameVersion version);
 const u16 *GetClothesPaletteByClothesGfxId(u8 outfit, u16 clothesGfxId);
 const u16 *GetLinkPlayerClothesPaletteByGenderAndVersion(enum Gender gender, enum Outfit outfit, enum GameVersion version);
+void CreateStillCameraObject(void);
 
 #endif //GUARD_EVENT_OBJECT_MOVEMENT_H

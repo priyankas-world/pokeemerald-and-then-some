@@ -2668,6 +2668,13 @@ static void InitObjectEventsReturnToField(void)
     RunOnReturnToFieldMapScript();
 }
 
+void SetFixedCamera(void)
+{
+    gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera = FALSE;
+    ResetCameraUpdateInfo();
+    CreateStillCameraObject();
+}
+
 static void SetCameraToTrackPlayer(void)
 {
     gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera = TRUE;

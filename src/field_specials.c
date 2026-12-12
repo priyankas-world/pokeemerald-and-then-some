@@ -1917,6 +1917,7 @@ void OffsetCameraForBattle(void)
 {
     SetCameraPanningCallback(NULL);
     SetCameraPanning(8, 0);
+    gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera = FALSE;
 }
 
 static const struct WindowTemplate sWindowTemplate_ElevatorFloor =
@@ -3146,6 +3147,7 @@ void ShowGlassWorkshopMenu(void)
 
 }
 
+// no longer using clone objects
 void SetBattleTowerLinkPlayerGfx(void)
 {
     u8 i;

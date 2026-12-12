@@ -1,8 +1,3 @@
-@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
-@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_DOME_PLAYER).
-@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
-@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by dome_setopponentgfx.
-
 .set NO_DRAW,       0
 .set DRAW_TRAINER,  1
 .set DRAW_TUCKER,   2
@@ -20,22 +15,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_OnTransition:
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	copyvar VAR_TEMP_F, VAR_RESULT
 	call_if_eq VAR_RESULT, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetWalkingAudienceMemberPos
-	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx
 	end
-
-BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxMale
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxFemale
-	return
-
-BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxMale::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RED_NORMAL
-	return
-
-BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfxFemale::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL
-	return
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom
@@ -43,6 +23,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_OnFrame:
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom::
 	lockall
+	special SetFixedCamera
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_GetRoundNum
 	call_if_eq VAR_RESULT, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TryDoAudienceMemberWalkToSeat
 	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
@@ -50,15 +31,15 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom::
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayer
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_PlayerHasEnteredDome, MSGBOX_DEFAULT
 	closemessage
-	showobjectat LOCALID_DOME_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM_FRLG	
+	showobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM_FRLG
 	goto_if_ne VAR_TEMP_F, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnter
 	goto_if_ne VAR_TEMP_E, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnterForTucker
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnter::
-	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerEnter
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerEnter
 	goto BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceReactToPlayer
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerEnterForTucker::
-	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerEnterForTucker
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerEnterForTucker
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceReactToPlayer::
 	playse SE_M_ENCORE2
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceLookAround
@@ -69,7 +50,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent::
 	dome_getopponentname
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_PlayerVersusTrainer, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerStepForward
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerStepForward
 	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_OpponentStepForward
 	waitmovement 0
 	tower_getopponentintro 0
@@ -77,6 +58,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent::
 	closemessage
 	dome_initopponentparty
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DoDomeBattle
+	special SetFixedCamera
 	setvar VAR_TEMP_2, NO_DRAW
 	switch VAR_RESULT
 	case B_OUTCOME_WON, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent
@@ -153,7 +135,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	waitstate
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney::
-	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerApproachAudience
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerApproachAudience
 	waitmovement 0
 	frontier_get FRONTIER_DATA_LVL_MODE
 	switch VAR_RESULT
@@ -425,7 +407,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerGold::
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DoTuckerBattle::
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_PlayerVersusTucker, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerStepForward2
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerStepForward2
 	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_TuckerStepForward
 	waitmovement 0
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DoDomeBattle
@@ -461,9 +443,9 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_OnWarp:
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetUpObjects::
 	hideobjectat LOCALID_DOME_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM_FRLG	
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AddAudience
-	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_SetPlayerGfx
 	setvar VAR_TEMP_1, 1
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_SetInvisible
+	setobjectxy LOCALID_PLAYER, 4, 9
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_SetInvisibleFacingUp
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	goto_if_ne VAR_RESULT, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EndSetUpObjects
 	frontier_getbrainstatus

@@ -2034,7 +2034,12 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
         LoadObjectEventPalette(spriteTemplate->paletteTag);
     }
 
-    spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
+    spriteId = CreateSpriteUnchecked(spriteTemplate, x, y, subpriority);
+    if (spriteId == MAX_SPRITES)
+    {
+        DestroySprite(&gSprites[MAX_SPRITES - 1]);
+        CreateSpriteAtEnd(spriteTemplate, x, y, subpriority);
+    }
 
     Free(spriteTemplate);
 
@@ -3191,6 +3196,11 @@ void ObjectEventTurn(struct ObjectEvent *objectEvent, enum Direction direction)
     {
         StartSpriteAnim(&gSprites[objectEvent->spriteId], GetFaceDirectionAnimNum(objectEvent->facingDirection));
         SeekSpriteAnim(&gSprites[objectEvent->spriteId], 0);
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+        {
+            StartSpriteAnim(&gSprites[objectEvent->clothesSpriteId], GetFaceDirectionAnimNum(objectEvent->facingDirection));
+            SeekSpriteAnim(&gSprites[objectEvent->spriteId], 0);
+        }
     }
 }
 
@@ -3671,7 +3681,12 @@ void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s1
     {
         x += MAP_OFFSET;
         y += MAP_OFFSET;
-        MoveObjectEventToMapCoords(&gObjectEvents[objectEventId], x, y);
+        struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+        MoveObjectEventToMapCoords(objectEvent, x, y);
+        if (objectEvent->clothesSpriteId != MAX_SPRITES)
+        {
+            MoveClothesSpriteToMapCoords(&gSprites[objectEvent->clothesSpriteId], x, y);
+        }
     }
 }
 
@@ -3747,6 +3762,13 @@ u8 AddCameraObject(u8 followSpriteId)
     gSprites[spriteId].invisible = TRUE;
     gSprites[spriteId].sCamera_FollowSpriteId = followSpriteId;
     return spriteId;
+}
+
+void CreateStillCameraObject(void)
+{
+    DestroySprite(&gSprites[gFieldCamera.spriteId]);
+    u8 spriteId = CreateSprite(&sCameraSpriteTemplate, 0, 0, 4);
+    gSprites[spriteId].invisible = TRUE;
 }
 
 static void SpriteCB_CameraObject(struct Sprite *sprite)

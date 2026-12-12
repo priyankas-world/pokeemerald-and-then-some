@@ -488,15 +488,15 @@ const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pic
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCGFX_U16("graphics/trainers/back_pics/old_man.png", ".gbapal");
 
-const u32 gTrainerFrontPic_Red[] = INCBIN_U32("graphics/trainers/front_pics/red_front_pic_hairskin.4bpp.smol");
-const u32 gTrainerFrontPic_RedClothes[] = INCBIN_U32("graphics/trainers/front_pics/red_front_pic_clothes.4bpp.smol");
-const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red_hairskin.4bpp");
-const u8 gTrainerBackPic_RedClothes[] = INCBIN_U8("graphics/trainers/back_pics/red_clothes.4bpp");
+const u32 gTrainerFrontPic_Red[] = INCGFX_U32("graphics/trainers/front_pics/red_front_pic_hairskin.png", ".4bpp.smol");
+const u32 gTrainerFrontPic_RedClothes[] = INCGFX_U32("graphics/trainers/front_pics/red_front_pic_clothes.png", ".4bpp.smol");
+const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red_hairskin.png", ".4bpp");
+const u8 gTrainerBackPic_RedClothes[] = INCGFX_U8("graphics/trainers/back_pics/red_clothes.png", ".4bpp");
 
-const u32 gTrainerFrontPic_Leaf[] = INCBIN_U32("graphics/trainers/front_pics/leaf_front_pic_hairskin.4bpp.smol");
-const u32 gTrainerFrontPic_LeafClothes[] = INCBIN_U32("graphics/trainers/front_pics/leaf_front_pic_clothes.4bpp.smol");
-const u8 gTrainerBackPic_Leaf[] = INCBIN_U8("graphics/trainers/back_pics/leaf_hairskin.4bpp");
-const u8 gTrainerBackPic_LeafClothes[] = INCBIN_U8("graphics/trainers/back_pics/leaf_clothes.4bpp");
+const u32 gTrainerFrontPic_Leaf[] = INCGFX_U32("graphics/trainers/front_pics/leaf_front_pic_hairskin.png", ".4bpp.smol");
+const u32 gTrainerFrontPic_LeafClothes[] = INCGFX_U32("graphics/trainers/front_pics/leaf_front_pic_clothes.png", ".4bpp.smol");
+const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf_hairskin.png", ".4bpp");
+const u8 gTrainerBackPic_LeafClothes[] = INCGFX_U8("graphics/trainers/back_pics/leaf_clothes.png", ".4bpp");
 
 static const u16 gTrainerPalette_FrlgPlayerBackPic_1a[] = INCBIN_U16("graphics/trainers/palettes/player_back_pic_hairskin_frlg_1a.gbapal");
 static const u16 gTrainerPalette_FrlgPlayerBackPic_1b[] = INCBIN_U16("graphics/trainers/palettes/player_back_pic_hairskin_frlg_1b.gbapal");
@@ -584,7 +584,7 @@ static const u16 gTrainerPalette_FrlgPlayerBackPic_17c[] = INCBIN_U16("graphics/
 static const u16 gTrainerPalette_FrlgPlayerBackPic_17d[] = INCBIN_U16("graphics/trainers/palettes/player_back_pic_hairskin_frlg_17d.gbapal");
 static const u16 gTrainerPalette_FrlgPlayerBackPic_17e[] = INCBIN_U16("graphics/trainers/palettes/player_back_pic_hairskin_frlg_17e.gbapal");
 
-static const u16 gTrainerPalette_LeafBackPic_Clothes[] = INCBIN_U16("graphics/trainers/palettes/leaf_front_pic_clothes.gbapal");
+static const u16 gTrainerPalette_LeafBackPic_Clothes[] = INCBIN_U16("graphics/trainers/palettes/leaf_back_pic_clothes.gbapal");
 static const u16 gTrainerPalette_LeafBackPic_Clothes2[] = INCBIN_U16("graphics/trainers/palettes/leaf_back_pic_clothes_2.gbapal");
 static const u16 gTrainerPalette_LeafBackPic_Clothes3[] = INCBIN_U16("graphics/trainers/palettes/leaf_back_pic_clothes_3.gbapal");
 
@@ -831,15 +831,15 @@ const u16 *const sPlayerFrlgFrontPicOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT] =
 
 
 // brendan and may player character
-const u32 gTrainerFrontPic_Brendan[] = INCBIN_U32("graphics/trainers/front_pics/brendan_hairskin.4bpp.smol");
-const u32 gTrainerFrontPic_BrendanClothes[] = INCBIN_U32("graphics/trainers/front_pics/brendan_clothes.4bpp.smol");
-const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan_hairskin.4bpp");
-const u8 gTrainerBackPic_BrendanClothes[] = INCBIN_U8("graphics/trainers/back_pics/brendan_clothes.4bpp");
+const u32 gTrainerFrontPic_Brendan[] = INCGFX_U32("graphics/trainers/front_pics/brendan_hairskin.png", ".4bpp.smol");
+const u32 gTrainerFrontPic_BrendanClothes[] = INCGFX_U32("graphics/trainers/front_pics/brendan_clothes.png", ".4bpp.smol");
+const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_hairskin.png", ".4bpp");
+const u8 gTrainerBackPic_BrendanClothes[] = INCGFX_U8("graphics/trainers/back_pics/brendan_clothes.png", ".4bpp");
 
-const u32 gTrainerFrontPic_May[] = INCBIN_U32("graphics/trainers/front_pics/may_hairskin.4bpp.smol");
-const u32 gTrainerFrontPic_MayClothes[] = INCBIN_U32("graphics/trainers/front_pics/may_clothes.4bpp.smol");
-const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may_hairskin.4bpp");
-const u8 gTrainerBackPic_MayClothes[] = INCBIN_U8("graphics/trainers/back_pics/may_clothes.4bpp");
+const u32 gTrainerFrontPic_May[] = INCGFX_U32("graphics/trainers/front_pics/may_hairskin.png", ".4bpp.smol");
+const u32 gTrainerFrontPic_MayClothes[] = INCGFX_U32("graphics/trainers/front_pics/may_clothes.png", ".4bpp.smol");
+const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may_hairskin.png", ".4bpp");
+const u8 gTrainerBackPic_MayClothes[] = INCGFX_U8("graphics/trainers/back_pics/may_clothes.png", ".4bpp");
 
 static const u16 gTrainerPalette_Brendan_1a[] = INCBIN_U16("graphics/trainers/palettes/brendan_1a.gbapal");
 static const u16 gTrainerPalette_Brendan_1b[] = INCBIN_U16("graphics/trainers/palettes/brendan_1b.gbapal");

@@ -65,11 +65,9 @@ BattleFrontier_BattlePikeLobby_Frlg_EventScript_GiveBattlePoints::
 	call EventScript_RestorePrevTextColor
 	message BattleFrontier_BattlePikeLobby_Frlg_Text_ShallRecordResults
 	waitmessage
-	call EventScript_SaveTextColorUseDefault
 	pike_save 0
 	playse SE_SAVE
 	waitse
-	call EventScript_RestorePrevTextColor
 	msgbox BattleFrontier_BattlePikeLobby_Frlg_Text_LookForwardToSeeingYou, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
