@@ -60,6 +60,7 @@
 #include "constants/event_objects.h"
 #include "constants/expansion.h"
 #include "constants/flags.h"
+#include "constants/flags_frlg.h"
 #include "constants/items.h"
 #include "constants/map_groups.h"
 #include "constants/rgb.h"
@@ -106,6 +107,7 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_FRLG,
 };
 
 enum DebugBattleType
@@ -730,6 +732,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING]      = { COMPOUND_STRING("Toggle {STR_VAR_1}Catching OFF"),    DebugAction_ToggleFlag, DebugAction_FlagsVars_CatchingOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE]       = { COMPOUND_STRING("Toggle {STR_VAR_1}Bag Use OFF"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_BagUseOnOff },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_FRLG] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier (FRLG)"), DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierAccessFrlg },
     { NULL }
 };
 
@@ -2558,6 +2561,26 @@ static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_SYS_FRONTIER_PASS);
+}
+
+static void DebugAction_FlagsVars_ToggleFrontierAccessFrlg(u8 taskId)
+{
+    if (IS_FRLG)
+    {
+        if (FlagGet(FLAG_BATTLE_FRONTIER_UNLOCKED))
+        {
+            PlaySE(SE_PC_OFF);
+            VarSet(VAR_MAP_SCENE_VERMILION_CITY, 1);
+            VarSet(VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1);
+            AddBagItem(ITEM_SS_TICKET, 1);
+            AddBagItem(ITEM_RAINBOW_PASS, 1);
+        }
+        else
+            PlaySE(SE_PC_LOGIN);
+        FlagToggle(FLAG_BATTLE_FRONTIER_UNLOCKED);
+        VarSet(VAR_MAP_SCENE_VERMILION_CITY, 3);
+        VarSet(VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5);
+    }
 }
 
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)
