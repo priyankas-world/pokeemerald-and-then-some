@@ -3,6 +3,12 @@
 This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansion) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because of their commitment to preserve human-only contributions in rom hacking, and I intend to follow suit in this passion project of mine. This branch contains mostly optional features (specific to Fire Red and Leaf Green) that can be toggled on or off, and a few minor fixes.
 
 ## Features in this branch
+### Cool Fun Things
+- **Battle Frontier in FRLG, adapted from [`pokefirered-expansion`](https://github.com/cawtds/pokefirered-expansion) implementation**
+    - Yay! The Battle Frontier is accessible in FRLG!
+    - The flag to unlock the Battle Frontier is not set during normal gameplay, it can only be set within the debug menu. (That's for you, the developer or whomever, to incorporate wherever you'd like within the storyline)
+    - When unlocked, it can be reached via ferry from Vermilion City.
+
 ### Text Decap Script
 For more info and how to run, check out the [Decap README](decap/README.md) it's toggled off by default, but running the script will enable it in the game.
 
@@ -37,6 +43,9 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
     - As of now, this feature is available only in FRLG
     - Um... I noticed the special vars in `vars_frlg.h` were unused, even when building FR/LG. I decided to repurpose the unknown/unused special var `0x8014` for `VAR_TEXT_COLOR`. Previous text color is now stored in a temporary var, so there is no need to occupy another special var. I chose this implementation because I want to incorporate Pokémon contests in FRLG at some point, so I need to preserve the contest-specific special vars. No problems with it so far.
     - NPC color text functions adapted from `pokefirered-expansion` [`field_specials.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/field_specials.c)
+- New debug menu options for FRLG
+    - Rename rival
+    - Battle frontier access (and consequently, the Rainbow Pass)
 
 ### Fixes
 - A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases (which I discovered when I was poking around the code)
@@ -58,6 +67,7 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 ### To-do
 - Update message box border gfx (currently uses Emerald-style gfx)...and possibly add customization
 - The narrow/small text looks odd at times when lengthy names need to be squashed to fit on the screen. Figuring out a way to mitigate this.
+- Battle Frontier locations in FRLG use RSE graphics. Kinda necessary for the overworld, but the NPCs look odd next to the player character. Might change this so that the generic NPCs use FRLG sprites.
 
 
 # About `pokeemerald-expansion`

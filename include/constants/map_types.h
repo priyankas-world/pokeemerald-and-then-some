@@ -13,6 +13,7 @@ enum MapType
     MAP_TYPE_UNKNOWN, // Not used by any map.
     MAP_TYPE_INDOOR,
     MAP_TYPE_SECRET_BASE,
+    MAP_TYPE_OUTDOOR, // for an outdoor area that the game considers "indoor", e.g. ship deck or rooftops
 };
 
 enum MapBattleScene
