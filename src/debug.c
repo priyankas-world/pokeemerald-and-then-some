@@ -60,7 +60,6 @@
 #include "constants/event_objects.h"
 #include "constants/expansion.h"
 #include "constants/flags.h"
-#include "constants/flags_frlg.h"
 #include "constants/items.h"
 #include "constants/map_groups.h"
 #include "constants/rgb.h"
@@ -333,6 +332,7 @@ static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
 static void DebugAction_FlagsVars_BagUseOnOff(u8 taskId);
 static void DebugAction_FlagsVars_CatchingOnOff(u8 taskId);
 static void DebugAction_FlagsVars_RunningShoes(u8 taskId);
+static void DebugAction_FlagsVars_ToggleFrontierAccessFrlg(u8 taskId);
 
 static void DebugAction_Give_Item(u8 taskId);
 static void DebugAction_Give_Item_SelectId(u8 taskId);

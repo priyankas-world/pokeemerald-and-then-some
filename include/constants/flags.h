@@ -2359,6 +2359,7 @@
 #define FLAG_DEFEATED_AGATHA          0
 #define FLAG_DEFEATED_LANCE           0
 #define FLAG_DEFEATED_CHAMP           0
+#define FLAG_BATTLE_FRONTIER_UNLOCKED 0
 
 #define FLAG_0x82A                                                  0
 #define FLAG_0x82B                                                  0
