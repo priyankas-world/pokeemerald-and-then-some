@@ -104,11 +104,19 @@ BattleFrontier_BattleArenaLobby_Frlg_EventScript_ResumeChallenge::
 	textcolor NPC_TEXT_COLOR_MALE
 	message BattleFrontier_BattleArenaLobby_Frlg_Text_LookingForwardToArrivalSaveGame
 	waitmessage
+<<<<<<< HEAD
+=======
+	call EventScript_SaveTextColorUseDefault
+>>>>>>> frlg_fixes
 	arena_save CHALLENGE_STATUS_SAVING
 	playse SE_SAVE
 	waitse
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+<<<<<<< HEAD
+=======
+	call EventScript_RestorePrevTextColor
+>>>>>>> frlg_fixes
 	goto BattleFrontier_BattleArenaLobby_Frlg_EventScript_EnterChallenge
 
 BattleFrontier_BattleArenaLobby_Frlg_EventScript_Attendant::

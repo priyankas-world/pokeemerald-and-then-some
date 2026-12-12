@@ -649,7 +649,7 @@ static void InitTMCaseListMenuItems(void)
         sListMenuItemsBuffer[i].id = i;
     }
     sListMenuItemsBuffer[i].name = gText_Close;
-    sListMenuItemsBuffer[i].id = ITEM_LIST_END;
+    sListMenuItemsBuffer[i].id = LIST_CANCEL;
 
     gMultiuseListMenuTemplate.items = sListMenuItemsBuffer;
     gMultiuseListMenuTemplate.totalItems = sTMCaseDynamicResources->numTMs + 1; // +1 for Cancel

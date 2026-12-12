@@ -639,4 +639,7 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+<<<<<<< HEAD
 	def_special SetFixedCamera
+=======
+>>>>>>> frlg_fixes

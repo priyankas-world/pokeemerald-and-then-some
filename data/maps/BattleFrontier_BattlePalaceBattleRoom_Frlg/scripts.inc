@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+=======
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_PALACE_BATTLE_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
+@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by tower_setopponent.
+
+>>>>>>> frlg_fixes
 BattleFrontier_BattlePalaceBattleRoom_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattlePalaceBattleRoom_Frlg_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePalaceBattleRoom_Frlg_OnFrame
@@ -17,10 +25,18 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetPlayerGfx::
 
 @ The opponent's gfx are set to the players by default
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetPlayerGfxMale::
+<<<<<<< HEAD
+=======
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RED_NORMAL
+>>>>>>> frlg_fixes
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RED_NORMAL
 	return
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetPlayerGfxFemale::
+<<<<<<< HEAD
+=======
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL
+>>>>>>> frlg_fixes
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_GREEN_NORMAL
 	return
 
@@ -29,11 +45,18 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_OnFrame:
 	.2byte 0
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_EnterRoom::
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
 	showobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_BeginChallenge
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_PlayerReturnToChallenge
+=======
+	showobjectat LOCALID_PALACE_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM_FRLG	
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_BeginChallenge
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_PlayerReturnToChallenge
+>>>>>>> frlg_fixes
 	waitmovement 0
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceDown
 	setvar VAR_TEMP_2, 1
@@ -41,8 +64,12 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_EnterRoom::
 	goto BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_AskReadyForOpponent
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_BeginChallenge::
+<<<<<<< HEAD
 	special SetFixedCamera
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_PlayerEnterRoom
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_PlayerEnterRoom
+>>>>>>> frlg_fixes
 	waitmovement 0
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_NextOpponentEnter::
 	tower_setopponent
@@ -69,7 +96,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	applymovement LOCALID_PALACE_BATTLE_OPPONENT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_OpponentExit
 	waitmovement 0
 	removeobject LOCALID_PALACE_BATTLE_OPPONENT
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceDown
 	waitmovement 0
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_LetMeRestoreYourMons, MSGBOX_DEFAULT
@@ -138,7 +169,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_AskRetireChallenge::
 	case MULTI_B_PRESSED, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_AskReadyForOpponent
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_ContinueChallenge::
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
 	closemessage
 	goto BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_NextOpponentEnter
@@ -186,7 +221,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_BattleSpenser::
 	call BattleFrontier_Frlg_EventScript_SetBrainObjectGfx
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_AnnounceArrivalOfSpenser, MSGBOX_DEFAULT
 	closemessage
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceRight
 	setobjectxyperm LOCALID_PALACE_BATTLE_OPPONENT, 15, 1
 	addobject LOCALID_PALACE_BATTLE_OPPONENT
@@ -216,7 +255,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedSpenserSilver::
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_WarpToLobbyWon
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_SpenserPostSilverBattle, MSGBOX_DEFAULT
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceDown
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_LetsSeeFrontierPass, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
@@ -226,7 +269,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedSpenserSilver::
 	frontier_givesymbol
 	applymovement LOCALID_PALACE_BATTLE_OPPONENT, Common_Movement_WalkInPlaceLeft
 	waitmovement 0
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, Common_Movement_WalkInPlaceFasterRight
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_SpenserAwaitNextTime, MSGBOX_DEFAULT
@@ -248,7 +295,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedSpenserGold::
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_WarpToLobbyWon
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_SpenserYourTeamIsAdmirable, MSGBOX_DEFAULT
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceDown
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_HurryWithFrontierPass, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
@@ -258,7 +309,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedSpenserGold::
 	frontier_givesymbol
 	applymovement LOCALID_PALACE_BATTLE_OPPONENT, Common_Movement_WalkInPlaceLeft
 	waitmovement 0
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+=======
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, Common_Movement_WalkInPlaceFasterRight
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox BattleFrontier_BattlePalaceBattleRoom_Frlg_Text_SpenserComeSeeMeAgain, MSGBOX_DEFAULT
@@ -284,7 +339,10 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetUpRoomObjects::
 	hideobjectat LOCALID_PALACE_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM_FRLG	
 	call BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetPlayerGfx
 	setvar VAR_TEMP_1, 1
+<<<<<<< HEAD
 	setobjectxy LOCALID_PLAYER, 1, 9
+=======
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible
 	removeobject LOCALID_PALACE_BATTLE_OPPONENT
 	applymovement LOCALID_PALACE_DUSCLOPS, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible

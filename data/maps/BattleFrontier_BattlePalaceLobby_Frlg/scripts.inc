@@ -103,11 +103,19 @@ BattleFrontier_BattlePalaceLobby_Frlg_EventScript_ResumeChallenge::
 	msgbox BattleFrontier_BattlePalaceLobby_Frlg_Text_WeHaveBeenWaiting, MSGBOX_DEFAULT
 	message BattleFrontier_BattlePalaceLobby_Frlg_Text_MustSaveBeforeChallenge
 	waitmessage
+<<<<<<< HEAD
+=======
+	call EventScript_SaveTextColorUseDefault
+>>>>>>> frlg_fixes
 	palace_save CHALLENGE_STATUS_SAVING
 	playse SE_SAVE
 	waitse
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+<<<<<<< HEAD
+=======
+	call EventScript_RestorePrevTextColor
+>>>>>>> frlg_fixes
 	goto BattleFrontier_BattlePalaceLobby_Frlg_EventScript_EnterChallenge
 
 BattleFrontier_BattlePalaceLobby_Frlg_EventScript_SinglesAttendant::

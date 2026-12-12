@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+=======
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_FACTORY_BATTLE_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_F.
+@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by factory_setopponentgfx.
+
+>>>>>>> frlg_fixes
 BattleFrontier_BattleFactoryBattleRoom_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleFactoryBattleRoom_Frlg_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleFactoryBattleRoom_Frlg_OnWarp
@@ -6,6 +14,12 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_MapScripts::
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_OnTransition:
 	frontier_settrainers
+<<<<<<< HEAD
+=======
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxMale
+	call_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxFemale
+>>>>>>> frlg_fixes
 	frontier_getbrainstatus
 	copyvar VAR_TEMP_F, VAR_RESULT
 	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetUpFactoryHeadObj
@@ -22,12 +36,27 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_OnWarp:
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_HideObjects::
 	setvar VAR_TEMP_1, 1
+<<<<<<< HEAD
 	hideobjectat LOCALID_FACTORY_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG	
+=======
+	hideobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG	
+>>>>>>> frlg_fixes
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects
 	hideobjectat LOCALID_FACTORY_BATTLE_OPPONENT, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects::
 	end
 
+<<<<<<< HEAD
+=======
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxMale::
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_RED_NORMAL
+	return
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_GREEN_NORMAL
+	return
+
+>>>>>>> frlg_fixes
 BattleFrontier_BattleFactoryBattleRoom_Frlg_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoom
 	.2byte 0
@@ -36,6 +65,10 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBatt
 	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_GetAMoveOn, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_NolandMoveToBattle
+<<<<<<< HEAD
+=======
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
 	waitmovement 0
 	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_ScientistsFaceBattle
@@ -44,6 +77,10 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBatt
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoom::
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBattle
+<<<<<<< HEAD
+=======
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
+>>>>>>> frlg_fixes
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerEnterRoom
 	waitmovement 0
 	call BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_ScientistsFaceBattle
@@ -107,12 +144,19 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandSilver::
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyLost
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandSilver::
+<<<<<<< HEAD
 	special SetFixedCamera
+=======
+>>>>>>> frlg_fixes
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
 	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_NolandLetsSeeFrontierPass, MSGBOX_DEFAULT
 	closemessage
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
+=======
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
+>>>>>>> frlg_fixes
 	waitmovement 0
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_ReceivedKnowledgeSymbol
@@ -134,12 +178,19 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandGold::
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyLost
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNolandGold::
+<<<<<<< HEAD
 	special SetFixedCamera
+=======
+>>>>>>> frlg_fixes
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_DefeatedNoland
 	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_OutOfMyLeagueLetsSeePass, MSGBOX_DEFAULT
 	waitmessage
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
+=======
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_PlayerApproachNoland
+>>>>>>> frlg_fixes
 	waitmovement 0
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_KnowledgeSymbolTookGoldenShine

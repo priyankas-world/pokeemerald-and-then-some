@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+=======
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_TOWER_MULTI_CORRIDOR_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_F.
+@ The graphics of the partner are represented with VAR_OBJ_GFX_ID_E, which will ultimately be set by tower_setpartnergfx.
+
+>>>>>>> frlg_fixes
 BattleFrontier_BattleTowerMultiCorridor_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiCorridor_Frlg_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiCorridor_Frlg_OnWarp
@@ -12,10 +20,23 @@ BattleFrontier_BattleTowerMultiCorridor_Frlg_OnTransition:
 BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_SetObjGfx::
 	tower_setpartnergfx
 	checkplayergender
+<<<<<<< HEAD
 	return
 
 BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_SetLinkPlayerGfx::
 	hideobjectat LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG
+=======
+	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_SetPlayerGfxFemale
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_RED_NORMAL
+	return
+
+BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_GREEN_NORMAL
+	return
+
+BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_SetLinkPlayerGfx::
+	special SetBattleTowerLinkPlayerGfx
+>>>>>>> frlg_fixes
 	return
 
 BattleFrontier_BattleTowerMultiCorridor_Frlg_OnWarp:
@@ -35,17 +56,26 @@ BattleFrontier_BattleTowerMultiCorridor_Frlg_OnFrame:
 
 BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_EnterCorridor::
 	lockall
+<<<<<<< HEAD
 	special SetFixedCamera
+=======
+>>>>>>> frlg_fixes
 	setflag FLAG_ENABLE_MULTI_CORRIDOR_DOOR
 	setvar VAR_0x8004, 14  @ x coord of far door, used by DrawDoor
 	setvar VAR_0x8005, 1   @ y coord of far door, used by DrawDoor
 	opendoor 1, 1
 	waitdooranim
 	clearflag FLAG_ENABLE_MULTI_CORRIDOR_DOOR
+<<<<<<< HEAD
 	setobjectxy LOCALID_PLAYER, 1, 1
 	showobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG	
 	showobjectat LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG	
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_ExitElevator
+=======
+	showobjectat LOCALID_TOWER_MULTI_CORRIDOR_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG	
+	showobjectat LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR_FRLG	
+	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_ExitElevator
+>>>>>>> frlg_fixes
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_ExitElevator
 	waitmovement 0
 	setflag FLAG_ENABLE_MULTI_CORRIDOR_DOOR
@@ -54,7 +84,11 @@ BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_EnterCorridor::
 	closedoor 1, 1
 	waitdooranim
 	clearflag FLAG_ENABLE_MULTI_CORRIDOR_DOOR
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_PlayerWalkToDoor
+=======
+	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_PlayerWalkToDoor
+>>>>>>> frlg_fixes
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_PartnerWalkToDoor
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_ATTENDANT_2, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_PlayerAttendantWalkToDoor
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_ATTENDANT_1, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_PartnerAttendantWalkToDoor
@@ -67,7 +101,11 @@ BattleFrontier_BattleTowerMultiCorridor_Frlg_EventScript_EnterCorridor::
 	waitdooranim
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_ATTENDANT_2, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_AttendantEnterDoor
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_ATTENDANT_1, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_AttendantEnterDoor
+<<<<<<< HEAD
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_TrainerEnterDoor
+=======
+	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PLAYER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_TrainerEnterDoor
+>>>>>>> frlg_fixes
 	applymovement LOCALID_TOWER_MULTI_CORRIDOR_PARTNER, BattleFrontier_BattleTowerMultiCorridor_Frlg_Movement_TrainerEnterDoor
 	waitmovement 0
 	closedoor 7, 1

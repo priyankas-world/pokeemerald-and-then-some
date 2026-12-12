@@ -162,10 +162,18 @@ BattleFrontier_BattleTowerLobby_Frlg_EventScript_ResumeChallenge::
 	waitmessage
 	message BattleFrontier_BattleTowerLobby_Frlg_Text_ProgressWillBeSaved
 	waitmessage
+<<<<<<< HEAD
+=======
+	call EventScript_SaveTextColorUseDefault
+>>>>>>> frlg_fixes
 	tower_save CHALLENGE_STATUS_SAVING
 	playse SE_SAVE
 	waitse
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
+<<<<<<< HEAD
+=======
+	call EventScript_RestorePrevTextColor
+>>>>>>> frlg_fixes
 	goto BattleFrontier_BattleTowerLobby_Frlg_EventScript_EnterElevator
 	end
 
