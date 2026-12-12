@@ -105,20 +105,12 @@ BattleFrontier_BattleFactoryLobby_Frlg_EventScript_ResumeChallenge::
 	textcolor NPC_TEXT_COLOR_MALE
 	message BattleFrontier_BattleFactoryLobby_Frlg_Text_WaitingForYouToResume
 	waitmessage
-<<<<<<< HEAD
-=======
-	call EventScript_SaveTextColorUseDefault
->>>>>>> frlg_fixes
 	factory_save CHALLENGE_STATUS_SAVING
 	playse SE_SAVE
 	waitse
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
 	setvar VAR_0x8006, 2
-<<<<<<< HEAD
-=======
-	call EventScript_RestorePrevTextColor
->>>>>>> frlg_fixes
 	goto BattleFrontier_BattleFactoryLobby_Frlg_EventScript_EnterChallenge
 
 BattleFrontier_BattleFactoryLobby_Frlg_EventScript_SinglesAttendant::

@@ -117,13 +117,7 @@ BattleFrontier_BattleDomeLobby_Frlg_EventScript_ResumeChallenge::
 	msgbox BattleFrontier_BattleDomeLobby_Frlg_Text_WeveBeenWaitingForYou, MSGBOX_DEFAULT
 	message BattleFrontier_BattleDomeLobby_Frlg_Text_OkayToSaveBeforeChallenge2
 	waitmessage
-<<<<<<< HEAD
 	dome_save CHALLENGE_STATUS_SAVING
-=======
-	call EventScript_SaveTextColorUseDefault
-	dome_save CHALLENGE_STATUS_SAVING
-	playse SE_SAVE
->>>>>>> frlg_fixes
 	waitse
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255

@@ -217,10 +217,7 @@ BattleFrontier_BattleDomePreBattleRoom_Frlg_EventScript_ReadyForTuckerGoldShort:
 
 BattleFrontier_BattleDomePreBattleRoom_Frlg_EventScript_ReturnFromBattle::
 	setvar VAR_TEMP_0, 1
-<<<<<<< HEAD
 	textcolor NPC_TEXT_COLOR_FEMALE
-=======
->>>>>>> frlg_fixes
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Frlg_Text_RestoreMonsToFullHealth, MSGBOX_DEFAULT
 	special LoadPlayerParty
 	frontier_setpartyorder FRONTIER_PARTY_SIZE
