@@ -20,7 +20,6 @@ BattleFrontier_BattleArenaBattleRoom_OnFrame:
 BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom::
 	lockall
 	special SetFixedCamera
-	showobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter
 	waitmovement 0
 	frontier_get FRONTIER_DATA_BATTLE_NUM
@@ -368,6 +367,7 @@ BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner::
 	return
 
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter:
+	set_visible
 	walk_right
 	walk_right
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong:
@@ -441,12 +441,16 @@ BattleFrontier_BattleArenaBattleRoom_OnWarp:
 	.2byte 0
 
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects::
-	hideobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
+	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_SetInvisible
 	removeobject LOCALID_ARENA_BATTLE_OPPONENT
 	setobjectxy LOCALID_PLAYER, 0, 6
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_SetInvisibleFacingRight
 	setvar VAR_TEMP_1, 1
 	end
+
+BattleFrontier_BattleArenaBattleRoom_Movement_SetInvisible:
+	set_invisible
+	step_end
 
 BattleFrontier_BattleArenaBattleRoom_Movement_SetInvisibleFacingRight:
 	face_right

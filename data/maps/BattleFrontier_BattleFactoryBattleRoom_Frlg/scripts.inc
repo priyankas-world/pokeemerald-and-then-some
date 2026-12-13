@@ -22,7 +22,7 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_OnWarp:
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_HideObjects::
 	setvar VAR_TEMP_1, 1
-	hideobjectat LOCALID_FACTORY_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG	
+	applymovement LOCALID_FACTORY_BATTLE_PLAYER, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_SetInvisible	
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects
 	hideobjectat LOCALID_FACTORY_BATTLE_OPPONENT, MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM_FRLG
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EndHideObjects::
@@ -199,6 +199,10 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_NolandMoveToBattle:
 	walk_up
 	walk_up
 	face_left
+	step_end
+
+BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_SetInvisible:
+	set_invisible
 	step_end
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobby::

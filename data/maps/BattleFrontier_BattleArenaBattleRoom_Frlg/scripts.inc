@@ -441,12 +441,16 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_OnWarp:
 	.2byte 0
 
 BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_SetUpRoomObjects::
-	hideobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
+	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_SetInvisible
 	removeobject LOCALID_ARENA_BATTLE_OPPONENT
 	setobjectxy LOCALID_PLAYER, 0, 6
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_SetInvisibleFacingRight
 	setvar VAR_TEMP_1, 1
 	end
+
+BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_SetInvisible:
+	set_invisible
+	step_end
 
 BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_SetInvisibleFacingRight:
 	face_right

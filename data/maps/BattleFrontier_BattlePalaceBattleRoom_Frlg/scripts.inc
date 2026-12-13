@@ -29,8 +29,6 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_OnFrame:
 	.2byte 0
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_EnterRoom::
-	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_FaceUp
-	showobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_BeginChallenge
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_PlayerReturnToChallenge
@@ -281,11 +279,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_OnWarp:
 	.2byte 0
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetUpRoomObjects::
-	hideobjectat LOCALID_PALACE_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM_FRLG	
+	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible	
 	call BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_SetPlayerGfx
 	setvar VAR_TEMP_1, 1
 	setobjectxy LOCALID_PLAYER, 1, 9
-	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisibleFacingUp
 	removeobject LOCALID_PALACE_BATTLE_OPPONENT
 	applymovement LOCALID_PALACE_DUSCLOPS, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible
 	applymovement LOCALID_PALACE_AZURILL, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible
@@ -322,6 +320,11 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_ReadyFor7thOpponent::
 	return
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisible:
+	set_invisible
+	step_end
+
+BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_SetInvisibleFacingUp:
+	face_up
 	set_invisible
 	step_end
 
