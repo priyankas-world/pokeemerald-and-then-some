@@ -133,6 +133,7 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_DefeatedOpponent::
 	waitstate
 
 BattleFrontier_BattleDomeBattleRoom_EventScript_WonTourney::
+	special SetFixedCamera
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_PlayerApproachAudience
 	waitmovement 0
 	frontier_get FRONTIER_DATA_LVL_MODE
@@ -459,7 +460,6 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_EndSetUpObjects::
 	end
 
 BattleFrontier_BattleDomeBattleRoom_OnResume:
-	special SetFixedCamera
 	call_if_eq VAR_TEMP_9, 1, BattleFrontier_BattleDomeBattleRoom_EventScript_CallAddAudience
 	end
 

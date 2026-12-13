@@ -133,6 +133,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	waitstate
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_WonTourney::
+	special SetFixedCamera
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerApproachAudience
 	waitmovement 0
 	frontier_get FRONTIER_DATA_LVL_MODE
