@@ -819,7 +819,7 @@ static void TMCaseSetup_GetTMCount(void)
     sTMCaseDynamicResources->numTMs = 0;
     for (i = 0; i < pocket->capacity; i++)
     {
-        if (pocket->itemSlots[i].itemId == ITEM_NONE)
+        if (pocket->itemSlots[i].itemId == ITEM_LIST_END)
             break;
         sTMCaseDynamicResources->numTMs++;
     }
@@ -906,7 +906,7 @@ static void Task_HandleListInput(u8 taskId)
             if (JOY_NEW(SELECT_BUTTON) && sTMCaseStaticResources.allowSelectClose == TRUE)
             {
                 PlaySE(SE_SELECT);
-                gSpecialVar_ItemId = ITEM_NONE;
+                gSpecialVar_ItemId = ITEM_LIST_END;
                 Task_BeginFadeOutFromTMCase(taskId);
             }
             else
@@ -917,7 +917,7 @@ static void Task_HandleListInput(u8 taskId)
                     break;
                 case LIST_CANCEL:
                     PlaySE(SE_SELECT);
-                    gSpecialVar_ItemId = ITEM_NONE;
+                    gSpecialVar_ItemId = ITEM_LIST_END;
                     Task_BeginFadeOutFromTMCase(taskId);
                     break;
                 default:
@@ -1393,7 +1393,7 @@ static void PrintMoveInfo(enum Item itemId)
 {
 
     FillWindowPixelRect(WIN_MOVE_INFO, 0, 0, 0, 40, 48);
-    if (itemId == ITEM_NONE)
+    if (itemId == ITEM_LIST_END)
     {
         for (u32 i = 0; i < 4; i++)
             TMCase_Print(WIN_MOVE_INFO, FONT_NORMAL, gText_ThreeDashes, 7, 12 * i, 0, 0, TEXT_SKIP_DRAW, COLOR_MOVE_INFO);
@@ -1473,7 +1473,7 @@ static u8 CreateDiscSprite(enum Item itemId)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_Disc, DISC_BASE_X, DISC_BASE_Y, 0);
     u8 tmIdx;
-    if (itemId == ITEM_NONE)
+    if (itemId == ITEM_LIST_END)
     {
         SetDiscSpritePosition(&gSprites[spriteId], DISC_HIDDEN);
         return spriteId;
