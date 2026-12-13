@@ -1412,7 +1412,7 @@ static void BagListMenuGetItemNameColored(u8 *dest, enum Item itemId)
         StringCopy(dest, sListItemTextColor_RegularItem);
 
     end = StringAppend(dest, GetItemName(itemId));
-    PrependFontIdToFit(dest, end, FONT_NARROW, 61);
+    PrependFontIdToFit(dest, end, FONT_NORMAL, 61);
 }
 
 static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
