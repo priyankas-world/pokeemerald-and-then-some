@@ -13,6 +13,7 @@ BattleFrontier_BattlePalaceCorridor_Frlg_EventScript_WalkThroughCorridor::
 	waitmovement 0
 	lockall
 	palace_getcomment
+	textcolor NPC_TEXT_COLOR_MALE
 	call_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceCorridor_Frlg_EventScript_RandomComment1
 	call_if_eq VAR_RESULT, 1, BattleFrontier_BattlePalaceCorridor_Frlg_EventScript_RandomComment2
 	call_if_eq VAR_RESULT, 2, BattleFrontier_BattlePalaceCorridor_Frlg_EventScript_RandomComment3

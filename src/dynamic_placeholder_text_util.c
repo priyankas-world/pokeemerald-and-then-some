@@ -12,6 +12,9 @@ static EWRAM_DATA const u8 *sStringPointers[8] = {0};
 
 u8 GetNpcTextColorByGfxId(u16 gfxId)
 {
+    if (DISABLE_GENDER_TEXT_COLOR)
+        return NPC_TEXT_COLOR_NEUTRAL;
+
     switch (gfxId)
     {
     case OBJ_EVENT_GFX_BRENDAN_NORMAL:

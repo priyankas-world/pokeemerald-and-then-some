@@ -43,7 +43,7 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
     - As of now, this feature is available only in FRLG
     - Um... I noticed the special vars in `vars_frlg.h` were unused, even when building FR/LG. I decided to repurpose the unknown/unused special var `0x8014` for `VAR_TEXT_COLOR`. Previous text color is now stored in a temporary var, so there is no need to occupy another special var. I chose this implementation because I want to incorporate Pokémon contests in FRLG at some point, so I need to preserve the contest-specific special vars. No problems with it so far.
     - NPC color text functions adapted from `pokefirered-expansion` [`field_specials.c`](https://github.com/cawtds/pokefirered-expansion/blob/master/src/field_specials.c)
-- New debug menu options for FRLG
+- **New debug menu options for FRLG**
     - Rename rival
     - Battle frontier access (and consequently, the Rainbow Pass)
 
@@ -59,6 +59,7 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 - Fixed the French spoken by one of the sailors on the S.S. Anne; he now refers to the female player as "ma petite" (feminine) instead of "mon petit" (masculine)
 - Changed `maxShowed`/`MaxShowed`/`MAXSHOWED` to `maxShown`/`MaxShowed`/`MAXSHOWN`
 - Changed `pallete` to `palette` in `PrintMoneyAmountInMoneyBoxWithBorder` in `money.c` and `money.h`
+- Fixed spelling errors in some .md files
 
 ### In progress
 - Character customization!!! It's on another branch because there were some tradeoffs regarding the palette number limit.
@@ -66,8 +67,7 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 
 ### To-do
 - Update message box border gfx (currently uses Emerald-style gfx)...and possibly add customization
-- The narrow/small text looks odd at times when lengthy names need to be squashed to fit on the screen. Figuring out a way to mitigate this.
-- Battle Frontier locations in FRLG use RSE graphics. Kinda necessary for the overworld, but the NPCs look odd next to the player character. Might change this so that the generic NPCs use FRLG sprites.
+- Battle Frontier locations in FRLG use RSE graphics. Kinda necessary for the overworld bg tiles, but the NPCs look odd next to the player character. Might change this so that the generic NPCs use FRLG sprites.
 
 
 # About `pokeemerald-expansion`

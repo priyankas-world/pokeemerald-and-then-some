@@ -138,7 +138,11 @@ BattlePyramid_FindItemBallEnd::
 	end
 
 BattlePyramid_Retire::
+#if IS_FRLG
+	goto BattleFrontier_BattlePyramid_Frlg_EventScript_WarpToLobbyLost
+#else
 	goto BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+#endif
 
 @ Also used by Trainer Hill
 BattleFacility_TrainerBattle_PlaceholderText:
