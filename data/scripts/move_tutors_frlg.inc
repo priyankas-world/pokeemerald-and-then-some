@@ -462,7 +462,9 @@ EventScript_BodySlamTaught::
 TwoIsland_CapeBrink_House_EventScript_StarterTutor::
 	lock
 	faceplayer
+.if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK, CapeBrinkTutor_EventScript_TaughtAllMoves
+.endif
 	goto_if_set FLAG_TEMP_2, CapeBrinkTutor_EventScript_MoveJustTaught
 	bufferleadmonspeciesname STR_VAR_1
 	msgbox Text_UltimateMoveThatMon
@@ -503,7 +505,9 @@ CapeBrinkTutor_EventScript_TaughtMove::
 
 CapeBrinkTutor_EventScript_LearnedAllMoves::
 	msgbox Text_PassedOnEverythingIKnow
+.if I_REUSABLE_TMS == FALSE
 	setflag FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK
+.endif
 	release
 	end
 
