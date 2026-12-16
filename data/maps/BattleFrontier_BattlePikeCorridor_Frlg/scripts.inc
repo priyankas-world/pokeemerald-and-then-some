@@ -16,6 +16,7 @@ BattleFrontier_BattlePikeCorridor_Frlg_EventScript_EnterCorridor::
 	applymovement LOCALID_PIKE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePikeCorridor_Frlg_Movement_AttendantEnterCorridor
 	waitmovement 0
 	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattlePikeCorridor_Frlg_Text_YourChallengeHasBegun, MSGBOX_DEFAULT
 	closemessage
 	releaseall

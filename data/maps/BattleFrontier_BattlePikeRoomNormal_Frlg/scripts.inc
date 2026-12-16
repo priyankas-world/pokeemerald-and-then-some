@@ -27,6 +27,7 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_EnterSingleBattleRoom::
 	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Frlg_Movement_ApproachPlayer
 	waitmovement 0
 	pike_gettrainerintro 0
+	setlocalnpctextcolor LOCALID_PIKE_ROOM_NPC_1
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
@@ -55,6 +56,7 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_EnterHardBattleRoom::
 	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Frlg_Movement_ApproachPlayer
 	waitmovement 0
 	pike_gettrainerintro 0
+	setlocalnpctextcolor LOCALID_PIKE_ROOM_NPC_1
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
@@ -73,6 +75,7 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_WonHardBattle::
 	waitmovement 0
 	lock
 	faceplayer
+	setlocalnpctextcolor LOCALID_PIKE_ROOM_NPC_2
 	msgbox BattleFrontier_BattlePikeRoomNormal_Frlg_Text_RestoreToFullHealth, MSGBOX_DEFAULT
 	playfanfare MUS_HEAL
 	waitfanfare
@@ -88,6 +91,7 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_EnterBrainRoom::
 	delay 22
 	lockall
 	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Frlg_Movement_PreQueenHealNPCApproachPlayer
+	setlocalnpctextcolor LOCALID_PIKE_ROOM_NPC_2
 	waitmovement 0
 	pike_prequeenheal
 	switch VAR_RESULT
@@ -122,6 +126,7 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_LucyEnter::
 	waitse
 	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Frlg_Movement_LucyEnter
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
 	pike_getbrainstatus
 	switch VAR_RESULT
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_IntroLucyGold
@@ -140,13 +145,16 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_BattleLucySilver::
 BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucySilver::
 	frontier_getsymbols
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucy
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattlePikeRoomNormal_Frlg_Text_LucyShowMeFrontierPass, MSGBOX_DEFAULT
 	waitmessage
 	playfanfare MUS_OBTAIN_SYMBOL
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message BattleFrontier_BattlePikeRoomNormal_Frlg_Text_ReceivedLuckSymbol
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattlePikeRoomNormal_Frlg_Text_AllThereIsDisappear, MSGBOX_DEFAULT
 	closemessage
 	goto BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucy
@@ -165,13 +173,16 @@ BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_BattleLucyGold::
 BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucyGold::
 	frontier_getsymbols
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucy
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattlePikeRoomNormal_Frlg_Text_LucyFrontierPass, MSGBOX_DEFAULT
 	waitmessage
 	playfanfare MUS_OBTAIN_SYMBOL
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message BattleFrontier_BattlePikeRoomNormal_Frlg_Text_LuckSymbolTookGoldenShine
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattlePikeRoomNormal_Frlg_Text_IWontForget, MSGBOX_DEFAULT
 	closemessage
 	goto BattleFrontier_BattlePikeRoomNormal_Frlg_EventScript_DefeatedLucy

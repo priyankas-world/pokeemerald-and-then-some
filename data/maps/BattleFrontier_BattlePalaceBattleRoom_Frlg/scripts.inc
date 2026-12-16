@@ -55,6 +55,7 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_NextOpponentEnter::
 	applymovement LOCALID_PALACE_BATTLE_OPPONENT, BattleFrontier_BattlePalaceBattleRoom_Frlg_Movement_OpponentEnter
 	waitmovement 0
 	palace_getopponentintro
+	setlocalnpctextcolor LOCALID_PALACE_BATTLE_OPPONENT
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	call BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DoPalaceBattle
@@ -65,6 +66,7 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_WarpToLobbyLost::
 	goto BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_WarpToLobby
 
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedOpponent::
+	textcolor NPC_TEXT_COLOR_MALE
 	call BattleFrontier_Frlg_EventScript_IncrementWinStreak
 	frontier_get FRONTIER_DATA_BATTLE_NUM
 	addvar VAR_RESULT, 1
@@ -85,6 +87,7 @@ BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	waitfanfare
 	special HealPlayerParty
 BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_AskReadyForOpponent::
+	textcolor NPC_TEXT_COLOR_MALE
 	frontier_getbrainstatus
 	copyvar VAR_TEMP_F, VAR_RESULT
 	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattlePalaceBattleRoom_Frlg_EventScript_MavenUpNext

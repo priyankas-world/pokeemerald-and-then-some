@@ -12,6 +12,7 @@
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
+#include "strings.h"
 #include "string_util.h"
 #include "text.h"
 #include "window.h"
@@ -71,6 +72,14 @@ static const u8 sDarkDownArrowTiles[] = INCGFX_U8("graphics/fonts/down_arrow_alt
 static const u8 sUnusedFRLGBlankedDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_blanked_down_arrow.png", ".4bpp");
 static const u8 sUnusedFRLGDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_down_arrow.png", ".4bpp");
 static const u8 sDownArrowYCoords[] = { 0, 1, 2, 1 };
+
+const u8 sText_FontNarrow[] = _("{FONT_NARROW}");
+const u8 sText_FontShort[] = _("{FONT_SHORT}");
+const u8 sText_FontSmallNarrow[] = _("{FONT_SMALL_NARROW}");
+const u8 sText_FontShortNarrow[] = _("{FONT_SHORT_NARROW}");
+const u8 sText_FontNarrower[] = _("{FONT_NARROWER}");
+const u8 sText_FontSmallNarrower[] = _("{FONT_SMALL_NARROWER}");
+const u8 sText_FontShortNarrower[] = _("{FONT_SHORT_NARROWER}");
 
 static const struct GlyphWidthFunc sGlyphWidthFuncs[] =
 {
@@ -2622,6 +2631,22 @@ static const s8 sNarrowerFontIds[] =
     [FONT_SMALL_NARROWER] = -1,
     [FONT_SHORT_NARROW] = FONT_SHORT_NARROWER,
     [FONT_SHORT_NARROWER] = -1,
+};
+
+const u8 *const gFontIdToString[] =
+{
+    [FONT_SMALL] = gText_FontSmall,
+    [FONT_NORMAL] = gText_FontNormal,
+    [FONT_SHORT] = sText_FontShort,
+    [FONT_SHORT_COPY_1] = sText_FontShort,
+    [FONT_SHORT_COPY_2] = sText_FontShort,
+    [FONT_SHORT_COPY_3] = sText_FontShort,
+    [FONT_NARROW] = sText_FontNarrow,
+    [FONT_SMALL_NARROW] = sText_FontSmallNarrow,
+    [FONT_NARROWER] = sText_FontNarrower,
+    [FONT_SMALL_NARROWER] = sText_FontSmallNarrower,
+    [FONT_SHORT_NARROW] = sText_FontShortNarrow,
+    [FONT_SHORT_NARROWER] = sText_FontShortNarrower,
 };
 
 // If the narrowest font ID doesn't fit the text, we still return that

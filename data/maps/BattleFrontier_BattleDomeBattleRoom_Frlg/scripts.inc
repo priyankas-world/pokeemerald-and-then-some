@@ -47,6 +47,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_EnterRoom::
 	call_if_eq VAR_RESULT, DOME_ROUND1, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TryDoAudienceMemberWalkToSeat
 	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayer
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_PlayerHasEnteredDome, MSGBOX_DEFAULT
 	closemessage
@@ -67,12 +68,14 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceReactToPlayer::
 	goto_if_ne VAR_TEMP_E, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTucker
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent::
 	dome_getopponentname
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_PlayerVersusTrainer, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_DOME_PLAYER, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_PlayerStepForward
 	applymovement LOCALID_DOME_OPPONENT, BattleFrontier_BattleDomeBattleRoom_Frlg_Movement_OpponentStepForward
 	waitmovement 0
 	tower_getopponentintro 0
+	setlocalnpctextcolor LOCALID_DOME_OPPONENT
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	closemessage
 	dome_initopponentparty
@@ -84,6 +87,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleOpponent::
 	case B_OUTCOME_FORFEITED, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_LostToOpponent
 	setvar VAR_TEMP_2, DRAW_TRAINER
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_Draw::
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleDomeBattleRoom_Frlg_Text_RefereeDecisionPleaseWait, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_ENCORE2
@@ -103,6 +107,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_Draw::
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_LostToOpponent::
 	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	dome_getopponentname
 	call_if_eq VAR_TEMP_2, NO_DRAW, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_OpponentWon
 	call_if_eq VAR_TEMP_2, DRAW_TRAINER, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_OpponentWonDraw
@@ -136,6 +141,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerWonDraw::
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	applymovement LOCALID_DOME_ANNOUNCER, Common_Movement_WalkInPlaceDown
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	call_if_eq VAR_TEMP_2, NO_DRAW, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerWon
 	call_if_eq VAR_TEMP_2, DRAW_TRAINER, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_PlayerWonDraw
 	playse SE_M_ENCORE2
@@ -248,6 +254,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayerNeverWonFinal
 	return
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayerChampion::
+	textcolor NPC_TEXT_COLOR_MALE
 	goto_if_ne VAR_TEMP_F, DOME_FINAL, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayerChampionNoTucker
 	switch VAR_TEMP_E
 	case FRONTIER_BRAIN_SILVER, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnouncePlayerPreTuckerSilver
@@ -325,6 +332,7 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_GetRoundNum::
 	return
 
 BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTucker::
+	textcolor NPC_TEXT_COLOR_MALE
 	switch VAR_TEMP_E
 	case FRONTIER_BRAIN_SILVER, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerSilver
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AnnounceTuckerGold
@@ -358,11 +366,13 @@ BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerEnter::
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceLookAround
 	waitse
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message BattleFrontier_BattleDomeBattleRoom_Frlg_Text_SpectatorTuckerChant
 	waitmessage
 	playse SE_M_ENCORE2
 	call BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_AudienceLookAround
 	waitse
+	textcolor NPC_TEXT_COLOR_MALE
 	switch VAR_TEMP_E
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_TuckerGoldIntro
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleDomeBattleRoom_Frlg_EventScript_BattleTuckerSilver

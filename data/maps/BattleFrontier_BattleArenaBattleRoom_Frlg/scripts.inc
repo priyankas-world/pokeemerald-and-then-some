@@ -58,6 +58,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AnnounceTrainers::
 	playse SE_M_BELLY_DRUM
 	waitse
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_PlayerStepForward, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_PlayerStepForward
@@ -81,6 +82,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AnnounceTrainers::
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_OpponentStepForward
 	waitmovement 0
 	palace_getopponentintro
+	setlocalnpctextcolor LOCALID_ARENA_BATTLE_OPPONENT
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	call BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DoArenaBattle
@@ -96,6 +98,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DeclareOpponentWinner::
 	waitse
 	waitmovement 0
 	arena_gettrainername
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_WinnerIsOpponent, MSGBOX_DEFAULT
 BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_WarpToLobbyLost::
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
@@ -116,6 +119,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DefeatedOpponent::
 	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_WalkInPlaceDown
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_WalkInPlaceLeft
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_MonsWillBeRestored, MSGBOX_DEFAULT
 	special LoadPlayerParty
 	special SavePlayerParty
@@ -166,6 +170,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_RecordBattle::
 	goto BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskReadyForOpponent
 
 BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskPauseChallenge::
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_SaveAndShutDown, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskReadyForOpponent
@@ -173,6 +178,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskPauseChallenge::
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskReadyForOpponent
 
 BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_AskRetireChallenge::
+	textcolor NPC_TEXT_COLOR_MALE
 	message BattleFrontier_BattleArenaBattleRoom_Frlg_Text_RetireFromChallenge
 	waitmessage
 	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
@@ -268,6 +274,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_BattleGreta::
 	playse SE_M_BELLY_DRUM
 	waitse
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_PlayerStepForward, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_PlayerStepForwardLong
@@ -283,6 +290,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_BattleGreta::
 	waitmovement 0
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_OpponentStepForward
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
 	switch VAR_TEMP_F
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_IntroGretaGold
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_BattleGretaSilver
@@ -311,12 +319,15 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DefeatedGretaSilver::
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_ReturnToLobbyWon
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_OpponentStepForwardLong
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_GretaYoureToughAfterAll, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message BattleFrontier_BattleArenaBattleRoom_Frlg_Text_ReceivedGutsSymbol
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_GoingToBeFunNextTime, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_ReturnToLobbyWon
 
@@ -345,12 +356,15 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DefeatedGretaGold::
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_ReturnToLobbyWon
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Frlg_Movement_OpponentStepForwardLong
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_GretaBlownAway, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_SYMBOL
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message BattleFrontier_BattleArenaBattleRoom_Frlg_Text_GutsSymbolTookGoldenShine
 	waitmessage
 	waitfanfare
 	frontier_givesymbol
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_IfWeBattleAgainWontLose, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_ReturnToLobbyWon
 
@@ -380,6 +394,7 @@ BattleFrontier_BattleArenaBattleRoom_Frlg_EventScript_DeclarePlayerWinner::
 	playse SE_BANG
 	waitse
 	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleArenaBattleRoom_Frlg_Text_WinnerIsPlayer, MSGBOX_DEFAULT
 	closemessage
 	call BattleFrontier_Frlg_EventScript_IncrementWinStreak

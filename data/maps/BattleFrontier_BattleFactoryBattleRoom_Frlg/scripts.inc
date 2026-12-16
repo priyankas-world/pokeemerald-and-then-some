@@ -49,6 +49,7 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_OnFrame:
 	.2byte 0
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_EnterRoomFactoryHeadBattle::
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox BattleFrontier_BattleFactoryBattleRoom_Frlg_Text_GetAMoveOn, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FACTORY_BATTLE_OPPONENT, BattleFrontier_BattleFactoryBattleRoom_Frlg_Movement_NolandMoveToBattle
@@ -75,6 +76,7 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleOpponent::
 	goto_if_ne VAR_TEMP_F, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNoland
 	palace_getopponentintro
 	lockall
+	setlocalnpctextcolor LOCALID_FACTORY_BATTLE_OPPONENT
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
@@ -110,6 +112,7 @@ BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobbyWon::
 	goto BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_WarpToLobby
 
 BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNoland::
+	textcolor NPC_TEXT_COLOR_MALE
 	switch VAR_TEMP_F
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_IntroNolandGold
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleFactoryBattleRoom_Frlg_EventScript_BattleNolandSilver

@@ -4791,10 +4791,37 @@ enum Move GetFirstPartnerMove(enum Species species)
     switch (species)
     {
     case SPECIES_VENUSAUR:
+    case SPECIES_MEGANIUM:
+    case SPECIES_SCEPTILE:
+    case SPECIES_TORTERRA:
+    case SPECIES_SERPERIOR:
+    case SPECIES_CHESNAUGHT:
+    case SPECIES_DECIDUEYE:
+    case SPECIES_DECIDUEYE_HISUI:
+    case SPECIES_RILLABOOM:
+    case SPECIES_MEOWSCARADA:
         return MOVE_FRENZY_PLANT;
     case SPECIES_CHARIZARD:
+    case SPECIES_TYPHLOSION:
+    case SPECIES_TYPHLOSION_HISUI:
+    case SPECIES_BLAZIKEN:
+    case SPECIES_INFERNAPE:
+    case SPECIES_EMBOAR:
+    case SPECIES_DELPHOX:
+    case SPECIES_INCINEROAR:
+    case SPECIES_CINDERACE:
+    case SPECIES_SKELEDIRGE:
         return MOVE_BLAST_BURN;
     case SPECIES_BLASTOISE:
+    case SPECIES_FERALIGATR:
+    case SPECIES_SWAMPERT:
+    case SPECIES_EMPOLEON:
+    case SPECIES_SAMUROTT:
+    case SPECIES_SAMUROTT_HISUI:
+    case SPECIES_GRENINJA:
+    case SPECIES_PRIMARINA:
+    case SPECIES_INTELEON:
+    case SPECIES_QUAQUAVAL:
         return MOVE_HYDRO_CANNON;
     default:
         return MOVE_NONE;
@@ -4933,9 +4960,6 @@ u8 ContextNpcGetTextColor(void)
         if (gfxId >= OBJ_EVENT_GFX_VARS && gfxId <= OBJ_EVENT_GFX_VAR_F)
             gfxId = VarGetObjectEventGraphicsId(gfxId - OBJ_EVENT_GFX_VARS);
 
-        if (gfxId == OBJ_EVENT_GFX_BARD)
-            return NPC_TEXT_COLOR_MALE;
-
         if (gfxId & OBJ_EVENT_MON)
             return GetFollowerTextColor();
 
@@ -4944,6 +4968,14 @@ u8 ContextNpcGetTextColor(void)
 
         return GetNpcTextColorByGfxId(gfxId);
     }
+}
+
+void SetNpcTextColorByLocalId(struct ScriptContext *ctx)
+{
+    u16 localId = VarGet(ScriptReadHalfword(ctx));
+    struct ObjectEvent *objEvent;
+    objEvent = &gObjectEvents[GetObjectEventIdByLocalId(localId)];
+    gSpecialVar_TextColor = GetNpcTextColorByGfxId(objEvent->graphicsId);
 }
 
 

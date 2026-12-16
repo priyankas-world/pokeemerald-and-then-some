@@ -2952,3 +2952,9 @@
 	getbraillestringwidth \text
 	call EventScript_BrailleCursorWaitButton
 	.endm
+
+	@ Sets NPC text color based on the local object event's graphics.
+	.macro setlocalnpctextcolor localId:req
+	callnative SetNpcTextColorByLocalId
+	.2byte \localId
+	.endm
