@@ -116,7 +116,7 @@ static const u8 sText_TMCaseWillBePutAway[] = _("The TM CASE will be\nput away."
 
 static EWRAM_DATA void *sTilemapBuffer = NULL;
 static EWRAM_DATA struct ListMenuItem * sListMenuItemsBuffer = NULL;
-static EWRAM_DATA u8 (* sListMenuStringsBuffer)[29] = NULL;
+static EWRAM_DATA u8 (* sListMenuStringsBuffer)[32] = NULL;
 
 static void CB2_SetUpTMCaseUI_Blocking(void);
 static bool8 DoSetUpTMCaseUI(void);
@@ -172,7 +172,7 @@ static u8 AddContextMenu(u8 * windowId, u8 windowIndex);
 static void RemoveContextMenu(u8 * windowId);
 static u8 CreateDiscSprite(enum Item itemId);
 static void SetDiscSpriteAnim(struct Sprite *sprite, u8 tmIdx);
-static void TintDiscpriteByType(u8 type);
+static void TintDiscSpriteByType(u8 type);
 static void SetDiscSpritePosition(struct Sprite *sprite, u8 tmIdx);
 static void SwapDisc(u8 spriteId, enum Item itemId);
 static void SpriteCB_SwapDisc(struct Sprite *sprite);
@@ -634,7 +634,7 @@ static void CreateTMCaseListMenuBuffers(void)
 {
     struct BagPocket * pocket = &gBagPockets[POCKET_TM_HM];
     sListMenuItemsBuffer = Alloc((pocket->capacity + 1) * sizeof(struct ListMenuItem));
-    sListMenuStringsBuffer = Alloc(sTMCaseDynamicResources->numTMs * 29);
+    sListMenuStringsBuffer = Alloc(sTMCaseDynamicResources->numTMs * 32);
 }
 
 static void InitTMCaseListMenuItems(void)
@@ -688,7 +688,8 @@ static void GetTMNumberAndMoveString(u8 *dest, enum Item itemId)
         StringAppend(gStringVar4, gStringVar1);
     }
     StringAppend(gStringVar4, sText_SingleSpace);
-    StringAppend(gStringVar4, gText_FontNormal);
+    u32 fitFontId = GetFontIdToFit(gMovesInfo[ItemIdToBattleMoveId(itemId)].name, FONT_NORMAL, 0, 80);
+    StringAppend(gStringVar4, gFontIdToString[fitFontId]);
     StringAppend(gStringVar4, gMovesInfo[ItemIdToBattleMoveId(itemId)].name);
     StringCopy(dest, gStringVar4);
 }
@@ -698,7 +699,7 @@ static void List_MoveCursorFunc(s32 itemIndex, bool8 onInit, struct ListMenu *li
     enum Item itemId;
 
     if (itemIndex == LIST_CANCEL)
-        itemId = ITEM_LIST_END;
+        itemId = ITEMS_COUNT;
     else
         itemId = GetBagItemId(POCKET_TM_HM, itemIndex);
 
@@ -741,7 +742,10 @@ static void PrintDescription(s32 itemIndex)
     const u8 * str;
 
     if (itemIndex != LIST_CANCEL)
-        str = GetItemDescription(GetBagItemId(POCKET_TM_HM, itemIndex));
+    {
+        enum Item itemId = GetBagItemId(POCKET_TM_HM, itemIndex);
+        str = GetItemDescription(itemId);
+    }
     else
         str = sText_TMCaseWillBePutAway;
 
@@ -819,7 +823,7 @@ static void TMCaseSetup_GetTMCount(void)
     sTMCaseDynamicResources->numTMs = 0;
     for (i = 0; i < pocket->capacity; i++)
     {
-        if (pocket->itemSlots[i].itemId == ITEM_LIST_END)
+        if (pocket->itemSlots[i].itemId == ITEMS_COUNT)
             break;
         sTMCaseDynamicResources->numTMs++;
     }
@@ -906,7 +910,7 @@ static void Task_HandleListInput(u8 taskId)
             if (JOY_NEW(SELECT_BUTTON) && sTMCaseStaticResources.allowSelectClose == TRUE)
             {
                 PlaySE(SE_SELECT);
-                gSpecialVar_ItemId = ITEM_LIST_END;
+                gSpecialVar_ItemId = ITEMS_COUNT;
                 Task_BeginFadeOutFromTMCase(taskId);
             }
             else
@@ -917,7 +921,7 @@ static void Task_HandleListInput(u8 taskId)
                     break;
                 case LIST_CANCEL:
                     PlaySE(SE_SELECT);
-                    gSpecialVar_ItemId = ITEM_LIST_END;
+                    gSpecialVar_ItemId = ITEMS_COUNT;
                     Task_BeginFadeOutFromTMCase(taskId);
                     break;
                 default:
@@ -1393,7 +1397,7 @@ static void PrintMoveInfo(enum Item itemId)
 {
 
     FillWindowPixelRect(WIN_MOVE_INFO, 0, 0, 0, 40, 48);
-    if (itemId == ITEM_LIST_END)
+    if (itemId == ITEMS_COUNT)
     {
         for (u32 i = 0; i < 4; i++)
             TMCase_Print(WIN_MOVE_INFO, FONT_NORMAL, gText_ThreeDashes, 7, 12 * i, 0, 0, TEXT_SKIP_DRAW, COLOR_MOVE_INFO);
@@ -1473,7 +1477,7 @@ static u8 CreateDiscSprite(enum Item itemId)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_Disc, DISC_BASE_X, DISC_BASE_Y, 0);
     u8 tmIdx;
-    if (itemId == ITEM_LIST_END)
+    if (itemId == ITEMS_COUNT)
     {
         SetDiscSpritePosition(&gSprites[spriteId], DISC_HIDDEN);
         return spriteId;
@@ -1482,7 +1486,7 @@ static u8 CreateDiscSprite(enum Item itemId)
     {
         tmIdx = itemId - ITEM_TM01;
         SetDiscSpriteAnim(&gSprites[spriteId], tmIdx);
-        TintDiscpriteByType(gMovesInfo[ItemIdToBattleMoveId(itemId)].type);
+        TintDiscSpriteByType(gMovesInfo[ItemIdToBattleMoveId(itemId)].type);
         SetDiscSpritePosition(&gSprites[spriteId], tmIdx);
         return spriteId;
     }
@@ -1498,7 +1502,7 @@ static void SetDiscSpriteAnim(struct Sprite *sprite, u8 tmIdx)
 
 #define NUM_TYPES_PER_PALETTE 16
 
-static void TintDiscpriteByType(u8 type)
+static void TintDiscSpriteByType(u8 type)
 {
     u8 palOffset = PLTT_ID(IndexOfSpritePaletteTag(TAG_DISC));
     u32 palTypeIndex = sTMSpritePaletteOffsetByType[type] / (NUM_TYPES_PER_PALETTE * PLTT_SIZE_4BPP);
@@ -1536,7 +1540,7 @@ static void SetDiscSpritePosition(struct Sprite *sprite, u8 tmIdx)
 static void SwapDisc(u8 spriteId, enum Item itemId)
 {
     gSprites[spriteId].sItemId = itemId;
-    gSprites[spriteId].sState = 0;
+    gSprites[spriteId].sState = 0;   
     gSprites[spriteId].callback = SpriteCB_SwapDisc;
 }
 
@@ -1549,10 +1553,10 @@ static void SpriteCB_SwapDisc(struct Sprite *sprite)
         if (sprite->y2 >= DISC_CASE_DISTANCE)
         {
             // Old disc is hidden, set up new disc
-            if (sprite->sItemId != ITEM_NONE)
+            if (sprite->sItemId != ITEMS_COUNT)
             {
                 sprite->sState++;
-                TintDiscpriteByType(gMovesInfo[ItemIdToBattleMoveId(sprite->sItemId)].type);
+                TintDiscSpriteByType(gMovesInfo[ItemIdToBattleMoveId(sprite->sItemId)].type);
                 sprite->sItemId -= ITEM_TM01;
                 SetDiscSpriteAnim(sprite, sprite->sItemId);
                 SetDiscSpritePosition(sprite, sprite->sItemId);

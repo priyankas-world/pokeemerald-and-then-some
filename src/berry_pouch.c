@@ -684,7 +684,7 @@ static void SetUpListMenuTemplate(void)
         sListMenuItems[i].id = i;
     }
     sListMenuItems[i].name = gText_Close;
-    sListMenuItems[i].id = ITEM_LIST_END;
+    sListMenuItems[i].id = LIST_CANCEL;
     gMultiuseListMenuTemplate.items = sListMenuItems;
     if (sBerryPouchPosition.type != BERRYPOUCH_FROMBERRYCRUSH)
         gMultiuseListMenuTemplate.totalItems = sBerryPouchMenu->listMenuNumItems + 1;
@@ -766,10 +766,10 @@ static void BerryPouchMoveCursorFunc(s32 itemIndex, bool8 onInit, struct ListMen
         PlaySE(SE_RG_BAG_CURSOR);
         StartBerryPouchSpriteWobbleAnim();
     }
-    if (sBerryPouchMenu->listMenuNumItems != itemIndex)
+    if (itemIndex != LIST_CANCEL)
         CreateBerryPouchItemIcon(GetBagItemId(POCKET_BERRIES, itemIndex), sBerryPouchMenu->itemMenuIconId);
     else
-        CreateBerryPouchItemIcon(ITEMS_COUNT, sBerryPouchMenu->itemMenuIconId);
+        CreateBerryPouchItemIcon(ITEM_LIST_END, sBerryPouchMenu->itemMenuIconId);
     RemoveBerryPouchItemIcon(sBerryPouchMenu->itemMenuIconId ^ 1);
     sBerryPouchMenu->itemMenuIconId ^= 1;
     PrintSelectedBerryDescription(itemIndex);
@@ -778,7 +778,7 @@ static void BerryPouchMoveCursorFunc(s32 itemIndex, bool8 onInit, struct ListMen
 static void BerryPouchItemPrintFunc(u8 windowId, u32 itemId, u8 y)
 {
     u16 itemQuantity;
-    if (itemId != ITEM_LIST_END && sBerryPouchMenu->listMenuNumItems != itemId)
+    if (itemId != LIST_CANCEL && sBerryPouchMenu->listMenuNumItems != itemId)
     {
         itemQuantity = GetBagItemQuantity(POCKET_BERRIES, itemId);
         ConvertIntToDecimalStringN(gStringVar1, itemQuantity, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS);
@@ -809,11 +809,11 @@ static void BerryPouchSetArrowCursorAt(u8 y, u8 colorIdx)
     }
 }
 
-static void PrintSelectedBerryDescription(s32 itemIdx)
+static void PrintSelectedBerryDescription(s32 itemIndex)
 {
     const u8 *str;
-    if (itemIdx != sBerryPouchMenu->listMenuNumItems)
-        str = GetItemDescription(GetBagItemId(POCKET_BERRIES, itemIdx));
+    if (itemIndex != LIST_CANCEL)
+        str = GetItemDescription(GetBagItemId(POCKET_BERRIES, itemIndex));
     else
         str = sText_TheBerryPouchWillBePutAway;
     FillWindowPixelBuffer(1, PIXEL_FILL(0));
