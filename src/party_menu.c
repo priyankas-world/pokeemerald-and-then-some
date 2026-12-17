@@ -393,7 +393,7 @@ static void TryUseItemOnMove(u8);
 static void Task_LearnedMove(u8);
 static void Task_ReplaceMoveYesNo(u8);
 static void Task_DoLearnedMoveFanfareAfterText(u8);
-static void Task_LearnNextMoveOrClosePartyMenu(u8);
+static void Task_LearnNextMove(u8);
 static void Task_TryLearningNextMove(u8);
 static void Task_HandleReplaceMoveYesNoInput(u8);
 static void Task_ShowSummaryScreenToForgetMove(u8);
@@ -5644,25 +5644,17 @@ static void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
     if (IsPartyMenuTextPrinterActive() != TRUE)
     {
         PlayFanfare(MUS_LEVEL_UP);
-        gTasks[taskId].func = Task_LearnNextMoveOrClosePartyMenu;
+        gTasks[taskId].func = Task_LearnNextMove;
     }
 }
 
-static void Task_LearnNextMoveOrClosePartyMenu(u8 taskId)
+static void Task_LearnNextMove(u8 taskId)
 {
+    // This allows pokemon to attempt to learn all designated moves when multiple levels 
+    // have been surpassed (e.g. after using XL exp candy) and begin to evolve if eligible
+    // within one flow, instead of having to use an additional candy to trigger evolution
     if (IsFanfareTaskInactive() && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
-    {
-        if (gPartyMenu.data1 == 1)
-        {
-            Task_TryLearningNextMove(taskId);
-        }
-        else
-        {
-            if (gPartyMenu.data1 == 2) // never occurs
-                gSpecialVar_Result = TRUE;
-            Task_ClosePartyMenu(taskId);
-        }
-    }
+        Task_TryLearningNextMove(taskId);
 }
 
 static void Task_ReplaceMoveYesNo(u8 taskId)
@@ -5772,9 +5764,18 @@ static void Task_HandleStopLearningMove(u8 taskId)
     if (IsPartyMenuTextPrinterActive() != TRUE)
     {
         if (gPartyMenu.learnMoveState == 1)
+        {
             gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
+        }
+        else if (sInitialLevel >= sFinalLevel)
+        {
+            if (IsPartyMenuTextPrinterActive() != TRUE)
+                PartyMenuTryEvolution(taskId);
+        }
         else
+        {
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+        }
     }
 }
 
@@ -5801,6 +5802,11 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         if (gPartyMenu.learnMoveState == 1)
         {
             gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
+        }
+        else if (sInitialLevel >= sFinalLevel)
+        {
+            if (IsPartyMenuTextPrinterActive() != TRUE)
+                PartyMenuTryEvolution(taskId);
         }
         else
         {
@@ -5918,12 +5924,15 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         else
         {
             PlaySE(SE_USE_ITEM);
-            gPartyMenuUseExitCallback = FALSE;
             ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
             StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExp);
             DisplayPartyMenuMessage(gStringVar4, FALSE);
             ScheduleBgCopyTilemapToVram(2);
-            gTasks[taskId].func = task;
+            // can continue to spam exp candies
+            if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
+                gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+            else
+                gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         }
     }
 }

@@ -51,6 +51,11 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 - A little conversion from unsigned to signed integer because it was causing an underflow issue in some cases (which I discovered when I was poking around the code)
 - Updated fatal assertf condition from `> 0` to `>= 0` in `bg.c`/`BgTileAllocOp`. In `BgTileAllocOpUnchecked`, 0 is a valid return value for modes 1 and 2 when all tiles have been allocated, but because of the prior assert condition, the game crashed during scenarios that involved decompressing and loading specific BG tiles (such as the starter Pokémon scenes during the end credits). **Do let me know if 0 is, in fact, an invalid return value in some cases, and I will update accordingly.**
 
+### Non-essential Enhancements
+- Updated rare candy/exp. candy usage
+    - You can now spam smaller exp. candy usage on a pokémon in your party (i.e. repeatedly give candies without returning to the bag menu), whether or not the pokémon reaches the next level, until you run out of candies of that type
+    - If, for example a large exp. candy is used and your pokémon surpasses many levels, it will attempt to learn all the eligible level-up moves from the levels it surpassed, without skipping any or stopping after one move was learned. If it evolves by leveling up and has reached or surpassed the required level, it will attempt to evolve after learning (or declining) all currently eligible level-up moves.
+
 ### Non-essential Tweaks
 - Replaced remaining instances of "Item Finder" text with updated "Dowsing Machine" 
 - Koga's daughter is correctly named Janine in the Fame Checker (how did "Charine" make it into the original FRLG release when she had already existed by then?)
