@@ -664,17 +664,18 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
+#define FLAG_ENABLE_TUTOR_MOVES              0x264 
+#define FLAG_FRONTIER_LEARNED_DEFENSE_CURL   0x265
+#define FLAG_FRONTIER_LEARNED_SNORE          0x266
+#define FLAG_FRONTIER_LEARNED_MUD_SLAP       0x267
+#define FLAG_FRONTIER_LEARNED_ICY_WIND       0x268
+#define FLAG_FRONTIER_LEARNED_ENDURE         0x269
+#define FLAG_FRONTIER_LEARNED_PSYCH_UP       0x26A
+#define FLAG_FRONTIER_LEARNED_ICE_PUNCH      0x26B
+#define FLAG_FRONTIER_LEARNED_THUNDER_PUNCH  0x26C
+#define FLAG_FRONTIER_LEARNED_FIRE_PUNCH     0x26D
+#define FLAG_FRONTIER_LEARNED_SWIFT          0x26E
+
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag
 #define FLAG_UNUSED_0x271  0x271 // Unused Flag

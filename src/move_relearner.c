@@ -268,6 +268,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
+static bool32 IsTutorMoveFlagSet(enum Move move);
 
 static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
@@ -958,7 +959,7 @@ static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves)
         if (!CanLearnTeachableMove(species, move))
             continue;
 
-        if (!BoxMonKnowsMove(mon, move))
+        if (!BoxMonKnowsMove(mon, move) && IsTutorMoveFlagSet(move))
             moves[numMoves++] = move;
     }
 
@@ -1082,7 +1083,7 @@ static bool32 HasRelearnerTutorMoves(struct BoxPokemon *boxMon)
         if (!CanLearnTeachableMove(species, move))
             continue;
 
-        if (!BoxMonKnowsMove(boxMon, move))
+        if (!BoxMonKnowsMove(boxMon, move) && IsTutorMoveFlagSet(move))
             return TRUE;
     }
 
@@ -1107,4 +1108,80 @@ static bool32 IsTMMoveRelearnerActive(void)
 static bool32 IsTutorMoveRelearnerActive(void)
 {
     return (FlagGet(P_FLAG_TUTOR_MOVES) || P_ENABLE_MOVE_RELEARNERS);
+}
+
+// needs to be updated if more tutors are added
+static bool32 IsTutorMoveFlagSet(enum Move move)
+{
+    switch(move)
+    {
+    case MOVE_BLAST_BURN:
+        return (FlagGet(FLAG_TUTOR_BLAST_BURN) || FlagGet(FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION)));
+    case MOVE_BODY_SLAM:
+        return FlagGet(FLAG_TUTOR_BODY_SLAM) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_COUNTER:
+        return FlagGet(FLAG_TUTOR_COUNTER) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_DEFENSE_CURL:
+        return FlagGet(FLAG_FRONTIER_LEARNED_DEFENSE_CURL);
+    case MOVE_DOUBLE_EDGE:
+        return (FlagGet(FLAG_TUTOR_DOUBLE_EDGE) || FlagGet(FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE));
+    case MOVE_DREAM_EATER:
+        return FlagGet(FLAG_TUTOR_DREAM_EATER) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_DYNAMIC_PUNCH:
+        return FlagGet(FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH) || (IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_ENDURE:
+        return FlagGet(FLAG_FRONTIER_LEARNED_ENDURE);
+    case MOVE_EXPLOSION:
+        return (FlagGet(FLAG_TUTOR_EXPLOSION) || FlagGet(FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION));
+    case MOVE_FIRE_PUNCH:
+        return FlagGet(FLAG_FRONTIER_LEARNED_FIRE_PUNCH);
+    case MOVE_FRENZY_PLANT:
+        return (FlagGet(FLAG_TUTOR_FRENZY_PLANT) || FlagGet(FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION)));
+    case MOVE_FURY_CUTTER:
+        return FlagGet(FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER);
+    case MOVE_HYDRO_CANNON:
+        return (FlagGet(FLAG_TUTOR_HYDRO_CANNON) || FlagGet(FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION)));
+    case MOVE_ICE_PUNCH:
+        return FlagGet(FLAG_FRONTIER_LEARNED_ICE_PUNCH);
+    case MOVE_ICY_WIND:
+        return FlagGet(FLAG_FRONTIER_LEARNED_ICY_WIND);
+    case MOVE_MEGA_KICK:
+        return FlagGet(FLAG_TUTOR_MEGA_KICK) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_MEGA_PUNCH:
+        return FlagGet(FLAG_TUTOR_MEGA_PUNCH) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_METRONOME:
+        return (FlagGet(FLAG_TUTOR_METRONOME) || FlagGet(FLAG_MOVE_TUTOR_TAUGHT_METRONOME));
+    case MOVE_MIMIC:
+        return (FlagGet(FLAG_TUTOR_MIMIC) || FlagGet(FLAG_MOVE_TUTOR_TAUGHT_MIMIC));
+    case MOVE_MUD_SLAP:
+        return FlagGet(FLAG_FRONTIER_LEARNED_MUD_SLAP);
+    case MOVE_PSYCH_UP:
+        return FlagGet(FLAG_FRONTIER_LEARNED_PSYCH_UP);
+    case MOVE_ROCK_SLIDE:
+        return FlagGet(FLAG_TUTOR_ROCK_SLIDE) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_ROLLOUT:
+        return FlagGet(FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT) || (IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_SEISMIC_TOSS:
+        return FlagGet(FLAG_TUTOR_SEISMIC_TOSS) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_SLEEP_TALK:
+        return FlagGet(FLAG_MOVE_TUTOR_TAUGHT_SLEEP_TALK) || (IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_SNORE:
+        return FlagGet(FLAG_FRONTIER_LEARNED_SNORE);
+    case MOVE_SOFTBOILED:
+        return FlagGet(FLAG_TUTOR_SOFT_BOILED) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_SUBSTITUTE:
+        return (FlagGet(FLAG_TUTOR_SUBSTITUTE) || FlagGet(FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE));
+    case MOVE_SWAGGER:
+        return FlagGet(FLAG_MOVE_TUTOR_TAUGHT_SWAGGER) || (IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_SWIFT:
+        return FlagGet(FLAG_FRONTIER_LEARNED_SWIFT);
+    case MOVE_SWORDS_DANCE:
+        return FlagGet(FLAG_TUTOR_SWORDS_DANCE) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    case MOVE_THUNDER_PUNCH:
+        return FlagGet(FLAG_FRONTIER_LEARNED_THUNDER_PUNCH);
+    case MOVE_THUNDER_WAVE:
+        return FlagGet(FLAG_TUTOR_THUNDER_WAVE) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    default:
+        return FALSE;
+    }
 }

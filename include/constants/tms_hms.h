@@ -51,7 +51,77 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(ROOST) \
+    F(FOCUS_BLAST) \
+    F(ENERGY_BALL) \
+    F(FALSE_SWIPE) \
+    F(BRINE) \
+    F(HONE_CLAWS) \
+    F(CHARGE_BEAM) \
+    F(IRON_HEAD) \
+    F(DRAGON_PULSE) \
+    F(DRAIN_PUNCH) \
+    F(WILL_O_WISP) \
+    F(SILVER_WIND) \
+    F(VENOSHOCK) \
+    F(TRIPLE_AXEL) \
+    F(SHADOW_CLAW) \
+    F(PAYBACK) \
+    F(RECYCLE) \
+    F(GIGA_IMPACT) \
+    F(ROCK_POLISH) \
+    F(NIGHT_SLASH) \
+    F(STONE_EDGE) \
+    F(AVALANCHE) \
+    F(SCALD) \
+    F(GYRO_BALL) \
+    F(AGILITY) \
+    F(STEALTH_ROCK) \
+    F(POISON_JAB) \
+    F(GRASS_KNOT) \
+    F(DARK_PULSE) \
+    F(PLUCK) \
+    F(U_TURN) \
+    F(ELECTROWEB) \
+    F(FLASH_CANNON) \
+    F(VOLT_SWITCH) \
+    F(DRAGON_TAIL) \
+    F(INCINERATE) \
+    F(STRUGGLE_BUG) \
+    F(BULLDOZE) \
+    F(FROST_BREATH) \
+    F(WORK_UP) \
+    F(WILD_CHARGE) \
+    F(INFESTATION) \
+    F(POWER_UP_PUNCH) \
+    F(DAZZLING_GLEAM) \
+    F(SLUDGE_WAVE) \
+    F(PSYSHOCK) \
+    F(BRUTAL_SWING) \
+    F(SMART_STRIKE) \
+    F(ACROBATICS) \
+    F(SNARL) \
+    F(DEFOG) \
+    F(DRAINING_KISS) \
+    F(SMACK_DOWN) \
+    F(ROUND) \
+    F(ECHOED_VOICE) \
+    F(NATURAL_GIFT) \
+    F(QUASH) \
+    F(TRICK_ROOM) \
+    F(FLING) \
+    F(AURORA_VEIL) \
+    F(SKY_DROP) \
+    F(NATURE_POWER) \
+    F(AURA_SPHERE) \
+    F(EARTH_POWER) \
+    F(HYPER_VOICE) \
+    F(SEED_BOMB) \
+    F(MAGNET_BOMB) \
+    F(NASTY_PLOT) \
+    F(IRON_DEFENSE) \
+    F(HURRICANE)
 
 #define FOREACH_HM(F) \
     F(CUT) \

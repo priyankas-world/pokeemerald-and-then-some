@@ -17,6 +17,12 @@
 #define ITEM_NAME(str) COMPOUND_STRING_SIZE_LIMIT(str, ITEM_NAME_LENGTH)
 #define ITEM_PLURAL_NAME(str) COMPOUND_STRING_SIZE_LIMIT(str, ITEM_NAME_PLURAL_LENGTH)
 
+#if B_BINDING_TURNS >= GEN_5
+#define BINDING_TURNS "4 or 5"
+#else
+#define BINDING_TURNS "2 to 5"
+#endif
+
 // Shared Item Description entries
 
 #if FRLG_BAG_GFX
@@ -16227,7 +16233,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_FOCUS_PUNCH] =
     {
         .name = ITEM_NAME("TM01"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Powerful, but makes\n"
             "the user flinch if\n"
@@ -16241,7 +16251,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_DRAGON_CLAW] =
     {
         .name = ITEM_NAME("TM02"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Hooks and slashes\n"
             "the foe with long,\n"
@@ -16255,7 +16269,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_WATER_PULSE] =
     {
         .name = ITEM_NAME("TM03"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Generates an\n"
             "ultrasonic wave\n"
@@ -16269,7 +16287,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_CALM_MIND] =
     {
         .name = ITEM_NAME("TM04"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Raises Sp. Atk and\n"
             "Sp. Def by focusing\n"
@@ -16283,7 +16305,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_ROAR] =
     {
         .name = ITEM_NAME("TM05"),
+        #if I_REUSABLE_TMS
+        .price = 10000,
+        #else
         .price = 1000,
+        #endif
         .description = COMPOUND_STRING(
             "A savage roar that\n"
             "makes the foe flee \n"
@@ -16297,7 +16323,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_TOXIC] =
     {
         .name = ITEM_NAME("TM06"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Poisons the foe\n"
             "with a toxin that\n"
@@ -16311,7 +16341,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_HAIL] =
     {
         .name = ITEM_NAME("TM07"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
     #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
         .description = COMPOUND_STRING(
             "Raises the Defense\n"
@@ -16332,7 +16366,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_BULK_UP] =
     {
         .name = ITEM_NAME("TM08"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Bulks up the body\n"
             "to boost both\n"
@@ -16346,7 +16384,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_BULLET_SEED] =
     {
         .name = ITEM_NAME("TM09"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Shoots 2 to 5 seeds\n"
             "in a row to strike\n"
@@ -16360,7 +16402,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_HIDDEN_POWER] =
     {
         .name = ITEM_NAME("TM10"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "The attack power\n"
             "varies among\n"
@@ -16374,7 +16420,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SUNNY_DAY] =
     {
         .name = ITEM_NAME("TM11"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "Raises the power of\n"
             "Fire-type moves\n"
@@ -16388,7 +16438,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_TAUNT] =
     {
         .name = ITEM_NAME("TM12"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Enrages the foe so\n"
             "it can only use\n"
@@ -16402,7 +16456,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_ICE_BEAM] =
     {
         .name = ITEM_NAME("TM13"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Fires an icy cold\n"
             "beam that may\n"
@@ -16420,7 +16478,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_BLIZZARD] =
     {
         .name = ITEM_NAME("TM14"),
+        #if I_REUSABLE_TMS
+        .price = 55000,
+        #else
         .price = 5500,
+        #endif
         .description = COMPOUND_STRING(
         #if B_USE_FROSTBITE == TRUE
             "A snow-and-wind\n"
@@ -16440,7 +16502,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_HYPER_BEAM] =
     {
         .name = ITEM_NAME("TM15"),
+        #if I_REUSABLE_TMS
+        .price = 75000,
+        #else
         .price = 7500,
+        #endif
         .description = COMPOUND_STRING(
             "Powerful, but needs\n"
             "recharging the\n"
@@ -16454,7 +16520,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_LIGHT_SCREEN] =
     {
         .name = ITEM_NAME("TM16"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Creates a wall of\n"
             "light that lowers\n"
@@ -16468,7 +16538,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_PROTECT] =
     {
         .name = ITEM_NAME("TM17"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Negates all damage,\n"
             "but may fail if used\n"
@@ -16482,7 +16556,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_RAIN_DANCE] =
     {
         .name = ITEM_NAME("TM18"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "Raises the power of\n"
             "Water-type moves\n"
@@ -16496,7 +16574,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_GIGA_DRAIN] =
     {
         .name = ITEM_NAME("TM19"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Recovers half the\n"
             "HP of the damage \n"
@@ -16510,7 +16592,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SAFEGUARD] =
     {
         .name = ITEM_NAME("TM20"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Prevents status\n"
             "abnormality with a\n"
@@ -16524,7 +16610,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_FRUSTRATION] =
     {
         .name = ITEM_NAME("TM21"),
+        #if I_REUSABLE_TMS
+        .price = 10000,
+        #else
         .price = 1000,
+        #endif
         .description = COMPOUND_STRING(
             "The less the user\n"
             "likes you, the more\n"
@@ -16538,7 +16628,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SOLAR_BEAM] =
     {
         .name = ITEM_NAME("TM22"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Absorbs sunlight in\n"
             "the 1st turn, then\n"
@@ -16552,7 +16646,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_IRON_TAIL] =
     {
         .name = ITEM_NAME("TM23"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Slams the foe with\n"
             "a hard tail. It may\n"
@@ -16566,7 +16664,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_THUNDERBOLT] =
     {
         .name = ITEM_NAME("TM24"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "A powerful electric\n"
             "attack that may\n"
@@ -16580,7 +16682,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_THUNDER] =
     {
         .name = ITEM_NAME("TM25"),
+        #if I_REUSABLE_TMS
+        .price = 55000,
+        #else
         .price = 5500,
+        #endif
         .description = COMPOUND_STRING(
             "Strikes the foe\n"
             "with a thunderbolt.\n"
@@ -16594,7 +16700,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_EARTHQUAKE] =
     {
         .name = ITEM_NAME("TM26"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Causes a quake\n"
             "that has no effect\n"
@@ -16608,7 +16718,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_RETURN] =
     {
         .name = ITEM_NAME("TM27"),
+        #if I_REUSABLE_TMS
+        .price = 10000,
+        #else
         .price = 1000,
+        #endif
         .description = COMPOUND_STRING(
             "The more the user\n"
             "likes you, the more\n"
@@ -16622,7 +16736,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_DIG] =
     {
         .name = ITEM_NAME("TM28"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "Digs underground\n"
             "the 1st turn, then\n"
@@ -16636,7 +16754,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_PSYCHIC] =
     {
         .name = ITEM_NAME("TM29"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "A powerful psychic\n"
             "attack that may\n"
@@ -16650,7 +16772,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SHADOW_BALL] =
     {
         .name = ITEM_NAME("TM30"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Hurls a dark lump\n"
             "at the foe. It may\n"
@@ -16664,7 +16790,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_BRICK_BREAK] =
     {
         .name = ITEM_NAME("TM31"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Destroys barriers\n"
             "like Light Screen\n"
@@ -16678,7 +16808,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_DOUBLE_TEAM] =
     {
         .name = ITEM_NAME("TM32"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "Creates illusory\n"
             "copies to enhance\n"
@@ -16692,7 +16826,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_REFLECT] =
     {
         .name = ITEM_NAME("TM33"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Creates a wall of\n"
             "light that weakens\n"
@@ -16706,7 +16844,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SHOCK_WAVE] =
     {
         .name = ITEM_NAME("TM34"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Zaps the foe with a\n"
             "jolt of electricity\n"
@@ -16720,7 +16862,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_FLAMETHROWER] =
     {
         .name = ITEM_NAME("TM35"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Looses a stream of\n"
             "fire that may burn\n"
@@ -16734,7 +16880,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SLUDGE_BOMB] =
     {
         .name = ITEM_NAME("TM36"),
+        #if I_REUSABLE_TMS
+        .price = 10000,
+        #else
         .price = 1000,
+        #endif
         .description = COMPOUND_STRING(
             "Hurls sludge at the\n"
             "foe. It may poison\n"
@@ -16748,7 +16898,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SANDSTORM] =
     {
         .name = ITEM_NAME("TM37"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
         .price = 2000,
+        #endif
         .description = COMPOUND_STRING(
             "Causes a sandstorm\n"
             "that hits the foe\n"
@@ -16762,7 +16916,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_FIRE_BLAST] =
     {
         .name = ITEM_NAME("TM38"),
+        #if I_REUSABLE_TMS
+        .price = 55000,
+        #else
         .price = 5500,
+        #endif
         .description = COMPOUND_STRING(
             "A powerful fire\n"
             "attack that may\n"
@@ -16776,7 +16934,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_ROCK_TOMB] =
     {
         .name = ITEM_NAME("TM39"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Stops the foe from\n"
             "moving with rocks.\n"
@@ -16790,7 +16952,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_AERIAL_ACE] =
     {
         .name = ITEM_NAME("TM40"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "An extremely fast\n"
             "attack that can't\n"
@@ -16804,7 +16970,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_TORMENT] =
     {
         .name = ITEM_NAME("TM41"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Prevents the foe\n"
             "from using the same\n"
@@ -16818,7 +16988,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_FACADE] =
     {
         .name = ITEM_NAME("TM42"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Raises Attack when\n"
             "poisoned, burned,\n"
@@ -16832,7 +17006,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SECRET_POWER] =
     {
         .name = ITEM_NAME("TM43"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Adds an effect to\n"
             "attack depending\n"
@@ -16846,7 +17024,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_REST] =
     {
         .name = ITEM_NAME("TM44"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "The user sleeps for\n"
             "2 turns to restore\n"
@@ -16860,7 +17042,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_ATTRACT] =
     {
         .name = ITEM_NAME("TM45"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Makes it tough to\n"
             "attack a foe of the\n"
@@ -16874,7 +17060,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_THIEF] =
     {
         .name = ITEM_NAME("TM46"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "While attacking,\n"
             "it may steal the\n"
@@ -16888,7 +17078,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_STEEL_WING] =
     {
         .name = ITEM_NAME("TM47"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Spreads hard-\n"
             "edged wings and\n"
@@ -16902,7 +17096,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SKILL_SWAP] =
     {
         .name = ITEM_NAME("TM48"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Switches abilities\n"
             "with the foe on the\n"
@@ -16916,7 +17114,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_SNATCH] =
     {
         .name = ITEM_NAME("TM49"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Steals the effects\n"
             "of the move the foe\n"
@@ -16930,7 +17132,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM_OVERHEAT] =
     {
         .name = ITEM_NAME("TM50"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
+        #endif
         .description = COMPOUND_STRING(
             "Enables full-power\n"
             "attack, but sharply\n"
@@ -16941,555 +17147,1273 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM51] =
+    [ITEM_TM_ROOST] =
     {
         .name = ITEM_NAME("TM51"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Restores the user's\n"
+            "HP by half of its\n"
+            "max HP."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM52] =
+    [ITEM_TM_FOCUS_BLAST] =
     {
         .name = ITEM_NAME("TM52"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 55000,
+        #else
+        .price = 5500,
+        #endif
+        .description = COMPOUND_STRING(
+            "Attacks at full power.\n"
+            "May lower Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM53] =
+    [ITEM_TM_ENERGY_BALL] =
     {
         .name = ITEM_NAME("TM53"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Draws power from nature\n"
+            "to attack. May lower\n"
+            "Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM54] =
+    [ITEM_TM_FALSE_SWIPE] =
     {
         .name = ITEM_NAME("TM54"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "An attack that leaves\n"
+            "the foe with at least\n"
+            "1 HP."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM55] =
+    [ITEM_TM_BRINE] =
     {
         .name = ITEM_NAME("TM55"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Does double damage\n"
+            "to foes with half\n"
+            "HP or less."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM56] =
+    [ITEM_TM_HONE_CLAWS] =
     {
         .name = ITEM_NAME("TM56"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Sharpens its claws\n"
+            "to raise Attack\n"
+            "and Accuracy."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM57] =
+    [ITEM_TM_CHARGE_BEAM] =
     {
         .name = ITEM_NAME("TM57"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Fires a beam of\n"
+            "electricity. May\n"
+            "raise Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM58] =
+    [ITEM_TM_IRON_HEAD] =
     {
         .name = ITEM_NAME("TM58"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Slams the foe with a\n"
+            "hard head. May cause\n"
+            "flinching."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM59] =
+    [ITEM_TM_DRAGON_PULSE] =
     {
         .name = ITEM_NAME("TM59"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Generates a shock\n"
+            "wave to damage\n"
+            "the foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM60] =
+    [ITEM_TM_DRAIN_PUNCH] =
     {
         .name = ITEM_NAME("TM60"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "An attack that\n"
+            "absorbs half the\n"
+            "damage inflicted."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM61] =
+    [ITEM_TM_WILL_O_WISP] =
     {
         .name = ITEM_NAME("TM61"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Inflicts a burn\n"
+            "on the foe with\n"
+            "intense fire."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM62] =
+    [ITEM_TM_SILVER_WIND] =
     {
         .name = ITEM_NAME("TM62"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "A powdery attack\n"
+            "that may raise\n"
+            "abilities."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM63] =
+    [ITEM_TM_VENOSHOCK] =
     {
         .name = ITEM_NAME("TM63"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Does double damage\n"
+            "if the foe is\n"
+            "poisoned."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM64] =
+    [ITEM_TM_TRIPLE_AXEL] =
     {
         .name = ITEM_NAME("TM64"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "A 3-kick attack that\n"
+            "gets more powerful\n"
+            "with each hit."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM65] =
+    [ITEM_TM_SHADOW_CLAW] =
     {
         .name = ITEM_NAME("TM65"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Strikes with a\n"
+            "shadow claw. High\n"
+            "critical-hit ratio."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM66] =
+    [ITEM_TM_PAYBACK] =
     {
         .name = ITEM_NAME("TM66"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "An attack that\n"
+            "gains power if the\n"
+            "user moves last."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM67] =
+    [ITEM_TM_RECYCLE] =
     {
         .name = ITEM_NAME("TM67"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Recycles a used item\n"
+            "for one more use."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM68] =
+    [ITEM_TM_GIGA_IMPACT] =
     {
         .name = ITEM_NAME("TM68"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 75000,
+        #else
+        .price = 7500,
+        #endif
+        .description = COMPOUND_STRING(
+        #if B_SKIP_RECHARGE != GEN_1
+            "Powerful, but leaves\n"
+            "the user immobile\n"
+            "the next turn."),
+        #else
+            "Leaves the user\n"
+            "immobile if target\n"
+            "is not KO'd."),
+        #endif
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM69] =
+    [ITEM_TM_ROCK_POLISH] =
     {
         .name = ITEM_NAME("TM69"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Polishes the body\n"
+            "to sharply raise Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM70] =
+    [ITEM_TM_NIGHT_SLASH] =
     {
         .name = ITEM_NAME("TM70"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Hits as soon as\n"
+            "possible. High\n"
+            "critical-hit ratio."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM71] =
+    [ITEM_TM_STONE_EDGE] =
     {
         .name = ITEM_NAME("TM71"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Stabs the foe with\n"
+            "stones. High\n"
+            "critical-hit ratio."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM72] =
+    [ITEM_TM_AVALANCHE] =
     {
         .name = ITEM_NAME("TM72"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "An attack that moves\n"
+            "last and gains power\n"
+            "if hit."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM73] =
+    [ITEM_TM_SCALD] =
     {
         .name = ITEM_NAME("TM73"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Shoots boiling water\n"
+            "at the foe. May\n"
+            "inflict a burn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM74] =
+    [ITEM_TM_GYRO_BALL] =
     {
         .name = ITEM_NAME("TM74"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "A high-speed spin\n"
+            "that does more damage\n"
+            "to faster foes."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM75] =
+    [ITEM_TM_AGILITY] =
     {
         .name = ITEM_NAME("TM75"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Relaxes the body to\n"
+            "sharply boost Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM76] =
+    [ITEM_TM_STEALTH_ROCK] =
     {
         .name = ITEM_NAME("TM76"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Sets floating stones\n"
+            "that hurt a foe\n"
+            "switching in."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM77] =
+    [ITEM_TM_POISON_JAB] =
     {
         .name = ITEM_NAME("TM77"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "A stabbing attack that\n"
+            "may poison the foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM78] =
+    [ITEM_TM_GRASS_KNOT] =
     {
         .name = ITEM_NAME("TM78"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description =  COMPOUND_STRING(
+            "A snare attack that\n"
+            "does more damage to\n"
+            "heavier foes."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM79] =
+    [ITEM_TM_DARK_PULSE] =
     {
         .name = ITEM_NAME("TM79"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Attacks with a horrible\n"
+            "aura. May cause flinching."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM80] =
+    [ITEM_TM_PLUCK] =
     {
         .name = ITEM_NAME("TM80"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Eats the foe's held\n"
+            "Berry gaining its\n"
+            "effect."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM81] =
+    [ITEM_TM_U_TURN] =
     {
         .name = ITEM_NAME("TM81"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Does damage then\n"
+            "switches out the\n"
+            "user."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM82] =
+    [ITEM_TM_ELECTROWEB] =
     {
         .name = ITEM_NAME("TM82"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Snares the foes with\n"
+            "an electric net.\n"
+            "Lowers Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM83] =
+    [ITEM_TM_FLASH_CANNON] =
     {
         .name = ITEM_NAME("TM83"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Releases a blast of\n"
+            "light that may lower\n"
+            "Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM84] =
+    [ITEM_TM_VOLT_SWITCH] =
     {
         .name = ITEM_NAME("TM84"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Does damage then\n"
+            "switches out the\n"
+            "user."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM85] =
+    [ITEM_TM_DRAGON_TAIL] =
     {
         .name = ITEM_NAME("TM85"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Knocks foe away\n"
+            "to switch it out\n"
+            "or end wild battle."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM86] =
+    [ITEM_TM_INCINERATE] =
     {
         .name = ITEM_NAME("TM86"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Burns up Berries and\n"
+            "Gems, preventing\n"
+            "their use."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM87] =
+    [ITEM_TM_STRUGGLE_BUG] =
     {
         .name = ITEM_NAME("TM87"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Resisting, the user\n"
+            "attacks the foes.\n"
+            "Lowers Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM88] =
+    [ITEM_TM_BULLDOZE] =
     {
         .name = ITEM_NAME("TM88"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Stomps down on the\n"
+            "ground. Hits all and\n"
+            "lowers Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM89] =
+    [ITEM_TM_FROST_BREATH] =
     {
         .name = ITEM_NAME("TM89"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "This attack always\n"
+            "results in a\n"
+            "critical hit."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM90] =
+    [ITEM_TM_WORK_UP] =
     {
         .name = ITEM_NAME("TM90"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "The user is roused.\n"
+            "Ups Attack and\n"
+            "Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM91] =
+    [ITEM_TM_WILD_CHARGE] =
     {
         .name = ITEM_NAME("TM91"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "An electrical tackle\n"
+            "that also hurts the\n"
+            "user."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM92] =
+    [ITEM_TM_INFESTATION] =
     {
         .name = ITEM_NAME("TM92"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "The foe is infested\n"
+            "and attacked for "BINDING_TURNS"\n"
+            "turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM93] =
+    [ITEM_TM_POWER_UP_PUNCH] =
     {
         .name = ITEM_NAME("TM93"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "A hard punch that\n"
+            "raises the user's\n"
+            "Attack."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM94] =
+    [ITEM_TM_DAZZLING_GLEAM] =
     {
         .name = ITEM_NAME("TM94"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Damages foes by\n"
+            "emitting a bright\n"
+            "flash."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM95] =
+    [ITEM_TM_SLUDGE_WAVE] =
     {
         .name = ITEM_NAME("TM95"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Sludge is hurled\n"
+            "to inflict damage.\n"
+            "May also poison."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM96] =
+    [ITEM_TM_PSYSHOCK] =
     {
         .name = ITEM_NAME("TM96"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Attacks with a\n"
+            "psychic wave that\n"
+            "does physical damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM97] =
+    [ITEM_TM_BRUTAL_SWING] =
     {
         .name = ITEM_NAME("TM97"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Violently swings\n"
+            "around to hurt\n"
+            "everyone nearby."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM98] =
+    [ITEM_TM_SMART_STRIKE] =
     {
         .name = ITEM_NAME("TM98"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Hits with an\n"
+            "accurate horn that\n"
+            "never misses."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM99] =
+    [ITEM_TM_ACROBATICS] =
     {
         .name = ITEM_NAME("TM99"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #endif
+        .description = COMPOUND_STRING(
+            "Does double damage\n"
+            "if the user has\n"
+            "no item."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM100] =
+    [ITEM_TM_SNARL] =
     {
         .name = ITEM_NAME("TM100"),
-        .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Yells and rants at\n"
+            "the foe lowering\n"
+            "its Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
+
+    [ITEM_TM_DEFOG] =
+    {
+        .name = ITEM_NAME("TM101"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Removes obstacles and\n"
+            "lowers evasion."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_DRAINING_KISS] =
+    {
+        .name = ITEM_NAME("TM102"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "An attack that\n"
+            "absorbs over half the\n"
+            "damage inflicted."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_SMACK_DOWN] =
+    {
+        .name = ITEM_NAME("TM103"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Throws a rock to\n"
+            "knock the foe down\n"
+            "to the ground."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_ROUND] =
+    {
+        .name = ITEM_NAME("TM104"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "A song that inflicts\n"
+            "damage. Others can\n"
+            "join in too."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_ECHOED_VOICE] =
+    {
+        .name = ITEM_NAME("TM105"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Does more damage\n"
+            "every turn it is\n"
+            "used."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_NATURAL_GIFT] =
+    {
+        .name = ITEM_NAME("TM106"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "The effectiveness\n"
+            "varies with the\n"
+            "held Berry."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_QUASH] =
+    {
+        .name = ITEM_NAME("TM107"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Suppresses the foe,\n"
+            "making it move last."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_TRICK_ROOM] =
+    {
+        .name = ITEM_NAME("TM108"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Slower Pokémon get\n"
+            "to move first for\n"
+            "5 turns."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_FLING] =
+    {
+        .name = ITEM_NAME("TM109"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "The effectiveness\n"
+            "varies with the\n"
+            "held item."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_AURORA_VEIL] =
+    {
+        .name = ITEM_NAME("TM110"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+        .description = COMPOUND_STRING(
+            "Weakens all attacks, but\n"
+            "only usable with snow."),
+        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_BOTH
+        .description = COMPOUND_STRING(
+            "Weakens all attacks if\n"
+            "used in hail or snow."),
+        #else
+        .description = COMPOUND_STRING(
+            "Weakens all attacks, but\n"
+            "only usable with hail."),
+        #endif
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_SKY_DROP] =
+    {
+        .name = ITEM_NAME("TM111"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Takes the foe into\n"
+            "the sky then drops\n"
+            "it the next turn."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_NATURE_POWER] =
+    {
+        .name = ITEM_NAME("TM112"),
+        #if I_REUSABLE_TMS
+        .price = 20000,
+        #else
+        .price = 2000,
+        #endif
+        .description = COMPOUND_STRING(
+            "The type of attack\n"
+            "varies depending on\n"
+            "the location."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_AURA_SPHERE] =
+    {
+        .name = ITEM_NAME("TM113"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Attacks with an aura\n"
+            "blast that cannot be\n"
+            "evaded."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_EARTH_POWER] =
+    {
+        .name = ITEM_NAME("TM114"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Makes the ground erupt\n"
+            "with power. May lower\n"
+            "Sp. Def."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_HYPER_VOICE] =
+    {
+        .name = ITEM_NAME("TM115"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "A loud attack that\n"
+            "uses sound waves to\n"
+            "injure."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_SEED_BOMB] =
+    {
+        .name = ITEM_NAME("TM116"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "A barrage of hard\n"
+            "seeds is fired at\n"
+            "the foe."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_MAGNET_BOMB] =
+    {
+        .name = ITEM_NAME("TM117"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Launches a magnet\n"
+            "that strikes without\n"
+            "fail."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_NASTY_PLOT] =
+    {
+        .name = ITEM_NAME("TM118"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Thinks bad thoughts\n"
+            "to sharply boost\n"
+            "Sp. Atk."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_IRON_DEFENSE] =
+    {
+        .name = ITEM_NAME("TM119"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Hardens the body's\n"
+            "surface to sharply\n"
+            "raise Defense."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_HURRICANE] =
+    {
+        .name = ITEM_NAME("TM120"),
+        #if I_REUSABLE_TMS
+        .price = 30000,
+        #else
+        .price = 3000,
+        #endif
+        .description = COMPOUND_STRING(
+            "Traps the foe in\n"
+            "a fierce wind. May\n"
+            "cause confusion."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
 
     [ITEM_HM_CUT] =
     {

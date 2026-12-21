@@ -1,8 +1,21 @@
 # About `pokeemerald-and-then-some
 
-This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansion) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because of their commitment to preserve human-only contributions in rom hacking, and I intend to follow suit in this passion project of mine. This branch contains mostly optional features (specific to Fire Red and Leaf Green) that can be toggled on or off, and a few minor fixes.
+This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansion) of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). I forked from friend-safari's repo because of their commitment to preserve human-only contributions in rom hacking, and I intend to follow suit in this passion project of mine. This branch contains a ton of enhancements and additions, most of which apply to FireRed and LeafGreen. It also includes optional features from the `frlg_fixes` branch (specific to Fire Red and Leaf Green) that can be toggled on or off, and a few minor fixes.
 
 ## Features in this branch
+### TM/HM and Move Tutor Expansion
+- There are now 120 TMs and 8 HMs, making 128 machine-teachable moves in total
+- Bag space has been expanded and reallocated to `SaveBlock3` to accommodate all 128 machines
+- This feature is designed to work with reusable TMs and unlimited tutoring, so `I_REUSABLE_TMS` is set to `TRUE`, but can be toggled off.
+- TMs 1-50 still align with the official numbers from Gen 3
+- TMs 50-120 are all considered TMs in at least one official game from the later generations (and by later, I mean 4+) but may not correspond with the official TM number in said game(s).
+- Several gen 3 tutor moves were repurposed into tutor moves in gen 4 and beyond. In order to accommodate as many TMs as I could, I kept all move tutors as they are, and used other TM moves in place of the repurposed tutor moves. May consider adding even more TMs so that most learnable moves are covered (Legends Z-A's 160 TMs seem more feasible than Scarlet/Violet's 229 TMs) 
+- For tutor moves: if a tutor teaches your pokémon a move, you then unlock the ability to teach that move to any of your other pokémon that can learn it from the party menu (like relearnable level-up moves)
+- **note:** RSE exclusive tutor moves are available in the FRLG move relearning menu after becoming champion, and vice versa
+- **note:** in `move_tutors_frlg.inc`, `I_REUSABLE_TMS` already allowed tutors to teach infinitely. I edited the .inc file to use the macro move_tutor instead. While the tutors won't teach the move again, you'll be able to teach it to any of your pokémon yourself.
+- TMs cost 10 times more (in money, not coins or battle points) when reusable
+
+## Features carried over from `frlg_fixes`
 ### Cool Fun Things
 - **Battle Frontier in FRLG, adapted from [`pokefirered-expansion`](https://github.com/cawtds/pokefirered-expansion) implementation**
     - Yay! The Battle Frontier is accessible in FRLG!

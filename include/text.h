@@ -184,6 +184,7 @@ struct TextGlyph
 extern TextFlags gTextFlags;
 extern bool8 gDisableTextPrinters;
 extern struct TextGlyph gCurGlyph;
+extern const u8 *const gFontIdToString[];
 
 void DeactivateAllTextPrinters(void);
 void DeactivateSingleTextPrinter(u32 id, enum TextPrinterType type);

@@ -754,18 +754,19 @@
 #define FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE   0x2FE
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0x2FF
 
+#define FLAG_ENABLE_TUTOR_MOVES              0x300
+#define FLAG_FRONTIER_LEARNED_DEFENSE_CURL   0x301
+#define FLAG_FRONTIER_LEARNED_SNORE          0x302
+#define FLAG_FRONTIER_LEARNED_MUD_SLAP       0x303
+#define FLAG_FRONTIER_LEARNED_ICY_WIND       0x304
+#define FLAG_FRONTIER_LEARNED_ENDURE         0x305
+#define FLAG_FRONTIER_LEARNED_PSYCH_UP       0x306
+#define FLAG_FRONTIER_LEARNED_ICE_PUNCH      0x307
+#define FLAG_FRONTIER_LEARNED_THUNDER_PUNCH  0x308
+#define FLAG_FRONTIER_LEARNED_FIRE_PUNCH     0x309
+#define FLAG_FRONTIER_LEARNED_SWIFT          0x30A
+
 // Unused?
-#define FLAG_0x300               0x300
-#define FLAG_0x301               0x301
-#define FLAG_0x302               0x302
-#define FLAG_0x303               0x303
-#define FLAG_0x304               0x304
-#define FLAG_0x305               0x305
-#define FLAG_0x306               0x306
-#define FLAG_0x307               0x307
-#define FLAG_0x308               0x308
-#define FLAG_0x309               0x309
-#define FLAG_0x30A               0x30A
 #define FLAG_0x30B               0x30B
 #define FLAG_0x30C               0x30C
 #define FLAG_0x30D               0x30D
