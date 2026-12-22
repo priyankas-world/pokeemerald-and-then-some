@@ -33,3 +33,9 @@ keysplit tuba, 24
 keysplit french_horn, 36
 	split 0, 66
 	split 1, 108
+
+keysplit clavinet, 0
+	split 0, 67
+	split 1, 79
+	split 2, 85
+	split 3, 95

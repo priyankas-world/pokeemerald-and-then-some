@@ -386,6 +386,110 @@ DirectSoundWaveData_unknown_16::
 DirectSoundWaveData_unknown_17::
 	.incbin "sound/direct_sound_samples/unknown_17.bin"
 
+@ ripped by MezmerKaiser
+
+	.align 2
+DirectSoundWaveData_Honky_Tonk_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Honky_Tonk_Piano_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Clavinet_MezmerKaiser_1::
+	.incbin "sound/direct_sound_samples/PB_Clavinet_MezmerKaiser_1.bin"
+
+	.align 2
+DirectSoundWaveData_Clavinet_MezmerKaiser_2::
+	.incbin "sound/direct_sound_samples/PB_Clavinet_MezmerKaiser_2.bin"
+
+	.align 2
+DirectSoundWaveData_Clavinet_MezmerKaiser_3::
+	.incbin "sound/direct_sound_samples/PB_Clavinet_MezmerKaiser_3.bin"
+
+	.align 2
+DirectSoundWaveData_Clavinet_MezmerKaiser_4::
+	.incbin "sound/direct_sound_samples/PB_Clavinet_MezmerKaiser_4.bin"
+
+	.align 2
+DirectSoundWaveData_Celesta_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Celesta_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Gamelan_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Gamelan_Relooped_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Vibraphone_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Vibraphone_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Marimba_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Marimba_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Drawbar_Organ_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Drawbar_Organ_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Rock_Organ_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Rock_Organ_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Guitar_Harmonics_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Guitar_Harmonics_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Electric_Finger_Bass_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/E_Finger_Bass_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Contrabass_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Contrabass_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Orchestra_Hit_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Orchestra_Hit_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Muted_Trumpet_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Muted_Trumpet_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Saxophone_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Saxophone_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Clarinet_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Clarinet_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Clarinet_2_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Clarinet_2_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Asian_Flute_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Asian_Flute_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Shamisen_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Shamisen_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Nylon_Guitar_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Nylon_Guitar_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Picked_Bass_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Picked_Bass_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Cut_Sfx_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/RSE_Cut.bin"
+
+@ ripped by IkaMusumeYiyaRoxie
+	.align 2
+DirectSoundWaveData_Synth_Strings_IkaMusumeYiyaRoxie::
+	.incbin "sound/direct_sound_samples/Synth_Strings_IkaMusumeYiyaRoxie.bin"
+
+
 .if P_CRIES_ENABLED == TRUE
 .if P_FAMILY_BULBASAUR == TRUE
 	.align 2
