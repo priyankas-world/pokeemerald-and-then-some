@@ -83,8 +83,8 @@ voice_group all_instruments
     voice_programmable_wave 60, 0, ProgrammableWaveData_3, 0, 7, 15, 1                                          @ 81 PSG wv2 lead 2 sawtooth (dummy)
 	voice_square_1 60, 0, 0, 2, 0, 1, 6, 0                                                                      @ 82 PSG sq1 lead 3 calliope (dummy)
 	voice_square_2_alt 60, 0, 3, 0, 1, 6, 0                                                                     @ 83 PSG sq2 lead 4 chiff (dummy)
-    voice_square_1_alt 60, 0, 2, 0, 1, 4, 1                                                                     @ 84 PSG sq1 lead 5 charang (fanfare)
-	voice_square_2_alt 60, 0, 0, 2, 0, 1, 4, 1                                                                  @ 85 PSG sq2 lead 6 voice (fanfare)
+    voice_square_2_alt 60, 0, 2, 0, 1, 4, 1                                                                     @ 84 PSG sq1 lead 5 charang (fanfare)
+	voice_square_1_alt 60, 0, 0, 2, 0, 1, 4, 1                                                                  @ 85 PSG sq2 lead 6 voice (fanfare)
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                                                           
     voice_square_1_alt 60, 0, 0, 0, 0, 1, 6, 0                                                                  @ 87 PSG sq1 lead 8 bass + lead (dummy)
     voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 2                                      @ 88 PSG wv7 pad 1 new age (fanfare)
