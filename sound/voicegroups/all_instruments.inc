@@ -64,7 +64,7 @@ voice_group all_instruments
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_directsound 60, 0, DirectSoundWaveData_Saxophone_MezmerKaiser, 43, 188, 103, 165                         @ 65 saxophone, ripped from Pokémon Pinball by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_Saxophone_MezmerKaiser, 43, 188, 103, 165                      @ 65 saxophone, ripped from Pokémon Pinball by MezmerKaiser
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 43, 188, 103, 165                         @ 68 oboe
@@ -79,30 +79,31 @@ voice_group all_instruments
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 191, 97, 165                   @ 77 shakuhachi
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127                       @ 78 whistle
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 85, 204, 77, 127                       @ 79 whistle [soft]
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_1, 0, 7, 15, 0                                      @ 80 PSG wv1 (abnormal_weather)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_2, 0, 7, 15, 0                                      @ 81 PSG wv2 (rg_vs_trainer)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_3, 0, 7, 15, 2                                      @ 82 PSG wv3 (vs_aqua_magma)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_4, 0, 7, 15, 1                                      @ 83 PSG wv4 (b_palace)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_5, 0, 7, 15, 0                                      @ 84 PSG wv5 (rg_vs_trainer)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_6, 0, 7, 15, 1                                      @ 85 PSG wv6 (victory_gym_leader)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 3                                      @ 86 PSG wv7 (encounter_suspicious)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_8, 0, 1, 12, 0                                      @ 87 PSG wv8 (rg_route11)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_9, 0, 7, 15, 1                                      @ 89 PSG wv9 (b_factory)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_10, 0, 7, 15, 1                                     @ 90 PSG wv10 (b_factory)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_11, 0, 7, 15, 1                                     @ 91 PSG wv11 (b_factory)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_12, 0, 7, 15, 1                                     @ 92 PSG wv12 (b_factory)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_13, 0, 7, 15, 1                                     @ 93 PSG wv13 (b_factory)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_14, 0, 1, 12, 0                                     @ 94 PSG wv14 (poke_center)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_15, 0, 7, 15, 0                                     @ 95 PSG wv15 (rg_vs_deoxys)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_16, 0, 7, 15, 0                                     @ 96 PSG wv16 (rg_vs_deoxys)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_17, 0, 7, 15, 0                                     @ 97 PSG wv17 (unused)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_18, 0, 7, 15, 0                                     @ 98 PSG wv18 (unused)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_19, 0, 7, 15, 0                                     @ 99 PSG wv19 (unused)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_20, 0, 7, 15, 0                                     @ 100 PSG wv20 (unused)
-    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_21, 0, 7, 15, 1                                     @ 101 PSG wv21 (b_factory)
-    voice_directsound 60, 0, DirectSoundWaveData_Cut_Sfx_MezmerKaiser, 255, 0, 255, 127                         @ 102 Cut SFX, ripped by MezmerKaiser
+    voice_square_2 60, 0, 2, 0, 1, 6, 0                                                                         @ 80 PSG sq2 lead 1 square (dummy)
+    voice_programmable_wave 60, 0, ProgrammableWaveData_3, 0, 7, 15, 1                                          @ 81 PSG wv2 lead 2 sawtooth (dummy)
+	voice_square_1 60, 0, 0, 2, 0, 1, 6, 0                                                                      @ 82 PSG sq1 lead 3 calliope (dummy)
+	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 0                                      @ 83 PSG wv7 lead 4 chiff (route120)
+    voice_square_2_alt 60, 0, 2, 0, 1, 4, 1                                                                     @ 84 PSG sq1 lead 5 charang (fanfare)
+	voice_square_1_alt 60, 0, 0, 2, 0, 1, 4, 1                                                                  @ 85 PSG sq2 lead 6 voice (fanfare)
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                                                           
+    voice_square_1_alt 60, 0, 0, 0, 0, 1, 6, 0                                                                  @ 87 PSG sq1 lead 8 bass + lead (dummy)
+    voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 2                                      @ 88 PSG wv7 pad 1 new age (fanfare)
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                      
+    voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 0                     @ 90 pad 3 polysynth (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 255, 165, 154, 127                        @ 91 pad 4 choir (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_unused_sd90_oboe, 255, 165, 154, 127                           @ 92 pad 5 bowed (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_unused_guitar_separates_power_chord, 255, 165, 206, 127        @ 93 pad 6 metallic (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_unused_sc88pro_unison_slap, 255, 165, 206, 127                 @ 94 pad 7 halo (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_unknown_snare, 255, 0, 255, 0                                  @ 95 pad 8 sweep (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_ohtsuzumi, 255, 0, 255, 0                      @ 96 FX 1 rain (dummy)
+	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_hyoushigi, 255, 0, 255, 0                      @ 97 FX 2 soundtrack (dummy)
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                      
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                     
+    voice_square_1_alt 60, 0, 29, 2, 0, 2, 0, 0                                                                 @ 100 PSG sq1 FX 5 brightness (fanfare)
+	voice_square_1_alt 60, 0, 22, 2, 0, 2, 0, 0                                                                 @ 101 PSG sq1 FX 6 goblins (fanfare)
+    voice_directsound 60, 0, DirectSoundWaveData_Cut_Sfx_MezmerKaiser, 255, 191, 255, 127                       @ 102 FX 7 echoes, Cut SFX, ripped by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_unused_guitar_separates_power_chord, 255, 165, 206, 127        @ 103 power chord
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_directsound 60, 0, DirectSoundWaveData_unused_guitar_separates_power_chord, 255, 165, 206, 127        @ 104 power chord
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_Shamisen_MezmerKaiser, 255, 191, 97, 165                       @ 106 shamisen, ripped from Pokémon Pinball by MezmerKaiser
     voice_directsound 60, 0, DirectSoundWaveData_unknown_koto_high, 255, 0, 206, 242                            @ 107 koto [high]
