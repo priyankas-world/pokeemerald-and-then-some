@@ -268,6 +268,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
+static bool32 IsTutorMoveFlagSet(enum Move move);
 
 static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
@@ -1180,5 +1181,7 @@ static bool32 IsTutorMoveFlagSet(enum Move move)
         return FlagGet(FLAG_FRONTIER_LEARNED_THUNDER_PUNCH);
     case MOVE_THUNDER_WAVE:
         return FlagGet(FLAG_TUTOR_THUNDER_WAVE) || (!IS_FRLG && FlagGet(FLAG_IS_CHAMPION));
+    default:
+        return FALSE;
     }
 }
