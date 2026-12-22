@@ -146,6 +146,13 @@ enum {
     TAG_STATUS_ICONS,
 };
 
+enum
+{
+    LEARN_VIA_TMHM,
+    LEARN_VIA_LEVEL_UP,
+    LEARN_VIA_TUTOR,
+};
+
 #define TAG_HELD_ITEM 55120
 
 #define PARTY_PAL_SELECTED     (1 << 0)
@@ -5589,7 +5596,7 @@ void ItemUseCB_TMHM(u8 taskId, TaskFunc task)
     enum Move move = ItemIdToBattleMoveId(item);
 
     gPartyMenu.data1 = move;
-    gPartyMenu.learnMoveState = 0;
+    gPartyMenu.learnMoveState = LEARN_VIA_TMHM;
 
     PlaySE(SE_SELECT);
     mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
@@ -5625,7 +5632,7 @@ static void Task_LearnedMove(u8 taskId)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     enum Item item = gSpecialVar_ItemId;
 
-    if (gPartyMenu.learnMoveState == 0)
+    if (gPartyMenu.learnMoveState == LEARN_VIA_TMHM)
     {
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
         if (!GetItemImportance(item))
@@ -5650,11 +5657,17 @@ static void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
 
 static void Task_LearnNextMove(u8 taskId)
 {
-    // This allows pokemon to attempt to learn all designated moves when multiple levels 
-    // have been surpassed (e.g. after using XL exp candy) and begin to evolve if eligible
-    // within one flow, instead of having to use an additional candy to trigger evolution
-    if (IsFanfareTaskInactive() && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
-        Task_TryLearningNextMove(taskId);
+    if (IsFanfareTaskInactive() && ((gMain.newKeys & A_BUTTON) || (gMain.newKeys & B_BUTTON)))
+    {
+        if (gPartyMenu.learnMoveState == LEARN_VIA_LEVEL_UP)
+            Task_TryLearningNextMove(taskId);
+        else
+        {
+            if (gPartyMenu.learnMoveState == LEARN_VIA_TUTOR)
+                gSpecialVar_Result = TRUE;
+            Task_ClosePartyMenu(taskId);
+        }
+    }
 }
 
 static void Task_ReplaceMoveYesNo(u8 taskId)
@@ -5763,7 +5776,7 @@ static void Task_HandleStopLearningMove(u8 taskId)
 {
     if (IsPartyMenuTextPrinterActive() != TRUE)
     {
-        if (gPartyMenu.learnMoveState == 1)
+        if (gPartyMenu.learnMoveState == LEARN_VIA_LEVEL_UP)
         {
             gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
         }
@@ -5799,7 +5812,7 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         StringCopy(gStringVar2, GetMoveName(gPartyMenu.data1));
         StringExpandPlaceholders(gStringVar4, gText_MoveNotLearned);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
-        if (gPartyMenu.learnMoveState == 1)
+        if (gPartyMenu.learnMoveState == LEARN_VIA_LEVEL_UP)
         {
             gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
         }
@@ -5810,7 +5823,7 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         }
         else
         {
-            if (gPartyMenu.learnMoveState == 2) // never occurs
+            if (gPartyMenu.learnMoveState == LEARN_VIA_TUTOR)
                 gSpecialVar_Result = FALSE;
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         }
@@ -6001,7 +6014,7 @@ static void Task_TryLearnNewMoves(u8 taskId)
         {
             SetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_LEVEL, &sInitialLevel);
             learnMove = MonTryLearningNewMove(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], TRUE);
-            gPartyMenu.learnMoveState = 1;
+            gPartyMenu.learnMoveState = LEARN_VIA_LEVEL_UP;
             switch (learnMove)
             {
             case 0: // No moves to learn
@@ -6338,7 +6351,7 @@ void FormChangeTeachMove(u8 taskId, enum Move move, u32 slot)
     struct Pokemon *mon;
 
     gPartyMenu.data1 = move;
-    gPartyMenu.learnMoveState = 0;
+    gPartyMenu.learnMoveState = LEARN_VIA_TMHM;
 
     PlaySE(SE_SELECT);
     mon = &gParties[B_TRAINER_PLAYER][slot];
@@ -7078,7 +7091,7 @@ static void TryTutorSelectedMon(u8 taskId)
         GetMonNickname(mon, gStringVar1);
         gPartyMenu.data1 = gSpecialVar_0x8005;
         StringCopy(gStringVar2, GetMoveName(gPartyMenu.data1));
-        gPartyMenu.learnMoveState = 2;
+        gPartyMenu.learnMoveState = LEARN_VIA_TUTOR;
         switch (CanTeachMove(mon, gPartyMenu.data1))
         {
         case CANNOT_LEARN_MOVE:
