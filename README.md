@@ -15,6 +15,45 @@ This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansio
 - **note:** in `move_tutors_frlg.inc`, `I_REUSABLE_TMS` already allowed tutors to teach infinitely. I edited the .inc file to use the macro move_tutor instead. While the tutors won't teach the move again, you'll be able to teach it to any of your pokémon yourself.
 - TMs cost 10 times more (in money, not coins or battle points) when reusable
 
+### All Instruments Voicegroup
+- A new all instruments voicegroup allows you to play custom music with a variety of instruments
+- Adapted from [Universal Voicegroup for Emerald Decomp by FireGlow](https://www.pokecommunity.com/threads/universal-voicegroup-for-pok%C3%A9mon-emerald-decomp.543004/)
+- [Soundfont by MezmerKaiser](https://youtube.com/post/UgkxAixAnOeWXe9EZ11MBx6esTvRP6weJB4j)
+    - MezmerKaiser assembled this near-complete soundfont of instruments ripped from all of the Pokémon Gen 3 games for GBA (including Pokémon Pinball). She has also included unused instruments (like the clarinet) and fixed/relooped many of the instruments. The following instruments and corresponding .wav samples used in the all instruments voicegroup come from her soundfont:
+        - Honky-Tonk
+        - Clavinet
+        - Celesta
+        - Gamelan (relooped)
+        - Vibraphone
+        - Marimba
+        - Drawbar Organ
+        - Rock Organ
+        - Nylon Guitar (pinball version)
+        - Picked Bass
+        - Guitar Harmonics
+        - Electric Finger Bass
+        - Contrabass
+        - Orchestra Hit
+        - Muted Trumpet
+        - Saxophone
+        - Clarinet
+        - Asian Flute
+        - Cut SFX
+        - Shamisen
+    - Check out her [YouTube Channel](https://www.youtube.com/@MezmerKaiser725)! Her GBA remixes have inspired and helped me so much in making my own.
+- Synth Strings (2) from [Unofficial Update by IkaMusumeYiyaRoxie](https://musical-artifacts.com/artifacts/579)
+    - This is an unofficial (i.e. third party) update to MezmerKaiser's soundfont
+    - I am not sure where the synth string sample comes from originally, but it sounds nice in my custom music
+
+### Custom Music
+- Kanto Vs. Gym Leader Remix from Black 2/White 2 (k_gym_leader_remix.mid)
+    - There is a midi file floating around online, but some of the pitch bend instructions are incorrect, resulting in the wrong notes. I ripped the midi directly from the Black 2 .nds rom and rearranged it.
+- Kanto Vs. Gym Leader Remix from Gold/Silver/Crystal and Heart Gold/Soul Silver (k_gym_leader_gsc_remix.mid)
+    - Ripped midis from Gold and Heart Gold, and made an arrangement inspired by both
+- Piece of Me
+    - Arranged from scratch and by listening to the original on repeat
+    - I took some liberties with the vocal (or in this case, synth bass) harmonies in the verses to add more depth and variety. A virtual instrument playing the same note over and over is not the same as a musician singing different lyrics on the same note, or even a real instrument on the same note.
+
 ## Features carried over from `frlg_fixes`
 ### Cool Fun Things
 - **Battle Frontier in FRLG, adapted from [`pokefirered-expansion`](https://github.com/cawtds/pokefirered-expansion) implementation**
@@ -81,11 +120,11 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 
 ### In progress
 - Character customization!!! It's on another branch because there were some tradeoffs regarding the palette number limit.
-- New music midi files (rearrangements of existing songs) and an all-instruments voicegroup
 
 ### To-do
 - Update message box border gfx (currently uses Emerald-style gfx)...and possibly add customization
 - Battle Frontier locations in FRLG use RSE graphics. Kinda necessary for the overworld bg tiles, but the NPCs look odd next to the player character. Might change this so that the generic NPCs use FRLG sprites.
+- Why do trainer battle sprites look so different from their overworld sprites in RSE? It drives me mad sometimes. Like a bald guy is used for the expert's GFX and suddenly in battle he has long, flowy hair. So I want to see if I can design some accurate overworld sprites.
 
 
 # About `pokeemerald-expansion`
