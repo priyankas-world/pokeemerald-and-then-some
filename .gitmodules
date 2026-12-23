@@ -1,0 +1,3 @@
+[submodule "midi2agb"]
+	path = tools/midi2agb
+	url = https://github.com/ipatix/midi2agb
