@@ -5215,7 +5215,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_LEADER_FRLG:
             return MUS_RG_VS_GYM_LEADER;
         case TRAINER_CLASS_ELITE_FOUR_FRLG:
-            return K_GYM_LEADER_REMIX;
+            return K_GYM_LEADER_GSC_REMIX;
         case TRAINER_CLASS_SALON_MAIDEN:
         case TRAINER_CLASS_DOME_ACE:
         case TRAINER_CLASS_PALACE_MAVEN:

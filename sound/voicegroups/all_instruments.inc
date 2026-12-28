@@ -1,5 +1,5 @@
 voice_group all_instruments
-    voice_keysplit_all voicegroup_frlg_drumset                                                   
+    voice_keysplit_all voicegroup_universal_drumset                                                   
     voice_directsound 60, 0, DirectSoundWaveData_steinway_b_piano, 255, 165, 103, 235                           @ 1 steinway piano
     voice_keysplit voicegroup_piano_keysplit, keysplit_piano                                                    @ 2 piano 2
     voice_directsound 60, 0, DirectSoundWaveData_Honky_Tonk_MezmerKaiser, 255, 165, 103, 235                    @ 3 honky-tonk, ripped from Pokémon Pinball by MezmerKaiser
@@ -39,7 +39,7 @@ voice_group all_instruments
     voice_directsound 60, 0, DirectSoundWaveData_unused_sc88pro_unison_slap, 255, 165, 180, 216                 @ 37 unison slap
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_synth_bass, 255, 252, 0, 115                           @ 38 synth bass
     voice_directsound 60, 0, DirectSoundWaveData_trinity_30303_mega_bass, 255, 178, 180, 165                    @ 39 synth bass 2
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+    voice_keysplit voicegroup_violin_keysplit, keysplit_violin                                                  @ 40 violin, ripped from Pokémon Mystery Dungeon: Red Rescue Team
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_Contrabass_MezmerKaiser, 255, 188, 103, 165                    @ 43 contrabass, ripped from Pokémon Pinball by MezmerKaiser
@@ -69,23 +69,23 @@ voice_group all_instruments
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 43, 188, 103, 165                         @ 68 oboe
     voice_directsound 60, 0, DirectSoundWaveData_unused_sd90_oboe, 43, 165, 103, 165                            @ 69 oboe 2
-    voice_square_1 60, 0, 0, 2, 0, 7, 0, 6                                                                      @ 70 PSG sq1 (rg_pallet)
-    voice_directsound 62, 0, DirectSoundWaveData_Clarinet_MezmerKaiser, 43, 165, 103, 165                       @ 71 clarinet, ripped from Pokémon Pinball by MezmerKaiser
-    voice_square_1 60, 0, 0, 0, 1, 4, 3, 6                                                                      @ 72 PSG sq1 (rg_pallet)
+    voice_directsound 60, 0, DirectSoundWaveData_Clarinet_MezmerKaiser, 255, 127, 224, 165                      @ 70 clarinet, ripped and relooped by MezmerKaiser
+    voice_directsound 62, 0, DirectSoundWaveData_Clarinet_PB_MezmerKaiser, 255, 127, 224, 165                   @ 71 clarinet, ripped from Pokémon Pinball by MezmerKaiser
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                                                     @ 72 PSG sq1 (rg_pallet)
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 127, 231, 127                              @ 73 flute
-    voice_directsound 60, 0, DirectSoundWaveData_Asian_Flute_MezmerKaiser, 255, 127, 231, 127                   @ 74 asian flute, ripped by MezmerKaiser
-    voice_directsound 60, 0, DirectSoundWaveData_sd90_enhanced_delay_shaku, 255, 191, 97, 165                   @ 75 shakuhachi [enhanced delay]
-    voice_square_2_alt 60, 0, 3, 0, 4, 4, 4                                                                     @ 76 PSG sq2 (rg_vs_trainer)
+    voice_directsound 60, 0, DirectSoundWaveData_Asian_Flute_MezmerKaiser, 255, 127, 231, 127                    @ 74 shakuhachi, ripped and relooped by MezmerKaiser
+    voice_directsound 84, 0, DirectSoundWaveData_Woodwind, 255, 127, 231, 127                                   @ 75 woodwind instrument, ripped from Pokémon Mystery Dungeon: Red Rescue Team
+    voice_directsound 60, 0, DirectSoundWaveData_sd90_enhanced_delay_shaku, 255, 191, 97, 165                   @ 76 shakuhachi [enhanced delay]
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 191, 97, 165                   @ 77 shakuhachi
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127                       @ 78 whistle
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 85, 204, 77, 127                       @ 79 whistle [soft]
     voice_square_2 60, 0, 2, 0, 1, 6, 0                                                                         @ 80 PSG sq2 lead 1 square (dummy)
     voice_programmable_wave 60, 0, ProgrammableWaveData_3, 0, 7, 15, 1                                          @ 81 PSG wv2 lead 2 sawtooth (dummy)
-	voice_square_1 60, 0, 0, 2, 0, 1, 6, 0                                                                      @ 82 PSG sq1 lead 3 calliope (dummy)
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 0                                      @ 83 PSG wv7 lead 4 chiff (route120)
-    voice_square_2_alt 60, 0, 2, 0, 1, 4, 1                                                                     @ 84 PSG sq1 lead 5 charang (fanfare)
-	voice_square_1_alt 60, 0, 0, 2, 0, 1, 4, 1                                                                  @ 85 PSG sq2 lead 6 voice (fanfare)
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                                                           
+	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_6, 0, 7, 15, 0                                      @ 82 PSG wv6 lead 3 calliope (victory_road)
+	voice_square_1 60, 0, 0, 3, 0, 0, 7, 1                                                                      @ 83 PSG sq1 lead 4 chiff (route110)
+    voice_square_2_alt 60, 0, 2, 0, 1, 4, 1                                                                     @ 84 PSG sq2 lead 5 charang (fanfare)
+	voice_square_1_alt 60, 0, 0, 2, 0, 1, 4, 1                                                                  @ 85 PSG sq1 lead 6 voice (fanfare)
+    voice_square_2_alt 60, 0, 1, 1, 2, 3, 0                                                                     @ 86 PSG sq2 lead 7 fifths (intro)                                                                           
     voice_square_1_alt 60, 0, 0, 0, 0, 1, 6, 0                                                                  @ 87 PSG sq1 lead 8 bass + lead (dummy)
     voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 2                                      @ 88 PSG wv7 pad 1 new age (fanfare)
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                      

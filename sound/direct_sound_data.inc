@@ -457,8 +457,12 @@ DirectSoundWaveData_Saxophone_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/PB_Saxophone_MezmerKaiser.bin"
 
 	.align 2
-DirectSoundWaveData_Clarinet_MezmerKaiser::
+DirectSoundWaveData_Clarinet_PB_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/PB_Clarinet_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Clarinet_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Clarinet_Relooped_MezmerKaiser.bin"
 
 	.align 2
 DirectSoundWaveData_Clarinet_2_MezmerKaiser::
@@ -484,11 +488,35 @@ DirectSoundWaveData_Picked_Bass_MezmerKaiser::
 DirectSoundWaveData_Cut_Sfx_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/RSE_Cut.bin"
 
+	.align 2
+DirectSoundWaveData_Bongo_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Bongo_MezmerKaiser.bin"
+
+	.align 2
+DirectSoundWaveData_Whistle_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Whistle_MezmerKaiser.bin"
+
 @ ripped by IkaMusumeYiyaRoxie
 	.align 2
 DirectSoundWaveData_Synth_Strings_IkaMusumeYiyaRoxie::
 	.incbin "sound/direct_sound_samples/Synth_Strings_IkaMusumeYiyaRoxie.bin"
 
+@ ripped from Pokemon Mystery Dungeon: Red Rescue Team
+	.align 2
+DirectSoundWaveData_Violin_1::
+	.incbin "sound/direct_sound_samples/violin_pmd_red.bin"
+
+	.align 2
+DirectSoundWaveData_Violin_2::
+	.incbin "sound/direct_sound_samples/violin_pmd_red_2.bin"
+
+	.align 2
+DirectSoundWaveData_Violin_3::
+	.incbin "sound/direct_sound_samples/violin_pmd_red_3.bin"
+
+	.align 2
+DirectSoundWaveData_Woodwind::
+	.incbin "sound/direct_sound_samples/woodwind_pmd_red.bin"
 
 .if P_CRIES_ENABLED == TRUE
 .if P_FAMILY_BULBASAUR == TRUE

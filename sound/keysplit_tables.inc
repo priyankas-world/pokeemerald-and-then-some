@@ -38,4 +38,13 @@ keysplit clavinet, 0
 	split 0, 67
 	split 1, 79
 	split 2, 85
-	split 3, 95
+	split 3, 127
+
+keysplit violin, 0
+	split 0, 1
+	split 1, 47
+	split 2, 66
+	split 3, 78
+	split 4, 95
+	split 5, 120
+	split 6, 127

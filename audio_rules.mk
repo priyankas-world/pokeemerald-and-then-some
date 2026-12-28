@@ -48,6 +48,22 @@ endef
 
 $(foreach line,$(shell cat $(MID_CFG_PATH) | sed "s/ /__SPACE__/g"),$(call MID_EXPANSION,$(subst __SPACE__, ,$(line))))
 
-# Warn users building without a .cfg - build will fail at link time
-$(MID_ASM_DIR)/%.s: $(MID_SUBDIR)/%.mid
-	$(warning $< does not have an associated entry in midi.cfg! It cannot be built)
+# don't warn users, some songs will be assembled by a different tool
+# old comment: Warn users building without a .cfg - build will fail at link time
+# $(MID_ASM_DIR)/%.s: $(MID_SUBDIR)/%.mid
+#	$(warning $< does not have an associated entry in midi.cfg! It cannot be built)
+
+# second .cfg path for midi2agb
+# calling it "custom" because it is going to assemble custom music with more complex midi events
+MID_CUSTOM_CFG_PATH := $(MID_SUBDIR)/midi_custom.cfg
+
+define MID_CUSTOM_RULE
+$(MID_ASM_DIR)/$1.s: $(MID_SUBDIR)/$1.mid $(MID_CUSTOM_CFG_PATH) $(EXPANSION_BATTLE_CONFIG)
+	$(MIDI2AGB) $2 $$< $$@ 
+endef
+#                                  source path,                             remaining text (options)
+define MID_CUSTOM_EXPANSION
+	$(eval $(call MID_CUSTOM_RULE,$(basename $(patsubst %:,%,$(word 1,$1))),$(wordlist 2,999,$1)))
+endef
+
+$(foreach line,$(shell cat $(MID_CUSTOM_CFG_PATH) | sed "s/ /__SPACE__/g"),$(call MID_CUSTOM_EXPANSION,$(subst __SPACE__, ,$(line))))
