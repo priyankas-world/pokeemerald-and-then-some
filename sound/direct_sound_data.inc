@@ -496,6 +496,10 @@ DirectSoundWaveData_Bongo_MezmerKaiser::
 DirectSoundWaveData_Whistle_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/Whistle_MezmerKaiser.bin"
 
+	.align 2
+DirectSoundWaveData_Heavy_Guitar_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/Heavy_Guitar_MezmerKaiser.bin"
+
 @ ripped by IkaMusumeYiyaRoxie
 	.align 2
 DirectSoundWaveData_Synth_Strings_IkaMusumeYiyaRoxie::
@@ -517,6 +521,14 @@ DirectSoundWaveData_Violin_3::
 	.align 2
 DirectSoundWaveData_Woodwind::
 	.incbin "sound/direct_sound_samples/woodwind_pmd_red.bin"
+
+	.align 2
+DirectSoundWaveData_Brass_Section::
+	.incbin "sound/direct_sound_samples/brass_section_pmd_red.bin"
+
+	.align 2
+DirectSoundWaveData_SFX_1f0ddcc::
+	.incbin "sound/direct_sound_samples/sfx_pmd_1f0ddcc.bin"
 
 .if P_CRIES_ENABLED == TRUE
 .if P_FAMILY_BULBASAUR == TRUE

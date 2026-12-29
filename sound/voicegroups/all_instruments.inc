@@ -21,12 +21,12 @@ voice_group all_instruments
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_low, 255, 76, 154, 188                   @ 19 church organ low
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_high, 255, 76, 154, 188                  @ 20 church organ high
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 255, 0, 255, 165                            @ 21 accordion
-    voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 64, 188, 108, 165                           @ 21 accordion [soft]
+    voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 64, 188, 108, 165                           @ 22 accordion [soft]
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 249, 25, 76                     @ 24 nylon string guitar
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 64, 216, 51, 224                     @ 25 nylon string guitar [soft]
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_directsound 60, 0, DirectSoundWaveData_Nylon_Guitar_MezmerKaiser, 255, 249, 25, 76                    @ 27 nylon string guitar, ripped from Pokémon Pinball by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_Nylon_Guitar_MezmerKaiser, 255, 249, 25, 76                    @ 26 nylon string guitar, ripped from Pokémon Pinball by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_Heavy_Guitar_MezmerKaiser, 255, 0, 255, 127                    @ 27 heavy guitar, ripped by MezmerKaiser
     voice_directsound 60, 0, DirectSoundWaveData_Picked_Bass_MezmerKaiser, 255, 249, 25, 76                     @ 28 picked bass, ripped from Pokémon Pinball by MezmerKaiser
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 127              @ 29 overdrive guitar
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 127        @ 30 distortion guitar high
@@ -60,11 +60,11 @@ voice_group all_instruments
     voice_keysplit voicegroup_tuba_keysplit, keysplit_tuba                                                      @ 58 tuba
     voice_directsound 60, 0, DirectSoundWaveData_Muted_Trumpet_MezmerKaiser, 43, 188, 103, 165                  @ 59 muted trumpet, ripped from Pokémon Pinball by MezmerKaiser
     voice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn                                        @ 60 french horn
+    voice_directsound 60, 0, DirectSoundWaveData_Brass_Section, 255, 127, 224, 165                              @ 61 brass section, ripped from Pokémon Mystery Dungeon: Red Rescue Team
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_directsound 60, 0, DirectSoundWaveData_Saxophone_MezmerKaiser, 43, 188, 103, 165                      @ 65 saxophone, ripped from Pokémon Pinball by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_Saxophone_MezmerKaiser, 255, 127, 224, 165                     @ 65 saxophone, ripped from Pokémon Pinball by MezmerKaiser
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 43, 188, 103, 165                         @ 68 oboe
@@ -73,7 +73,7 @@ voice_group all_instruments
     voice_directsound 62, 0, DirectSoundWaveData_Clarinet_PB_MezmerKaiser, 255, 127, 224, 165                   @ 71 clarinet, ripped from Pokémon Pinball by MezmerKaiser
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                                                     @ 72 PSG sq1 (rg_pallet)
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 127, 231, 127                              @ 73 flute
-    voice_directsound 60, 0, DirectSoundWaveData_Asian_Flute_MezmerKaiser, 255, 127, 231, 127                    @ 74 shakuhachi, ripped and relooped by MezmerKaiser
+    voice_directsound 60, 0, DirectSoundWaveData_Asian_Flute_MezmerKaiser, 255, 127, 231, 127                   @ 74 "asian flute", ripped by MezmerKaiser
     voice_directsound 84, 0, DirectSoundWaveData_Woodwind, 255, 127, 231, 127                                   @ 75 woodwind instrument, ripped from Pokémon Mystery Dungeon: Red Rescue Team
     voice_directsound 60, 0, DirectSoundWaveData_sd90_enhanced_delay_shaku, 255, 191, 97, 165                   @ 76 shakuhachi [enhanced delay]
     voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 191, 97, 165                   @ 77 shakuhachi
@@ -98,7 +98,7 @@ voice_group all_instruments
 	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_ohtsuzumi, 255, 0, 255, 0                      @ 96 FX 1 rain (dummy)
 	voice_directsound 60, 0, DirectSoundWaveData_ethnic_flavours_hyoushigi, 255, 0, 255, 0                      @ 97 FX 2 soundtrack (dummy)
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                      
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0                                     
+    voice_directsound 60, 0, DirectSoundWaveData_SFX_1f0ddcc, 255, 0, 255, 216                                  @ 99 FX 4 atmosphere, SFX sample 0x1f0ddcc ripped from Pokémon Mystery Dungeon: Red Rescue Team                                 
     voice_square_1_alt 60, 0, 29, 2, 0, 2, 0, 0                                                                 @ 100 PSG sq1 FX 5 brightness (fanfare)
 	voice_square_1_alt 60, 0, 22, 2, 0, 2, 0, 0                                                                 @ 101 PSG sq1 FX 6 goblins (fanfare)
     voice_directsound 60, 0, DirectSoundWaveData_Cut_Sfx_MezmerKaiser, 255, 191, 255, 127                       @ 102 FX 7 echoes, Cut SFX, ripped by MezmerKaiser

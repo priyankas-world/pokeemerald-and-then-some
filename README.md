@@ -17,6 +17,11 @@ This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansio
 - **note:** in `move_tutors_frlg.inc`, `I_REUSABLE_TMS` already allowed tutors to teach infinitely. I edited the .inc file to use the macro move_tutor instead. While the tutors won't teach the move again, you'll be able to teach it to any of your pokémon yourself.
 - TMs cost 10 times more (in money, not coins or battle points) when reusable
 
+### Sound Engine Upgrade
+- Implemented [ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer) (with some minor adaptations for this repo)
+- Followed [WiserVisor's tutorial](https://www.pokecommunity.com/threads/how-to-add-edit-and-understand-music-in-pokeemerald.444317/) on bypassing GBA audio limitations
+- Check out [this post by Fireglow](https://www.pokecommunity.com/threads/the-audio-limits-of-gen-3-pok%C3%A9mon-games.542347/) and the linked document for more info on Gen 3 audio limits
+
 ### Added Submodules: [midi2agb](https://github.com/ipatix/midi2agb) and [cppmidi](https://github.com/ipatix/cppmidi/tree/6c007987cad983efcb113540a2015426dc2ec7c3) by ipatix
 - I'm using midi2agb to assemble my custom music, as the midi files contain several events, such as pitch bends, that aren't parsed correctly by the mid2agb tool. Ipatix's midi2agb resolves many of mid2agb's issues.
 - Still using mid2agb for the Nintendo music, as some agb-specific midi events are not recognized by midi2agb.
@@ -61,14 +66,14 @@ This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansio
 ### Custom Music
 - Kanto Vs. Gym Leader Remix from Black 2/White 2 (k_gym_leader_remix.mid)
     - There is a midi file floating around online, but some of the pitch bend instructions are incorrect, resulting in the wrong notes. I ripped the midi directly from the Black 2 .nds rom and rearranged it.
+    - I deleted a ton of measures of direct sound notes because so many were overlapping and thus the drums wouldn't play, but even with the upgraded sound engine, I can't play all the drum notes. I wanted this to be an elite four theme or something. I will have to keep working on it.
 - Kanto Vs. Gym Leader Remix from Gold/Silver/Crystal and Heart Gold/Soul Silver (k_gym_leader_gsc_remix.mid)
     - Ripped midi from Heart Gold and downloaded GSC midi from [khinsider](https://www.khinsider.com/midi/gameboy/pok-mon-gold-silver), and made an arrangement inspired by both
+    - I made this the elite four theme (for now)
 - Piece of Me - Britney Spears
     - Arranged from scratch by listening to the original on repeat
     - I took some liberties with the lead vocal (or in this case, synth bass) harmonies in the verses to add more depth and variety (a virtual instrument playing the same note over and over is not the same as a musician singing different lyrics on the same note, or even a real instrument on the same note)
-    - I had to omit some harmonies due to GBA hardware constraints
-    - Because this song plays the maximum number of direct sound samples at times, it should only be used as overworld background music, and not battle music. Battles need an open direct sound channel in order to play sound effects.
-- Check out [this post by Fireglow](https://www.pokecommunity.com/threads/the-audio-limits-of-gen-3-pok%C3%A9mon-games.542347/) and the linked document for more info on Gen 3 audio limits
+    - Used this to test the limits of the improved sound engine. The song has 12 tracks and multiple direct sound sample notes at a time. There are some minor popping sounds, however.
 
 ### In progress
 - Character customization!!! It's on another branch for now, but will merge it into this branch once it's finished.
@@ -143,7 +148,6 @@ For more info and how to run, check out the [Decap README](decap/README.md) it's
 - Fixed spelling errors in some .md files
 
 ## To-do
-- Implement [ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer) and follow [WiserVisor's tutorial](https://www.pokecommunity.com/threads/how-to-add-edit-and-understand-music-in-pokeemerald.444317/) on bypassing GBA limitations
 - Update message box border gfx (currently uses Emerald-style gfx)...and possibly add customization
 - Battle Frontier locations in FRLG use RSE graphics. Kinda necessary for the overworld bg tiles, but the NPCs look odd next to the player character. Might change this so that the generic NPCs use FRLG sprites.
 - Why do trainer battle sprites look so different from their overworld sprites in RSE (in the battle frontier specifically)? It drives me mad sometimes. Like a bald guy is used for the expert's GFX and suddenly in battle he has long, flowy hair. So I want to see if I can design some accurate overworld sprites.
