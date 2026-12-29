@@ -619,6 +619,8 @@ gSongTable::
 	song k_gym_leader_remix, MUSIC_PLAYER_BGM, 0
 	song k_gym_leader_gsc_remix, MUSIC_PLAYER_BGM, 0
 	song piece_of_me, MUSIC_PLAYER_BGM, 0
+	song vs_team_rocket, MUSIC_PLAYER_BGM, 0
+	song j_gym_leader, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

@@ -70,6 +70,11 @@ This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansio
 - Kanto Vs. Gym Leader Remix from Gold/Silver/Crystal and Heart Gold/Soul Silver (k_gym_leader_gsc_remix.mid)
     - Ripped midi from Heart Gold and downloaded GSC midi from [khinsider](https://www.khinsider.com/midi/gameboy/pok-mon-gold-silver), and made an arrangement inspired by both
     - I made this the elite four theme (for now)
+- Johto Vs. Gym Leader Theme (j_gym_leader.mid)
+    - Made some adjustments to the Heart Gold midi
+- Vs. Team Rocket Theme (vs_team_rocket.mid)
+    - Made some adjustments to the Heart Gold midi
+    - this battle theme plays during battles against Team Rocket grunts
 - Piece of Me - Britney Spears
     - Arranged from scratch by listening to the original on repeat
     - I took some liberties with the lead vocal (or in this case, synth bass) harmonies in the verses to add more depth and variety (a virtual instrument playing the same note over and over is not the same as a musician singing different lyrics on the same note, or even a real instrument on the same note)

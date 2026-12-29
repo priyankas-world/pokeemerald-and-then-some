@@ -546,6 +546,8 @@
 #define K_GYM_LEADER_REMIX          610
 #define K_GYM_LEADER_GSC_REMIX      611
 #define PIECE_OF_ME                 612
+#define VS_TEAM_ROCKET              613
+#define J_GYM_LEADER                614
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
