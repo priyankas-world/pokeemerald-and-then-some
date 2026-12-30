@@ -77,8 +77,7 @@ agbcc/
 /todo/
 *.raw
 /*.png
-!.vscode/tasks.json
-!.vscode/c_cpp_properties.json
+/.vscode*
 /.worktree*
 /worktree*
 /dist/
