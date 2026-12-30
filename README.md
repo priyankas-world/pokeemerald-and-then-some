@@ -80,13 +80,12 @@ This is a fork of a [fork](https://github.com/friend-safari/pokeemerald-expansio
     - I took some liberties with the lead vocal (or in this case, synth bass) harmonies in the verses to add more depth and variety (a virtual instrument playing the same note over and over is not the same as a musician singing different lyrics on the same note, or even a real instrument on the same note)
     - Used this to test the limits of the improved sound engine. The song has 12 tracks and multiple direct sound sample notes at a time. There are some minor popping sounds, however.
 
-### In progress
-- Character customization!!! It's on another branch for now, but will merge it into this branch once it's finished.
-    - 5 skin tones, 17 hair colors, and 3 outfit colors per player character
-    - Need to update the following so that player characters' clothes show up correctly (everything else is done though!):
-        - contest and link contest overworld sprites
-        - link battle frontier overworld sprites 
-        - link battle front/back sprites
+### Character Customization
+- 5 skin tones, 17 hair colors, and 3 outfit colors per player character
+- Need to update the following so that player characters' clothes show up correctly (everything else is done though!):
+    - contest and link contest overworld sprites
+    - link battle frontier overworld sprites 
+    - link battle front/back sprites
 
 ## Features carried over from `frlg_fixes`
 ### Cool Fun Things
