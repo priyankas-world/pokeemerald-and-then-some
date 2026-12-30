@@ -267,7 +267,7 @@ enum RandomTag
 #define RandomPercentage(tag, t) \
     ({ \
         u32 r; \
-        if_comptime (t == 50) \
+        if (t == 50) \
         { \
             r = RandomUniform(tag, FALSE, TRUE); \
         } \

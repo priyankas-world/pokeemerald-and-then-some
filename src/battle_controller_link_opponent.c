@@ -278,9 +278,12 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
     s16 xPos;
     enum TrainerPicID trainerPicId;
     enum BattlerPosition position = GetBattlerPosition(battler);
+    s32 linkBattlerId;
+    struct LinkPlayer linkPlayer;
 
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
+        linkBattlerId = GetBattlerMultiplayerId(battler);
         if ((position & BIT_FLANK) != 0) // second mon
             xPos = 152;
         else // first mon
@@ -295,76 +298,82 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
-            if ((gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_FIRE_RED
-            || (gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_LEAF_GREEN)
+            linkPlayer = gLinkPlayers[GetBattlerMultiplayerId(battler)];
+            if ((linkPlayer.version & 0xFF) == VERSION_FIRE_RED
+            || (linkPlayer.version & 0xFF) == VERSION_LEAF_GREEN)
             {
-                if (gLinkPlayers[GetBattlerMultiplayerId(battler)].gender != MALE)
+                if (linkPlayer.gender != MALE)
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_LEAF];
                 else
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RED];
             }
-            else if ((gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_RUBY
-                     || (gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF) == VERSION_SAPPHIRE)
+            else if ((linkPlayer.version & 0xFF) == VERSION_RUBY
+                     || (linkPlayer.version & 0xFF) == VERSION_SAPPHIRE)
             {
-                if (gLinkPlayers[GetBattlerMultiplayerId(battler)].gender != MALE)
+                if (linkPlayer.gender != MALE)
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_MAY];
                 else
                     trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_BRENDAN];
             }
             else
             {
-                trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetBattlerMultiplayerId(battler)].gender);
+                trainerPicId = GetFrontTrainerPicIdByGenderAndVersion(linkPlayer.gender, linkPlayer.version);
             }
         }
     }
     else
     {
         xPos = 176;
+        linkBattlerId = GetMultiplayerId() ^ BIT_SIDE;
+        linkPlayer = gLinkPlayers[linkBattlerId];
         if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_UNION_ROOM)
         {
             trainerPicId = GetUnionRoomTrainerPic();
         }
-        else if ((gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_FIRE_RED
-                 || (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_LEAF_GREEN)
+        else if ((linkPlayer.version & 0xFF) == VERSION_FIRE_RED
+                 || (linkPlayer.version & 0xFF) == VERSION_LEAF_GREEN)
         {
-            if (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender != MALE)
+            if (linkPlayer.gender != MALE)
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_LEAF];
             else
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RED];
         }
-        else if ((gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_RUBY
-                 || (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].version & 0xFF) == VERSION_SAPPHIRE)
+        else if ((linkPlayer.version & 0xFF) == VERSION_RUBY
+                 || (linkPlayer.version & 0xFF) == VERSION_SAPPHIRE)
         {
-            if (gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender != MALE)
+            if (linkPlayer.gender != MALE)
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_MAY];
             else
                 trainerPicId = gFacilityClassToPicIndex[FACILITY_CLASS_RS_BRENDAN];
         }
         else
         {
-            trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender);
+            trainerPicId = GetFrontTrainerPicIdByGenderAndVersion(linkPlayer.gender, linkPlayer.version);
         }
     }
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1, TRUE, linkBattlerId);
 }
 
 static void LinkOpponentHandleTrainerSlide(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId;
+    s32 linkBattlerId;
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI) linkBattlerId = GetBattlerMultiplayerId(battler);
+    else linkBattlerId = GetMultiplayerId() ^ BIT_SIDE;
 
     if (GetBattlerPosition(battler) == B_POSITION_OPPONENT_LEFT)
         trainerPicId = GetFrontierTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentA);
     else
         trainerPicId = GetFrontierTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentB);
 
-    BtlController_HandleTrainerSlide(battler, trainerPicId);
+    BtlController_HandleTrainerSlide(battler, trainerPicId, TRUE, linkBattlerId);
     BtlController_Complete(battler); // Possibly a bug, because execution should be completed after the slide in finishes. See Controller_WaitForTrainerPic.
 }
 
 static void LinkOpponentHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 35, FALSE);
+    BtlController_HandleTrainerSlideBack(battler, 35, FALSE, TRUE);
 }
 
 static void LinkOpponentHandleIntroTrainerBallThrow(enum BattlerId battler)

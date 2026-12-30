@@ -318,6 +318,9 @@ static void InitLocalLinkPlayer(void)
     gLocalLinkPlayer.version = gGameVersion + 0x4000;
     gLocalLinkPlayer.lp_field_2 = 0x8000;
     gLocalLinkPlayer.progressFlags = IsNationalPokedexEnabled();
+    gLocalLinkPlayer.skinTone = gSaveBlock2Ptr->skinTone;
+    gLocalLinkPlayer.hairColor = gSaveBlock2Ptr->hairColor;
+    gLocalLinkPlayer.outfit = gSaveBlock2Ptr->outfit;
     if (FlagGet(FLAG_IS_CHAMPION))
     {
         gLocalLinkPlayer.progressFlags |= 0x10;

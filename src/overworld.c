@@ -196,6 +196,7 @@ static void CameraCB_CreditsPan(struct CameraObject *camera);
 static void Task_OvwldCredits_FadeOut(u8 taskId);
 static void Task_OvwldCredits_WaitFade(u8 taskId);
 static void SetRunningShoes(void);
+static void LoadLinkPlayerSpritePalettes(u8 linkPlayerId, struct ObjectEvent *objEvent, enum GameVersion gameVersion);
 
 static void *sUnusedOverworldCallback;
 static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
@@ -249,6 +250,24 @@ static const struct WarpData sDummyWarpData =
 static const u32 sUnusedData[] =
 {
     1200, 3600, 1200, 2400, 50, 80, -44, 44
+};
+
+static const u16 sLinkPlayerPaletteTags[MAX_RFU_PLAYERS] =
+{
+    OBJ_EVENT_PAL_TAG_LINK_1,
+    OBJ_EVENT_PAL_TAG_LINK_2,
+    OBJ_EVENT_PAL_TAG_LINK_3,
+    OBJ_EVENT_PAL_TAG_LINK_4,
+    OBJ_EVENT_PAL_TAG_LINK_5,
+};
+
+static const u16 sLinkPlayerClothesPaletteTags[MAX_RFU_PLAYERS] =
+{
+    OBJ_EVENT_PAL_TAG_LINK_1_CLOTHES,
+    OBJ_EVENT_PAL_TAG_LINK_2_CLOTHES,
+    OBJ_EVENT_PAL_TAG_LINK_3_CLOTHES,
+    OBJ_EVENT_PAL_TAG_LINK_4_CLOTHES,
+    OBJ_EVENT_PAL_TAG_LINK_5_CLOTHES,
 };
 
 const struct UCoords32 gDirectionToVectors[] =
@@ -2649,6 +2668,13 @@ static void InitObjectEventsReturnToField(void)
     RunOnReturnToFieldMapScript();
 }
 
+void SetFixedCamera(void)
+{
+    gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera = FALSE;
+    ResetCameraUpdateInfo();
+    CreateStillCameraObject();
+}
+
 static void SetCameraToTrackPlayer(void)
 {
     gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera = TRUE;
@@ -3416,6 +3442,7 @@ static void SpawnLinkPlayerObjectEvent(u8 linkPlayerId, s16 x, s16 y, u8 gender)
     linkGender(objEvent) = gender;
     linkDirection(objEvent) = DIR_NORTH;
     objEvent->spriteId = MAX_SPRITES;
+    objEvent->clothesSpriteId = MAX_SPRITES;
 
     InitLinkPlayerObjectEventPos(objEvent, x, y);
 }
@@ -3629,12 +3656,29 @@ static u8 LinkPlayerGetCollision(u8 selfObjEventId, enum Direction direction, s1
     return MapGridGetCollisionAt(x, y);
 }
 
+static void LoadLinkPlayerSpritePalettes(u8 linkPlayerId, struct ObjectEvent *objEvent, enum GameVersion gameVersion)
+{
+    u8 gender = linkGender(objEvent);
+    u8 outfitNum = gLinkPlayers[linkPlayerId].outfit;
+    u8 skinTone = gLinkPlayers[linkPlayerId].skinTone;
+    u8 hairColor = gLinkPlayers[linkPlayerId].hairColor;
+    const struct SpritePalette palette =  { GetLinkPlayerSkinHairPalette(
+                    skinTone, hairColor, gender, gameVersion), sLinkPlayerPaletteTags[linkPlayerId] };
+    gSprites[objEvent->spriteId].oam.paletteNum = LoadSpritePalette(&palette);
+
+    const struct SpritePalette clothesPalette = { GetLinkPlayerClothesPaletteByGenderAndVersion(
+                    gender, outfitNum, gameVersion), sLinkPlayerClothesPaletteTags[linkPlayerId] };
+    gSprites[objEvent->clothesSpriteId].oam.paletteNum = LoadSpritePalette(&clothesPalette);
+}
+
 static void CreateLinkPlayerSprite(u8 linkPlayerId, enum GameVersion gameVersion)
 {
     struct LinkPlayerObjectEvent *linkPlayerObjEvent = &gLinkPlayerObjectEvents[linkPlayerId];
     u8 objEventId = linkPlayerObjEvent->objEventId;
     struct ObjectEvent *objEvent = &gObjectEvents[objEventId];
     struct Sprite *sprite;
+    struct Sprite *clothesSprite;
+    u16 playerGfxId;
 
     if (linkPlayerObjEvent->active)
     {
@@ -3642,14 +3686,22 @@ static void CreateLinkPlayerSprite(u8 linkPlayerId, enum GameVersion gameVersion
         {
         case VERSION_FIRE_RED:
         case VERSION_LEAF_GREEN:
-            objEvent->spriteId = CreateObjectGraphicsSprite(GetFRLGAvatarGraphicsIdByGender(linkGender(objEvent)), SpriteCB_LinkPlayer, 0, 0, 0);
+            playerGfxId = GetFRLGLinkPlayerGraphicsIdsByGender(linkGender(objEvent));
+            objEvent->spriteId = CreateObjectGraphicsSprite(playerGfxId, SpriteCB_LinkPlayer, 0, 0, 0);
+            objEvent->clothesSpriteId = CreateObjectGraphicsSprite(GetLinkPlayerAvatarClothesGraphicsId(playerGfxId), SpriteCB_LinkPlayer, 0, 0, 0);
+            LoadLinkPlayerSpritePalettes(linkPlayerId, objEvent, gameVersion);
             break;
         case VERSION_RUBY:
         case VERSION_SAPPHIRE:
-            objEvent->spriteId = CreateObjectGraphicsSprite(GetRSAvatarGraphicsIdByGender(linkGender(objEvent)), SpriteCB_LinkPlayer, 0, 0, 0);
+            playerGfxId = GetRSAvatarGraphicsIdByGender(linkGender(objEvent));
+            objEvent->spriteId = CreateObjectGraphicsSprite(playerGfxId, SpriteCB_LinkPlayer, 0, 0, 0);
+            objEvent->clothesSpriteId = MAX_SPRITES;
             break;
         case VERSION_EMERALD:
-            objEvent->spriteId = CreateObjectGraphicsSprite(GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, linkGender(objEvent)), SpriteCB_LinkPlayer, 0, 0, 0);
+            playerGfxId = GetLinkPlayerGraphicsIdsByGender(linkGender(objEvent));
+            objEvent->spriteId = CreateObjectGraphicsSprite(playerGfxId, SpriteCB_LinkPlayer, 0, 0, 0);
+            objEvent->clothesSpriteId = CreateObjectGraphicsSprite(GetLinkPlayerAvatarClothesGraphicsId(playerGfxId), SpriteCB_LinkPlayer, 0, 0, 0);
+            LoadLinkPlayerSpritePalettes(linkPlayerId, objEvent, gameVersion);
             break;
         default:
             break;
@@ -3658,6 +3710,13 @@ static void CreateLinkPlayerSprite(u8 linkPlayerId, enum GameVersion gameVersion
         sprite = &gSprites[objEvent->spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->data[0] = linkPlayerId;
+        if (gameVersion == VERSION_FIRE_RED || gameVersion == VERSION_LEAF_GREEN || gameVersion == VERSION_EMERALD)
+        {
+            clothesSprite = &gSprites[objEvent->clothesSpriteId];
+            clothesSprite->coordOffsetEnabled = sprite->coordOffsetEnabled;
+            clothesSprite->data[0] = sprite->data[0];
+        }
+
         objEvent->triggerGroundEffectsOnMove = FALSE;
         objEvent->localId = OBJ_EVENT_ID_DYNAMIC_BASE + linkPlayerId;
         SetUpShadow(objEvent);

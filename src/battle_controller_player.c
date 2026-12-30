@@ -1944,18 +1944,18 @@ static void PlayerHandleDrawTrainerPic(enum BattlerId battler)
         isFrontPic = FALSE;
     }
 
-    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1, FALSE, -1);
 }
 
 static void PlayerHandleTrainerSlide(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId = PlayerGetTrainerBackPicId();
-    BtlController_HandleTrainerSlide(battler, trainerPicId);
+    BtlController_HandleTrainerSlide(battler, trainerPicId, FALSE, -1);
 }
 
 static void PlayerHandleTrainerSlideBack(enum BattlerId battler)
 {
-    BtlController_HandleTrainerSlideBack(battler, 50, TRUE);
+    BtlController_HandleTrainerSlideBack(battler, 50, TRUE, FALSE);
 }
 
 static void PlayerHandlePaletteFade(enum BattlerId battler)

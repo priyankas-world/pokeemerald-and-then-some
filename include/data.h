@@ -7,6 +7,7 @@
 #include "constants/pokeball.h"
 #include "difficulty.h"
 #include "debug.h"
+#include "trainer.h"
 
 #define MAX_TRAINER_ITEMS 4
 
@@ -216,6 +217,8 @@ extern const union AnimCmd sAnim_GeneralFrame3[];
 extern const union AnimCmd *const gAnims_MonPic[];
 extern const union AnimCmd *const gAnims_Trainer[];
 extern const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT];
+extern const struct TrainerPicInfo gPlayerCharacterPicInfo[END_PLAYER_CHARACTERS];
+extern const struct TrainerPicInfo gPlayerCharacterClothesPicInfo[END_PLAYER_CHARACTERS];
 
 extern const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT];
 extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
@@ -223,6 +226,38 @@ extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
 extern const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT];
 
 extern const struct EggData gEggDatas[EGG_ID_COUNT];
+
+extern const u32 gTrainerFrontPic_None[];
+extern const u16 gTrainerPalette_None[];
+extern const u8 gTrainerBackPic_None[];
+
+extern const u32 gTrainerFrontPic_Brendan[];
+extern const u32 gTrainerFrontPic_BrendanClothes[];
+extern const u8 gTrainerBackPic_Brendan[];
+extern const u8 gTrainerBackPic_BrendanClothes[];
+
+extern const u32 gTrainerFrontPic_May[];
+extern const u32 gTrainerFrontPic_MayClothes[];
+extern const u8 gTrainerBackPic_May[];
+extern const u8 gTrainerBackPic_MayClothes[];
+
+extern const u32 gTrainerFrontPic_Red[];
+extern const u32 gTrainerFrontPic_RedClothes[];
+extern const u8 gTrainerBackPic_Red[];
+extern const u8 gTrainerBackPic_RedClothes[];
+
+extern const u32 gTrainerFrontPic_Leaf[];
+extern const u32 gTrainerFrontPic_LeafClothes[];
+extern const u8 gTrainerBackPic_Leaf[];
+extern const u8 gTrainerBackPic_LeafClothes[];
+
+extern const u16 *const sBrendanTrainerPicSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT];
+extern const u16 *const sMayTrainerPicSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT];
+extern const u16 *const sPlayerFrlgFrontPicSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT];
+extern const u16 *const sPlayerFrlgBackPicSkinHairPalettes[SKIN_TONE_COUNT][HAIR_COLOR_COUNT];
+extern const u16 *const sPlayerFrlgFrontPicOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT];
+extern const u16 *const sPlayerFrlgBackPicOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT];
+extern const u16 *const sPlayerTrainerPicOutfitPalettes[GENDER_COUNT][OUTFIT_COUNT];
 
 // Follower text messages
 extern const struct FollowerMsgInfo gFollowerHappyMessages[];
@@ -384,44 +419,269 @@ static inline enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainer
     return trainerPicId;
 }
 
+// sanitize player character / clothes pic functions
+static inline u16 SanitizePlayerCharacterPic(enum TrainerPicID trainerPicId)
+{
+    assertf(trainerPicId < TRAINER_PIC_WALLY, "invalid player character pic ID: %d", trainerPicId)
+    {
+        return TRAINER_NONE;
+    }
+
+    return trainerPicId;
+}
+
+static inline enum TrainerPicID SanitizePlayerCharacterFrontPic(enum TrainerPicID trainerPicId)
+{
+    trainerPicId = SanitizePlayerCharacterPic(trainerPicId);
+    assertf(gPlayerCharacterPicInfo[trainerPicId].frontPic != NULL, "[PLAYER_CHARACTER] trainerPicId %d does not have a front pic defined", trainerPicId)
+    {
+        return TRAINER_PIC_NONE;
+    }
+    return trainerPicId;
+}
+
+static inline enum TrainerPicID SanitizePlayerCharacterBackPic(enum TrainerPicID trainerPicId)
+{
+    trainerPicId = SanitizePlayerCharacterPic(trainerPicId);
+    assertf(gPlayerCharacterPicInfo[trainerPicId].backPic != NULL, "[PLAYER_CHARACTER] trainerPicId %d does not have a back pic defined", trainerPicId)
+    {
+        return TRAINER_PIC_NONE;
+    }
+    return trainerPicId;
+}
+
+static inline enum TrainerPicID SanitizePlayerCharacterClothesFrontPic(enum TrainerPicID trainerPicId)
+{
+    trainerPicId = SanitizePlayerCharacterPic(trainerPicId);
+    assertf(gPlayerCharacterClothesPicInfo[trainerPicId].frontPic != NULL, "[PLAYER_CHARACTER_CLOTHES] trainerPicId %d does not have a front pic defined", trainerPicId)
+    {
+        return TRAINER_PIC_NONE;
+    }
+    return trainerPicId;
+}
+
+static inline enum TrainerPicID SanitizePlayerCharacterClothesBackPic(enum TrainerPicID trainerPicId)
+{
+    trainerPicId = SanitizePlayerCharacterPic(trainerPicId);
+    assertf(gPlayerCharacterClothesPicInfo[trainerPicId].backPic != NULL, "[PLAYER_CHARACTER_CLOTHES] trainerPicId %d does not have a back pic defined", trainerPicId)
+    {
+        return TRAINER_PIC_NONE;
+    }
+    return trainerPicId;
+}
+
+// get player character palettes by given appearance choices
+static const u16 *GetPlayerCharacterFrontPicPalette(enum TrainerPicID trainerPic, u8 skinTone, u8 hairColor)
+{
+    switch (trainerPic)
+    {
+        case TRAINER_PIC_BRENDAN:
+        case TRAINER_PIC_RS_BRENDAN:
+            return sBrendanTrainerPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_MAY:
+        case TRAINER_PIC_RS_MAY:
+            return sMayTrainerPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_RED:
+            return sPlayerFrlgFrontPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_LEAF:
+            return sPlayerFrlgFrontPicSkinHairPalettes[skinTone][hairColor];
+        default:
+            return gTrainerPalette_None;
+    }
+}
+
+static inline const u16 *GetPlayerCharacterClothesFrontPicPalette(enum TrainerPicID trainerPic, u8 outfit)
+{
+    switch (trainerPic)
+    {
+        case TRAINER_PIC_BRENDAN:
+            return sPlayerTrainerPicOutfitPalettes[MALE][outfit];
+        case TRAINER_PIC_MAY:
+            return sPlayerTrainerPicOutfitPalettes[FEMALE][outfit];
+        case TRAINER_PIC_RED:
+            return sPlayerFrlgFrontPicOutfitPalettes[MALE][outfit];
+        case TRAINER_PIC_LEAF:
+            return sPlayerFrlgFrontPicOutfitPalettes[FEMALE][outfit];
+        default:
+            return gTrainerPalette_None;
+    }
+}
+
+static const u16 *GetPlayerCharacterBackPicPalette(enum TrainerPicID trainerPic, u8 skinTone, u8 hairColor)
+{
+    switch (trainerPic)
+    {
+        case TRAINER_PIC_BRENDAN:
+            return sBrendanTrainerPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_MAY:
+            return sMayTrainerPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_RED:
+            return sPlayerFrlgBackPicSkinHairPalettes[skinTone][hairColor];
+        case TRAINER_PIC_LEAF:
+            return sPlayerFrlgBackPicSkinHairPalettes[skinTone][hairColor];
+        default:
+            return gTrainerPalette_None;
+    }
+}
+
+static inline const u16 *GetPlayerCharacterClothesBackPicPalette(enum TrainerPicID trainerPic, u8 outfit)
+{
+    switch (trainerPic)
+    {
+        case TRAINER_PIC_BRENDAN:
+            return sPlayerTrainerPicOutfitPalettes[MALE][outfit];
+        case TRAINER_PIC_MAY:
+            return sPlayerTrainerPicOutfitPalettes[FEMALE][outfit];
+        case TRAINER_PIC_RED:
+            return sPlayerFrlgBackPicOutfitPalettes[MALE][outfit];
+        case TRAINER_PIC_LEAF:
+            return sPlayerFrlgBackPicOutfitPalettes[FEMALE][outfit];
+        default:
+            return gTrainerPalette_None;
+    }
+}
+
+// existing trainer pic functions, modified
 static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return gPlayerCharacterPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
 }
 
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+    {
+        enum TrainerPicID sanitizedPic = SanitizePlayerCharacterFrontPic(trainerPic);
+        return GetPlayerCharacterFrontPicPalette(sanitizedPic, gSaveBlock2Ptr->skinTone, gSaveBlock2Ptr->hairColor);
+    }
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData;
 }
 
 static inline const struct Coords16 GetTrainerFrontPicMugshotCoords(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return gPlayerCharacterPicInfo[SanitizePlayerCharacterFrontPic(trainerPic)].frontPic->mugshotCoords;
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotCoords;
 }
 
 static inline s16 GetTrainerFrontPicMugshotRotation(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return gPlayerCharacterPicInfo[SanitizePlayerCharacterFrontPic(trainerPic)].frontPic->mugshotRotation;
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotRotation;
 }
 
 static inline const struct MonCoords *GetTrainerBackPicCoords(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return &gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->coordinates;
     return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->coordinates;
 }
 
 static inline const struct SpriteFrameImage *GetTrainerBackPicImage(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return &gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->image;
     return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->image;
 }
 
 static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+        return gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->animation;
     return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->animation;
 }
 
 static inline const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION))
+    {
+        enum TrainerPicID sanitizedPic = SanitizePlayerCharacterBackPic(trainerPic);
+        return GetPlayerCharacterBackPicPalette(sanitizedPic, gSaveBlock2Ptr->skinTone, gSaveBlock2Ptr->hairColor);
+    }
     return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData;
+}
+
+// new functions for player clothes
+static inline const u32 *GetPlayerFrontPicClothesData(enum TrainerPicID trainerPic)
+{
+    return gPlayerCharacterClothesPicInfo[SanitizePlayerCharacterClothesFrontPic(trainerPic)].frontPic->imageData;
+}
+
+static inline const u16 *GetPlayerFrontPicClothesPalette(enum TrainerPicID trainerPic)
+{
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterClothesFrontPic(trainerPic);
+    return GetPlayerCharacterClothesFrontPicPalette(sanitizedPic, gSaveBlock2Ptr->outfit);
+}
+
+static inline const struct SpriteFrameImage *GetPlayerBackPicClothesImage(enum TrainerPicID trainerPic)
+{
+    return &gPlayerCharacterClothesPicInfo[SanitizePlayerCharacterClothesBackPic(trainerPic)].backPic->image;
+}
+
+static inline const union AnimCmd *const *GetPlayerBackPicClothesAnims(enum TrainerPicID trainerPic)
+{
+    return gPlayerCharacterClothesPicInfo[SanitizePlayerCharacterClothesBackPic(trainerPic)].backPic->animation;
+}
+
+static inline const u16 *GetPlayerBackPicClothesPalette(enum TrainerPicID trainerPic)
+{
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterClothesBackPic(trainerPic);
+    return GetPlayerCharacterClothesBackPicPalette(sanitizedPic, gSaveBlock2Ptr->outfit);
+}
+
+// for link battle front sprites and trainer card image display
+static inline const u16 *GetLinkOrCardPlayerFrontPicClothesPalette(enum TrainerPicID trainerPic, u8 outfit)
+{
+    if (outfit > OUTFIT_COUNT) outfit = 0;
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterClothesFrontPic(trainerPic);
+    return GetPlayerCharacterClothesFrontPicPalette(sanitizedPic, outfit);
+}
+
+static inline const u16 *GetLinkOrCardTrainerFrontPicPalette(enum TrainerPicID trainerPic, u8 skinTone, u8 hairColor)
+{
+    if (skinTone > SKIN_TONE_COUNT) skinTone = 0;
+    if (hairColor > HAIR_COLOR_COUNT) hairColor = 4;
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterFrontPic(trainerPic);
+    return GetPlayerCharacterFrontPicPalette(sanitizedPic, skinTone, hairColor);
+}
+
+// link trainer specific functions
+static inline const u32 *GetLinkTrainerFrontPicData(enum TrainerPicID trainerPic)
+{
+    return gPlayerCharacterPicInfo[SanitizePlayerCharacterFrontPic(trainerPic)].frontPic->imageData;
+}
+
+static inline const struct SpriteFrameImage *GetLinkTrainerBackPicImage(enum TrainerPicID trainerPic)
+{
+    return &gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->image;
+}
+
+static inline const struct MonCoords *GetLinkTrainerBackPicCoords(enum TrainerPicID trainerPic)
+{
+    return &gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->coordinates;
+}
+
+static inline const union AnimCmd *const *GetLinkTrainerBackPicAnims(enum TrainerPicID trainerPic)
+{
+    return gPlayerCharacterPicInfo[SanitizePlayerCharacterBackPic(trainerPic)].backPic->animation;
+}
+
+static inline const u16 *GetLinkTrainerBackPicPalette(enum TrainerPicID trainerPic, u8 skinTone, u8 hairColor)
+{
+    if (skinTone > SKIN_TONE_COUNT) skinTone = 0;
+    if (hairColor > HAIR_COLOR_COUNT) hairColor = 4;
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterBackPic(trainerPic);
+    return GetPlayerCharacterBackPicPalette(sanitizedPic, skinTone, hairColor);
+}
+
+static inline const u16 *GetLinkTrainerBackPicClothesPalette(enum TrainerPicID trainerPic, u8 outfit)
+{
+    if (outfit > OUTFIT_COUNT) outfit = 0;
+    enum TrainerPicID sanitizedPic = SanitizePlayerCharacterBackPic(trainerPic);
+    return GetPlayerCharacterClothesBackPicPalette(sanitizedPic, outfit);
 }
 
 #endif // GUARD_DATA_H

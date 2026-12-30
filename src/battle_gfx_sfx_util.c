@@ -697,6 +697,29 @@ void DecompressTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId ba
     LoadSpritePaletteWithTag(GetTrainerFrontPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, TRUE));
 }
 
+void DecompressLinkTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId battler, u8 skinTone, u8 hairColor, s32 linkBattlerId)
+{
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    DecompressDataWithHeaderWram(GetLinkTrainerFrontPicData(trainerPicId), gMonSpritesGfxPtr->spritesGfx[position]);
+    LoadSpritePaletteWithTag(GetLinkOrCardTrainerFrontPicPalette(trainerPicId, skinTone, hairColor), 
+        GetLinkTrainerPicTag(trainerPicId, TRUE, linkBattlerId));
+}
+
+void DecompressPlayerClothesFrontPic(enum TrainerPicID trainerPicId, enum BattlerId battler)
+{
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    DecompressDataWithHeaderWram(GetPlayerFrontPicClothesData(trainerPicId), gMonSpritesGfxPtr->clothesGfx[position]);
+    LoadSpritePaletteWithTag(GetPlayerFrontPicClothesPalette(trainerPicId), GetPlayerClothesPicTag(trainerPicId, TRUE));
+}
+
+void DecompressLinkTrainerClothesFrontPic(enum TrainerPicID trainerPicId, enum BattlerId battler, u8 outfit, s32 linkBattlerId)
+{
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    DecompressDataWithHeaderWram(GetPlayerFrontPicClothesData(trainerPicId), gMonSpritesGfxPtr->clothesGfx[position]);
+    LoadSpritePaletteWithTag(GetLinkOrCardPlayerFrontPicClothesPalette(trainerPicId, outfit), 
+        GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId));
+}
+
 void FreeTrainerFrontPicPalette(enum TrainerPicID trainerPicId)
 {
     FreeSpritePaletteByTag(GetTrainerPicTag(trainerPicId, TRUE));
@@ -1406,6 +1429,7 @@ void AllocateMonSpritesGfx(void)
     for (u32 i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
         gMonSpritesGfxPtr->spritesGfx[i] = gMonSpritesGfxPtr->firstDecompressed + (i * MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
+        gMonSpritesGfxPtr->templates[i] = gBattlerSpriteTemplates[i];
         gMonSpritesGfxPtr->templates[i] = gBattlerSpriteTemplates[i];
 
         for (u32 j = 0; j < MAX_MON_PIC_FRAMES; j++)

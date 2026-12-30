@@ -97,6 +97,13 @@ static void InitPlayerTrainerId(void)
     SetTrainerId(trainerId, gSaveBlock2Ptr->playerTrainerId);
 }
 
+static void SetDefaultAppearance(void)
+{
+    gSaveBlock2Ptr->skinTone = SKIN_TONE_LIGHT;
+    gSaveBlock2Ptr->hairColor = HAIR_COLOR_DEFAULT;
+    gSaveBlock2Ptr->outfit = OUTFIT_1;
+}
+
 // L=A isnt set here for some reason.
 static void SetDefaultOptions(void)
 {
@@ -148,6 +155,7 @@ void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
     SetDefaultOptions();
+    SetDefaultAppearance();
 }
 
 void ResetMenuAndMonGlobals(void)
@@ -213,6 +221,7 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
+    SetDefaultAppearance();
     WarpToTruck();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);

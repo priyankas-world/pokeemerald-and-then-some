@@ -785,6 +785,12 @@ u32 GetUnownSpeciesId(u32 personality);
 void SetMultiuseSpriteTemplateToPokemon(enum Species speciesTag, enum BattlerPosition battlerPosition);
 void SetMultiuseSpriteTemplateToTrainerBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition);
 void SetMultiuseSpriteTemplateToTrainerFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition);
+void SetMultiuseSpriteTemplateToTrainerClothesFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition);
+void SetMultiuseSpriteTemplateToTrainerClothesBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition);
+void SetMultiuseSpriteTemplateToLinkTrainerBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId);
+void SetMultiuseSpriteTemplateToLinkTrainerFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId);
+void SetMultiuseSpriteTemplateToLinkTrainerClothesBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId);
+void SetMultiuseSpriteTemplateToLinkTrainerClothesFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId);
 
 /* GameFreak called Get(Box)MonData with either 2 or 3 arguments, for
  * type safety we have a Get(Box)MonData macro which dispatches to
@@ -910,6 +916,7 @@ void BattleAnimateBackSprite(struct Sprite *sprite, enum Species species);
 u8 GetOpposingLinkMultiBattlerId(bool8 rightSide, u8 multiplayerId);
 enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass);
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender);
+enum TrainerPicID GetFrontTrainerPicIdByGenderAndVersion(enum Gender playerGender, enum GameVersion version);
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality);
 void HandleSetPokedexFlagFromMon(struct Pokemon *mon, u32 caseId);
 bool8 HasTwoFramesAnimation(enum Species species);

@@ -309,7 +309,8 @@ struct ObjectEvent
     /*0x21*/ u8 directionSequenceIndex;
     /*0x22*/ u8 playerCopyableMovement; // COPY_MOVE_*
     /*0x23*/ u8 spriteId;
-    /*size = 0x24*/
+    /*0x24*/ u8 clothesSpriteId;
+    /*size = 0x25*/
 };
 
 struct ObjectEventGraphicsInfo
@@ -427,7 +428,8 @@ struct PlayerAvatar
     // these two are timer history arrays which [0] is the active timer for acro bike. every element is backed up to the next element upon update.
     /*0x14*/ u8 dirTimerHistory[8];
     /*0x1C*/ u8 abStartSelectTimerHistory[8];
-    u16 lastSpinTile;
+    /*0x24*/ u16 lastSpinTile;
+    /*0x26*/ u8 clothesSpriteId;
 };
 
 struct Camera

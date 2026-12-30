@@ -288,7 +288,7 @@ static u16 LoadPicSpriteInWindow(u16 species, bool8 isShiny, u32 personality, bo
     return 0;
 }
 
-static u16 CreateTrainerCardSprite(u16 species, bool8 isShiny, u32 personality, bool8 isFrontPic, u16 destX, u16 destY, u8 paletteSlot, u8 windowId, bool8 isTrainer)
+static u16 CreateTrainerCardSprite(u16 species, bool8 isShiny, u32 personality, bool8 isFrontPic, u16 destX, u16 destY, u8 paletteSlot, u8 windowId, bool8 isTrainer, u8 skinTone, u8 hairColor)
 {
     u8 *framePics;
 
@@ -296,11 +296,43 @@ static u16 CreateTrainerCardSprite(u16 species, bool8 isShiny, u32 personality, 
     if (framePics && !DecompressPic(species, personality, isFrontPic, framePics, isTrainer))
     {
         BlitBitmapRectToWindow(windowId, framePics, 0, 0, TRAINER_PIC_WIDTH, TRAINER_PIC_HEIGHT, destX, destY, TRAINER_PIC_WIDTH, TRAINER_PIC_HEIGHT);
-        LoadPicPaletteBySlot(species, isShiny, personality, paletteSlot, isTrainer);
+        if (isTrainer && species < END_PLAYER_CHARACTERS) LoadPalette(GetLinkOrCardTrainerFrontPicPalette(species, skinTone, hairColor), PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+        else LoadPicPaletteBySlot(species, isShiny, personality, paletteSlot, isTrainer);
         Free(framePics);
         return 0;
     }
     return 0xFFFF;
+}
+
+u8 CreateTrainerClothesSprite(enum TrainerPicID trainerPicId, s16 x, s16 y, u8 subpriority, u8 outfit)
+{
+    struct CompressedSpriteSheet spriteSheet;
+    struct SpriteTemplate spriteTemplate;
+    u8 *buffer;
+    u16 tag = GetPlayerClothesPicTag(trainerPicId, TRUE);
+
+    spriteSheet.data = GetPlayerFrontPicClothesData(trainerPicId);
+    spriteSheet.size = TRAINER_PIC_SIZE;
+    spriteSheet.tag = tag;
+
+    buffer = Alloc(spriteSheet.size);
+    if (!buffer)
+        return SPRITE_NONE;
+
+    LoadSpritePaletteWithTag(GetLinkOrCardPlayerFrontPicClothesPalette(trainerPicId, outfit), tag);
+    LoadCompressedSpriteSheetOverrideBuffer(&spriteSheet, buffer);
+    Free(buffer);
+
+    spriteTemplate.tileTag = tag;
+    spriteTemplate.paletteTag = tag;
+    spriteTemplate.oam = &sOamData_Normal;
+    spriteTemplate.anims = gDummySpriteAnimTable;
+    spriteTemplate.images = NULL;
+    spriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+    spriteTemplate.callback = SpriteCallbackDummy;
+
+    u8 spriteId = CreateSprite(&spriteTemplate, x, y, subpriority);
+    return spriteId;
 }
 
 u16 CreateMonPicSprite(enum Species species, bool8 isShiny, u32 personality, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag)
@@ -326,7 +358,7 @@ static u16 UNUSED LoadMonPicInWindow(enum Species species, bool8 isShiny, u32 pe
 // Unused, FRLG only
 u16 CreateTrainerCardMonIconSprite(enum Species species, bool8 isShiny, u32 personality, bool8 isFrontPic, u16 destX, u16 destY, u8 paletteSlot, u8 windowId)
 {
-    return CreateTrainerCardSprite(species, isShiny, personality, isFrontPic, destX, destY, paletteSlot, windowId, FALSE);
+    return CreateTrainerCardSprite(species, isShiny, personality, isFrontPic, destX, destY, paletteSlot, windowId, FALSE, gSaveBlock2Ptr->skinTone, gSaveBlock2Ptr->hairColor);
 }
 
 u16 CreateTrainerPicSprite(u16 species, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag)
@@ -344,9 +376,9 @@ static u16 UNUSED LoadTrainerPicInWindow(u16 species, bool8 isFrontPic, u8 palet
     return LoadPicSpriteInWindow(species, FALSE, 0, isFrontPic, paletteSlot, windowId, TRUE);
 }
 
-u16 CreateTrainerCardTrainerPicSprite(u16 species, bool8 isFrontPic, u16 destX, u16 destY, u8 paletteSlot, u8 windowId)
+u16 CreateTrainerCardTrainerPicSprite(u16 species, bool8 isFrontPic, u16 destX, u16 destY, u8 paletteSlot, u8 windowId, u8 skinTone, u8 hairColor)
 {
-    return CreateTrainerCardSprite(species, FALSE, 0, isFrontPic, destX, destY, paletteSlot, windowId, TRUE);
+    return CreateTrainerCardSprite(species, FALSE, 0, isFrontPic, destX, destY, paletteSlot, windowId, TRUE, skinTone, hairColor);
 }
 
 u16 PlayerGenderToFrontTrainerPicId_Debug(enum Gender gender, bool8 getClass)

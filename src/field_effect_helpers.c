@@ -28,8 +28,13 @@ STATIC_ASSERT(NUM_SPECIES <= PAL_TAG_REFLECTION_OFFSET, TooManySpeciesForReflect
 
 static void UpdateObjectReflectionSprite(struct Sprite *);
 static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *sprite);
-static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *, struct Sprite *sprite);
+static void LoadObjectHighBridgeReflectionPalette(struct Sprite *sprite);
 static void LoadObjectRegularReflectionPalette(struct ObjectEvent *, struct Sprite *);
+static void LoadPlayerClothesReflectionPalette(struct Sprite *);
+static void LoadRegularPlayerClothesReflectionPalette(struct Sprite *);
+static void UpdateClothesReflectionSprite(struct Sprite *);
+static void SetReflectionSpriteProperties(struct Sprite *reflectionSprite, struct Sprite *mainSprite, struct ObjectEvent *objectEvent);
+static void CreateClothesReflectionSprite(bool8 stillReflection);
 
 static void UpdateGrassFieldEffectSubpriority(struct Sprite *, u8, u8);
 static void FadeFootprintsTireTracks_Step0(struct Sprite *);
@@ -86,9 +91,32 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
     reflectionSprite->sReflectionObjEventLocalId = objectEvent->localId;
     reflectionSprite->sIsStillReflection = stillReflection;
     LoadObjectReflectionPalette(objectEvent, reflectionSprite);
+    if (objectEvent->isPlayer)
+        CreateClothesReflectionSprite(stillReflection);
 
     if (!stillReflection)
         reflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+}
+
+static void CreateClothesReflectionSprite(bool8 stillReflection)
+{
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    u8 clothesReflectionSpriteId = CreateCopySpriteAt(clothesSprite, clothesSprite->x, clothesSprite->y, 152);
+    struct Sprite *clothesReflectionSprite = &gSprites[clothesReflectionSpriteId];
+    clothesReflectionSprite->callback = UpdateClothesReflectionSprite;
+    clothesReflectionSprite->oam.priority = 3;
+    clothesReflectionSprite->usingSheet = TRUE;
+    clothesReflectionSprite->anims = gDummySpriteAnimTable;
+    StartSpriteAnim(clothesReflectionSprite, 0);
+    clothesReflectionSprite->affineAnims = gDummySpriteAffineAnimTable;
+    clothesReflectionSprite->affineAnimBeginning = TRUE;
+    clothesReflectionSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    clothesReflectionSprite->subspriteTableNum = 0;
+    clothesReflectionSprite->sIsStillReflection = stillReflection;
+    if (!stillReflection)
+        clothesReflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        
+    LoadPlayerClothesReflectionPalette(clothesReflectionSprite);
 }
 
 static s16 GetReflectionVerticalOffset(struct ObjectEvent *objectEvent)
@@ -109,11 +137,33 @@ static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct 
         || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior)))
     {
         reflectionSprite->sReflectionVerticalOffset = bridgeReflectionVerticalOffsets[bridgeType - 1];
-        LoadObjectHighBridgeReflectionPalette(objectEvent, reflectionSprite);
+        LoadObjectHighBridgeReflectionPalette(reflectionSprite);
     }
     else
     {
         LoadObjectRegularReflectionPalette(objectEvent, reflectionSprite);
+    }
+}
+
+static void LoadPlayerClothesReflectionPalette(struct Sprite *reflectionSprite)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.spriteId];
+    u8 bridgeType;
+    u16 bridgeReflectionVerticalOffsets[] = {
+        [BRIDGE_TYPE_POND_LOW - 1] = 12,
+        [BRIDGE_TYPE_POND_MED - 1] = 28,
+        [BRIDGE_TYPE_POND_HIGH - 1] = 44
+    };
+    reflectionSprite->sReflectionVerticalOffset = 0;
+    if ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior))
+        || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior)))
+    {
+        reflectionSprite->sReflectionVerticalOffset = bridgeReflectionVerticalOffsets[bridgeType - 1];
+        LoadObjectHighBridgeReflectionPalette(reflectionSprite);
+    }
+    else
+    {
+        LoadRegularPlayerClothesReflectionPalette(reflectionSprite);
     }
 }
 
@@ -185,9 +235,36 @@ static void LoadObjectRegularReflectionPalette(struct ObjectEvent *objectEvent, 
     sprite->oam.objMode = ST_OAM_OBJ_BLEND;
 }
 
+static void LoadRegularPlayerClothesReflectionPalette(struct Sprite *clothesReflectionSprite)
+{
+    const struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    u16 tag = GetSpritePaletteTagByPaletteNum(clothesSprite->oam.paletteNum);
+    u16 paletteTag = REFLECTION_PAL_TAG(tag, clothesSprite->oam.paletteNum);
+    u8 paletteNum = IndexOfSpritePaletteTag(paletteTag);
+    if (paletteNum == 0xFF)
+    {
+        // Load filtered palette
+        u16 filteredData[16];
+        struct SpritePalette filteredPal = {.tag = paletteTag, .data = filteredData};
+        // Free palette if unused
+        clothesReflectionSprite->inUse = FALSE;
+        FieldEffectFreePaletteIfUnused(clothesReflectionSprite->oam.paletteNum);
+        clothesReflectionSprite->inUse = TRUE;
+        if (clothesReflectionSprite->sIsStillReflection == FALSE)
+            ApplyPondFilter(clothesSprite->oam.paletteNum, filteredData);
+        else
+            ApplyIceFilter(clothesSprite->oam.paletteNum, filteredData);
+        paletteNum = LoadSpritePalette(&filteredPal);
+        UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+    }
+
+    clothesReflectionSprite->oam.paletteNum = paletteNum;
+    clothesReflectionSprite->oam.objMode = ST_OAM_OBJ_BLEND;
+}
+
 // When walking on a bridge high above water (Route 120), the reflection is a solid dark blue color.
 // This is so the sprite blends in with the dark water metatile underneath the bridge.
-static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+static void LoadObjectHighBridgeReflectionPalette(struct Sprite *sprite)
 {
     u16 blueData[16];
     struct SpritePalette bluePalette = {.tag = HIGH_BRIDGE_PAL_TAG, .data = blueData};
@@ -233,6 +310,11 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
         }
         reflectionSprite->oam.paletteNum = paletteNum;
     }
+    SetReflectionSpriteProperties(reflectionSprite, mainSprite, objectEvent);
+}
+
+static void SetReflectionSpriteProperties(struct Sprite *reflectionSprite, struct Sprite *mainSprite, struct ObjectEvent *objectEvent)
+{
     reflectionSprite->oam.shape = mainSprite->oam.shape;
     reflectionSprite->oam.size = mainSprite->oam.size;
     reflectionSprite->oam.matrixNum = mainSprite->oam.matrixNum | ST_OAM_VFLIP;
@@ -266,6 +348,20 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
     }
 }
 
+// pretty much a copy of UpdateObjectReflectionSprite, but for clothes
+// Any necessary object event data comes from player object event
+static void UpdateClothesReflectionSprite(struct Sprite *reflectionSprite)
+{
+    struct Sprite *clothesSprite = &gSprites[gPlayerAvatar.clothesSpriteId];
+    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    // Only filter palette if not using the high bridge blue palette
+    if (IndexOfSpritePaletteTag(HIGH_BRIDGE_PAL_TAG) != reflectionSprite->oam.paletteNum)
+        LoadPlayerClothesReflectionPalette(reflectionSprite);
+    
+    SetReflectionSpriteProperties(reflectionSprite, clothesSprite, playerObjEvent);
+}
+
 #undef sReflectionObjEventId
 #undef sReflectionObjEventLocalId
 #undef sReflectionVerticalOffset
@@ -283,7 +379,7 @@ u8 CreateWarpArrowSprite(void)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        sprite->oam.paletteNum = LoadPlayerHairSkinPalette(gSaveBlock2Ptr->playerGender);
         sprite->oam.priority = 1;
         sprite->coordOffsetEnabled = TRUE;
         sprite->invisible = TRUE;
@@ -1208,7 +1304,7 @@ u32 FldEff_SurfBlob(void)
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        sprite->oam.paletteNum = LoadPlayerHairSkinPalette(gSaveBlock2Ptr->playerGender);
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

@@ -14,7 +14,10 @@
 .include "sound/voicegroups/keysplits/tuba.inc"
 .include "sound/voicegroups/keysplits/french_horn.inc"
 .include "sound/voicegroups/keysplits/clavinet.inc"
+<<<<<<< HEAD
 .include "sound/voicegroups/keysplits/violin.inc"
+=======
+>>>>>>> feature/character_customization
 
 .include "sound/voicegroups/route110.inc"
 .include "sound/voicegroups/route101.inc"
@@ -204,6 +207,10 @@
 .include "sound/voicegroups/rg_sevii_67.inc"
 .include "sound/voicegroups/drumsets/rg_credits.inc"
 
+<<<<<<< HEAD
 @ custom
 .include "sound/voicegroups/all_instruments.inc"
 .include "sound/voicegroups/drumsets/universal.inc"
+=======
+.include "sound/voicegroups/all_instruments.inc"
+>>>>>>> feature/character_customization

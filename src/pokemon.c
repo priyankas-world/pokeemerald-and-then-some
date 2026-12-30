@@ -1908,6 +1908,96 @@ void SetMultiuseSpriteTemplateToTrainerFront(enum TrainerPicID trainerPicId, enu
     gMultiuseSpriteTemplate.anims = gAnims_Trainer;
 }
 
+void SetMultiuseSpriteTemplateToTrainerClothesFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition)
+{
+    if (gMonSpritesGfxPtr != NULL)
+        gMultiuseSpriteTemplate = gMonSpritesGfxPtr->clothesTemplates[battlerPosition];
+    else
+        gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+
+    gMultiuseSpriteTemplate.paletteTag = GetPlayerClothesPicTag(trainerPicId, TRUE);
+    gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+}
+
+void SetMultiuseSpriteTemplateToTrainerClothesBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition)
+{
+    gMultiuseSpriteTemplate.paletteTag = GetPlayerClothesPicTag(trainerPicId, FALSE);
+    if (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_PLAYER_RIGHT)
+    {
+        gMultiuseSpriteTemplate = sTrainerBackSpriteTemplate;
+        gMultiuseSpriteTemplate.images = GetPlayerBackPicClothesImage(trainerPicId);
+        gMultiuseSpriteTemplate.anims = GetPlayerBackPicClothesAnims(trainerPicId);
+    }
+    else
+    {
+        if (gMonSpritesGfxPtr != NULL)
+            gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[battlerPosition];
+        else
+            gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+        gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+    }
+}
+
+void SetMultiuseSpriteTemplateToLinkTrainerBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId)
+{
+    gMultiuseSpriteTemplate.paletteTag = GetLinkTrainerPicTag(trainerPicId, FALSE, linkBattlerId);
+    if (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_PLAYER_RIGHT)
+    {
+        gMultiuseSpriteTemplate = sTrainerBackSpriteTemplate;
+        gMultiuseSpriteTemplate.images = GetLinkTrainerBackPicImage(trainerPicId);
+        gMultiuseSpriteTemplate.anims = GetLinkTrainerBackPicAnims(trainerPicId);
+    }
+    else
+    {
+        if (gMonSpritesGfxPtr != NULL)
+            gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[battlerPosition];
+        else
+            gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+        gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+    }
+}
+
+void SetMultiuseSpriteTemplateToLinkTrainerFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId)
+{
+    if (gMonSpritesGfxPtr != NULL)
+        gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[battlerPosition];
+    else
+        gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+
+    gMultiuseSpriteTemplate.paletteTag = GetLinkTrainerPicTag(trainerPicId, TRUE, linkBattlerId);
+    gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+}
+
+void SetMultiuseSpriteTemplateToLinkTrainerClothesBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId)
+{
+    gMultiuseSpriteTemplate.paletteTag = GetLinkTrainerClothesPicTag(trainerPicId, FALSE, linkBattlerId);
+    if (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_PLAYER_RIGHT)
+    {
+        gMultiuseSpriteTemplate = sTrainerBackSpriteTemplate;
+        gMultiuseSpriteTemplate.images = GetPlayerBackPicClothesImage(trainerPicId);
+        gMultiuseSpriteTemplate.anims = GetPlayerBackPicClothesAnims(trainerPicId);
+    }
+    else
+    {
+        if (gMonSpritesGfxPtr != NULL)
+            gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[battlerPosition];
+        else
+            gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+        gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+    }
+}
+
+void SetMultiuseSpriteTemplateToLinkTrainerClothesFront(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition, s32 linkBattlerId)
+{
+    if (gMonSpritesGfxPtr != NULL)
+        gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[battlerPosition];
+    else
+        gMultiuseSpriteTemplate = gBattlerSpriteTemplates[battlerPosition];
+
+    gMultiuseSpriteTemplate.paletteTag = GetLinkTrainerClothesPicTag(trainerPicId, TRUE, linkBattlerId);
+    gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+}
+
 static void EncryptBoxMon(struct BoxPokemon *boxMon)
 {
     for (u32 i = 0; i < ARRAY_COUNT(boxMon->secure.raw); i++)
@@ -5256,7 +5346,10 @@ void PlayMapChosenOrBattleBGM(u16 songId)
     if (songId)
         PlayNewMapMusic(songId);
     else
-        PlayNewMapMusic(GetBattleBGM());
+    {
+        u16 bgm = GetBattleBGM();
+        PlayNewMapMusic(bgm);
+    }
 }
 
 // Identical to PlayMapChosenOrBattleBGM, but uses a task instead
@@ -5734,6 +5827,19 @@ enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
         return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
     else
         return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_RED : FACILITY_CLASS_BRENDAN);
+}
+
+enum TrainerPicID GetFrontTrainerPicIdByGenderAndVersion(enum Gender playerGender, enum GameVersion version)
+{
+    switch (version)
+    {
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return FacilityClassToPicIndex((playerGender == MALE) ? FACILITY_CLASS_RED : FACILITY_CLASS_LEAF);
+    case VERSION_EMERALD:
+    default:
+        return FacilityClassToPicIndex((playerGender == MALE)  ? FACILITY_CLASS_BRENDAN : FACILITY_CLASS_MAY);
+    }
 }
 
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality)

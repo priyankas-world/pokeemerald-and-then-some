@@ -101,6 +101,7 @@ static void Task_DoFieldMove_WaitForMon(u8 taskId)
         if (gFieldEffectArguments[1] == DIR_EAST)
             gFieldEffectArguments[2] = 3;
         ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByCurrentState());
+        UpdateClothesSpriteGraphics(&gSprites[gPlayerAvatar.clothesSpriteId], GetPlayerAvatarClothesGraphicsIdByCurrentState());
         StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], gFieldEffectArguments[2]);
         FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
         gTasks[taskId].func = Task_DoFieldMove_RunFunc;

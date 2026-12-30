@@ -216,14 +216,17 @@ static void DestroyLevitateMovementTask(u8);
 const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species, bool32 shiny, bool32 female);
 static bool8 NpcTakeStep(struct Sprite *);
 static void CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(u16 graphicsId, u16 movementType, struct SpriteTemplate *spriteTemplate, const struct SubspriteTable **subspriteTables);
+static const u16 *GetCurrentPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender);
+static bool8 PalTagIsPlayer(u16 paletteTag);
+static bool8 PalTagIsPlayerClothes(u16 paletteTag);
 
 static enum Species GetUnownSpecies(struct Pokemon *mon);
 
 static void StartSlowRunningAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction);
 
 const u8 gReflectionEffectPaletteMap[16] = {
-        [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_REFLECTION,
-        [PALSLOT_PLAYER_REFLECTION]      = PALSLOT_PLAYER_REFLECTION,
+        [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_CLOTHES,
+        [PALSLOT_PLAYER_CLOTHES]         = PALSLOT_PLAYER_CLOTHES,
         [PALSLOT_NPC_1]                  = PALSLOT_NPC_1_REFLECTION,
         [PALSLOT_NPC_2]                  = PALSLOT_NPC_2_REFLECTION,
         [PALSLOT_NPC_3]                  = PALSLOT_NPC_3_REFLECTION,
@@ -504,8 +507,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
-    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
-    {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
+    {gObjectEventPal_Brendan_Rival,         OBJ_EVENT_PAL_TAG_BRENDAN},
+    {gObjectEventPal_Brendan_Clothes_Default,OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
     {gObjectEventPal_QuintyPlump,           OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
@@ -513,8 +516,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
     {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
     {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
-    {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
-    {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
+    {gObjectEventPal_May_Rival,             OBJ_EVENT_PAL_TAG_MAY},
+    {gObjectEventPal_May_Clothes_Default,   OBJ_EVENT_PAL_TAG_MAY_CLOTHES},
     {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
     {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
     {gObjectEventPal_SSTidal,               OBJ_EVENT_PAL_TAG_SSTIDAL},
@@ -532,10 +535,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
 #if IS_FRLG
-    {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
-    {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
-    {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_GREEN},
-    {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION},
+    {gObjectEventPal_Player_Frlg_1a,        OBJ_EVENT_PAL_TAG_PLAYER_RED},
+    {gObjectEventPal_Red_Clothes_Default,   OBJ_EVENT_PAL_TAG_PLAYER_RED_CLOTHES},
+    {gObjectEventPal_Player_Frlg_1a,        OBJ_EVENT_PAL_TAG_PLAYER_GREEN},
+    {gObjectEventPal_Leaf_Clothes_Default,  OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLOTHES},
     {gObjectEventPal_NpcBlue,               OBJ_EVENT_PAL_TAG_NPC_BLUE},
     {gObjectEventPal_NpcPink,               OBJ_EVENT_PAL_TAG_NPC_PINK},
     {gObjectEventPal_NpcGreen,              OBJ_EVENT_PAL_TAG_NPC_GREEN},
@@ -592,17 +595,17 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 };
 
 static const u16 sReflectionPaletteTags_Brendan[] = {
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN,
+    OBJ_EVENT_PAL_TAG_BRENDAN,
+    OBJ_EVENT_PAL_TAG_BRENDAN,
+    OBJ_EVENT_PAL_TAG_BRENDAN,
 };
 
 static const u16 sReflectionPaletteTags_May[] = {
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY,
+    OBJ_EVENT_PAL_TAG_MAY,
+    OBJ_EVENT_PAL_TAG_MAY,
+    OBJ_EVENT_PAL_TAG_MAY,
 };
 
 static const u16 sReflectionPaletteTags_PlayerUnderwater[] = {
@@ -715,7 +718,7 @@ static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
 
 static const u16 sObjectPaletteTags0[] = {
     [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_PLAYER_CLOTHES]    = OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES,
     [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
     [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
     [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
@@ -728,7 +731,7 @@ static const u16 sObjectPaletteTags0[] = {
 
 static const u16 sObjectPaletteTags1[] = {
     [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_PLAYER_CLOTHES]    = OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES,
     [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
     [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
     [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
@@ -741,7 +744,7 @@ static const u16 sObjectPaletteTags1[] = {
 
 static const u16 sObjectPaletteTags2[] = {
     [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_PLAYER_CLOTHES]    = OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES,
     [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
     [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
     [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
@@ -754,7 +757,7 @@ static const u16 sObjectPaletteTags2[] = {
 
 static const u16 sObjectPaletteTags3[] = {
     [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_PLAYER_CLOTHES] = OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES,
     [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
     [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
     [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
@@ -1889,6 +1892,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     if (!objectEvent->inanimate)
         StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
+    objectEvent->clothesSpriteId = MAX_SPRITES;
     SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
     UpdateObjectEventVisibility(objectEvent, sprite);
     return objectEventId;
@@ -2030,7 +2034,12 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
         LoadObjectEventPalette(spriteTemplate->paletteTag);
     }
 
-    spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
+    spriteId = CreateSpriteUnchecked(spriteTemplate, x, y, subpriority);
+    if (spriteId == MAX_SPRITES)
+    {
+        DestroySprite(&gSprites[MAX_SPRITES - 1]);
+        CreateSpriteAtEnd(spriteTemplate, x, y, subpriority);
+    }
 
     Free(spriteTemplate);
 
@@ -3075,7 +3084,8 @@ static void SetPlayerAvatarObjectEventIdAndObjectId(u8 objectEventId, u8 spriteI
 {
     gPlayerAvatar.objectEventId = objectEventId;
     gPlayerAvatar.spriteId = spriteId;
-    gPlayerAvatar.gender = GetPlayerAvatarGenderByGraphicsId(gObjectEvents[objectEventId].graphicsId);
+    SetPlayerAvatarHairSkinPalette();
+    ReloadPlayerClothesSprite();
     SetPlayerAvatarExtraStateTransition(gObjectEvents[objectEventId].graphicsId, PLAYER_AVATAR_FLAG_CONTROLLABLE);
 }
 
@@ -3108,12 +3118,38 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
     return UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
 }
 
+void TurnClothesSprite(struct Sprite *sprite, enum Direction direction)
+{
+    StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
+    SeekSpriteAnim(sprite, 0);
+}
+
+void UpdateClothesSpriteGraphics(struct Sprite *sprite, u16 graphicsId)
+{
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+
+    if (OW_GFX_COMPRESS)
+        LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite);
+    else if (OW_LARGE_OW_SUPPORT && !OW_GFX_COMPRESS && graphicsInfo->images->size != sprite->images->size)
+        ReallocSpriteTiles(sprite, graphicsInfo->images->size);
+
+    sprite->oam.shape = graphicsInfo->oam->shape;
+    sprite->oam.size = graphicsInfo->oam->size;
+    sprite->images = graphicsInfo->images;
+    sprite->anims = graphicsInfo->anims;
+    sprite->subspriteTables = graphicsInfo->subspriteTables;
+    sprite->inUse = TRUE;
+    sprite->invisible = FALSE;
+    
+    sprite->data[0] = graphicsId;
+}
+
 // Set graphics *by info*
 static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct ObjectEventGraphicsInfo *graphicsInfo)
 {
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
-    if (i != 0xFF)
+    if (i != 0xFF && graphicsInfo->paletteSlot != PALSLOT_PLAYER && graphicsInfo->paletteSlot != PALSLOT_PLAYER_CLOTHES)
         UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
 
     // If frame size changes, we need to reallocate tiles.
@@ -3161,6 +3197,11 @@ void ObjectEventTurn(struct ObjectEvent *objectEvent, enum Direction direction)
     {
         StartSpriteAnim(&gSprites[objectEvent->spriteId], GetFaceDirectionAnimNum(objectEvent->facingDirection));
         SeekSpriteAnim(&gSprites[objectEvent->spriteId], 0);
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+        {
+            StartSpriteAnim(&gSprites[objectEvent->clothesSpriteId], GetFaceDirectionAnimNum(objectEvent->facingDirection));
+            SeekSpriteAnim(&gSprites[objectEvent->spriteId], 0);
+        }
     }
 }
 
@@ -3321,10 +3362,28 @@ void FreeAndReserveObjectSpritePalettes(void)
 
 u8 LoadObjectEventPalette(u16 paletteTag)
 {
+    if (PalTagIsPlayer(paletteTag)) return LoadPlayerHairSkinPalette(gSaveBlock2Ptr->playerGender);
+    if (PalTagIsPlayerClothes(paletteTag)) return LoadPlayerClothesPalette(gSaveBlock2Ptr->playerGender);
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
     if (i == 0xFF)
         return i;
     return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+}
+
+static bool8 PalTagIsPlayer(u16 paletteTag)
+{
+    if (IS_FRLG) return (gSaveBlock2Ptr->playerGender == MALE) ?
+        paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_RED : paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_GREEN;
+    return (gSaveBlock2Ptr->playerGender == MALE) ?
+        paletteTag == OBJ_EVENT_PAL_TAG_BRENDAN : paletteTag == OBJ_EVENT_PAL_TAG_MAY;
+}
+
+static bool8 PalTagIsPlayerClothes(u16 paletteTag)
+{
+    if (IS_FRLG) return (gSaveBlock2Ptr->playerGender == MALE) ?
+        paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_RED_CLOTHES : paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLOTHES;
+    return (gSaveBlock2Ptr->playerGender == MALE) ?
+        paletteTag == OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES : paletteTag == OBJ_EVENT_PAL_TAG_MAY_CLOTHES;
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
@@ -3332,6 +3391,67 @@ u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
     u32 i = FindObjectEventPaletteIndexByTag(originalTag);
     const struct SpritePalette palette = {sObjectEventSpritePalettes[i].data, copyTag};
     return LoadSpritePalette(&palette);
+}
+
+u8 LoadPlayerHairSkinPalette(enum Gender gender)
+{
+    u16 tag;
+    switch (gender)
+    {
+    default:
+    case MALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED : OBJ_EVENT_PAL_TAG_BRENDAN;
+        break;
+    case FEMALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN : OBJ_EVENT_PAL_TAG_MAY;
+        break;
+    }
+
+    u8 paletteNum = IndexOfSpritePaletteTag(tag);
+    const struct SpritePalette palette = {GetPlayerSkinHairPalette(gender), tag};
+    paletteNum = LoadSpritePalette(&palette);
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    return paletteNum;
+}
+
+u8 LoadPlayerClothesPalette(enum Gender gender)
+{
+    u16 tag;
+    switch (gender)
+    {
+    default:
+    case MALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_RED_CLOTHES : OBJ_EVENT_PAL_TAG_BRENDAN_CLOTHES;
+        break;
+    case FEMALE:
+        tag = (IS_FRLG) ? OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLOTHES: OBJ_EVENT_PAL_TAG_MAY_CLOTHES;
+        break;
+    }
+
+    u8 paletteNum = IndexOfSpritePaletteTag(tag);
+    const struct SpritePalette palette = {GetPlayerClothesPalette(gender), tag};
+    paletteNum = LoadSpritePalette(&palette);
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    return paletteNum;
+}
+
+const u16 *GetClothesPaletteByClothesGfxId(u8 outfit, u16 clothesGfxId)
+{
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
+
+    switch (clothesGfxId)
+    {
+    case OBJ_EVENT_GFX_LINK_BRENDAN_CLOTHES:
+    default:
+        return sPlayerOutfitPalettes[MALE][outfit];
+    case OBJ_EVENT_GFX_LINK_MAY_CLOTHES:
+        return sPlayerOutfitPalettes[FEMALE][outfit];
+    case OBJ_EVENT_GFX_LINK_RED_CLOTHES:
+        return sPlayerFrlgOutfitPalettes[MALE][outfit];
+    case OBJ_EVENT_GFX_LINK_LEAF_CLOTHES:
+        return sPlayerFrlgOutfitPalettes[FEMALE][outfit]; 
+    }
 }
 
 u8 LoadPlayerObjectEventPalette(enum Gender gender)
@@ -3398,6 +3518,77 @@ static u8 FindObjectEventPaletteIndexByTag(u16 tag)
             return i;
     }
     return 0xFF;
+}
+
+const u16 *GetPlayerSkinHairPalette(enum Gender gender)
+{
+    u8 skinTone  = gSaveBlock2Ptr->skinTone;
+    u8 hairColor = gSaveBlock2Ptr->hairColor;
+
+    return GetCurrentPlayerSkinHairPalette(skinTone, hairColor, gender);
+}
+
+static const u16 *GetCurrentPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender)
+{
+    if (skinTone  >= SKIN_TONE_COUNT)  
+        skinTone = SKIN_TONE_LIGHT;
+    if (hairColor >= HAIR_COLOR_COUNT) 
+        hairColor = HAIR_COLOR_DEFAULT; 
+
+    if (IS_FRLG) 
+        return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
+    
+    switch (gender)
+    {
+    default:
+    case MALE:
+        return sBrendanSkinHairPalettes[skinTone][hairColor];
+    case FEMALE:
+        return sMaySkinHairPalettes[skinTone][hairColor];
+    }
+}
+
+const u16 *GetLinkPlayerSkinHairPalette(enum SkinTone skinTone, enum HairColor hairColor, enum Gender gender, enum GameVersion version)
+{
+    if (skinTone  >= SKIN_TONE_COUNT)  
+        skinTone = SKIN_TONE_LIGHT;
+    if (hairColor >= HAIR_COLOR_COUNT) 
+        hairColor = HAIR_COLOR_DEFAULT;
+
+    switch (version)
+    {
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return sPlayerFrlgSkinHairPalettes[skinTone][hairColor];
+    case VERSION_EMERALD:
+    default:
+        return (gender == MALE) ? sBrendanSkinHairPalettes[skinTone][hairColor] : sMaySkinHairPalettes[skinTone][hairColor];            
+    }
+}
+
+const u16 *GetPlayerClothesPalette(enum Gender gender)
+{
+    u8 outfit = gSaveBlock2Ptr->outfit;
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
+    
+    return (IS_FRLG) ? sPlayerFrlgOutfitPalettes[gender][outfit] : sPlayerOutfitPalettes[gender][outfit];
+}
+
+const u16 *GetLinkPlayerClothesPaletteByGenderAndVersion(enum Gender gender, enum Outfit outfit, enum GameVersion version)
+{
+    if (outfit >= OUTFIT_COUNT) 
+        outfit = OUTFIT_1;
+    
+    switch(version)
+    {
+    case VERSION_EMERALD:
+    default:
+        return sPlayerOutfitPalettes[gender][outfit];
+    case VERSION_FIRE_RED:
+    case VERSION_LEAF_GREEN:
+        return sPlayerFrlgOutfitPalettes[gender][outfit];
+    }
 }
 
 void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
@@ -3473,6 +3664,17 @@ void MoveObjectEventToMapCoords(struct ObjectEvent *objectEvent, s16 x, s16 y)
         CameraObjectReset();
 }
 
+void MoveClothesSpriteToMapCoords(struct Sprite *sprite, s16 x, s16 y)
+{
+    u16 graphicsId = GetPlayerAvatarClothesGraphicsIdByCurrentState();
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+    SetSpritePosToMapCoords(x, y, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+}
+
 void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
 {
     u8 objectEventId;
@@ -3480,7 +3682,12 @@ void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s1
     {
         x += MAP_OFFSET;
         y += MAP_OFFSET;
-        MoveObjectEventToMapCoords(&gObjectEvents[objectEventId], x, y);
+        struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+        MoveObjectEventToMapCoords(objectEvent, x, y);
+        if (objectEvent->clothesSpriteId != MAX_SPRITES)
+        {
+            MoveClothesSpriteToMapCoords(&gSprites[objectEvent->clothesSpriteId], x, y);
+        }
     }
 }
 
@@ -3556,6 +3763,13 @@ u8 AddCameraObject(u8 followSpriteId)
     gSprites[spriteId].invisible = TRUE;
     gSprites[spriteId].sCamera_FollowSpriteId = followSpriteId;
     return spriteId;
+}
+
+void CreateStillCameraObject(void)
+{
+    DestroySprite(&gSprites[gFieldCamera.spriteId]);
+    u8 spriteId = CreateSprite(&sCameraSpriteTemplate, 0, 0, 4);
+    gSprites[spriteId].invisible = TRUE;
 }
 
 static void SpriteCB_CameraObject(struct Sprite *sprite)
@@ -10586,8 +10800,16 @@ bool8 FreezeObjectEvent(struct ObjectEvent *objectEvent)
         objectEvent->spriteAffineAnimPausedBackup = gSprites[objectEvent->spriteId].affineAnimPaused;
         gSprites[objectEvent->spriteId].animPaused = TRUE;
         gSprites[objectEvent->spriteId].affineAnimPaused = TRUE;
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+            FreezePlayerClothesSpriteIfNecessary(&gSprites[objectEvent->clothesSpriteId]);
         return FALSE;
     }
+}
+
+void FreezePlayerClothesSpriteIfNecessary(struct Sprite *sprite)
+{
+    sprite->animPaused = TRUE;
+    sprite->affineAnimPaused = TRUE;
 }
 
 void FreezeObjectEvents(void)
@@ -10613,6 +10835,11 @@ void UnfreezeObjectEvent(struct ObjectEvent *objectEvent)
         objectEvent->frozen = 0;
         gSprites[objectEvent->spriteId].animPaused = objectEvent->spriteAnimPausedBackup;
         gSprites[objectEvent->spriteId].affineAnimPaused = objectEvent->spriteAffineAnimPausedBackup;
+        if (objectEvent->clothesSpriteId < MAX_SPRITES)
+        {
+            gSprites[objectEvent->clothesSpriteId].animPaused = objectEvent->spriteAnimPausedBackup;
+            gSprites[objectEvent->clothesSpriteId].affineAnimPaused = objectEvent->spriteAffineAnimPausedBackup;
+        }
     }
 }
 

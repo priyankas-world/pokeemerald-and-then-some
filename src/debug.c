@@ -106,6 +106,7 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE,
+    DEBUG_FLAGVAR_FRLG_POSTGAME,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_FRLG,
 };
 
@@ -326,6 +327,7 @@ static void DebugAction_FlagsVars_ToggleFlyFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
+static void DebugAction_FlagsVars_ToggleFRLGPostGameFlags(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
@@ -732,7 +734,10 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING]      = { COMPOUND_STRING("Toggle {STR_VAR_1}Catching OFF"),    DebugAction_ToggleFlag, DebugAction_FlagsVars_CatchingOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE]       = { COMPOUND_STRING("Toggle {STR_VAR_1}Bag Use OFF"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_BagUseOnOff },
+    #if IS_FRLG
+    [DEBUG_FLAGVAR_FRLG_POSTGAME]                  = { COMPOUND_STRING("Toggle {STR_VAR_1}FRLG Postgame"),   DebugAction_FlagsVars_ToggleFRLGPostGameFlags},
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_FRLG] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier (FRLG)"), DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierAccessFrlg },
+    #endif
     { NULL }
 };
 
@@ -2561,6 +2566,16 @@ static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_SYS_FRONTIER_PASS);
+}
+
+static void DebugAction_FlagsVars_ToggleFRLGPostGameFlags(u8 taskId)
+{
+    if (FlagGet(FLAG_IS_CHAMPION))
+        PlaySE(SE_PC_OFF);
+    else
+        PlaySE(SE_PC_LOGIN);
+    FlagToggle(FLAG_IS_CHAMPION);
+    FlagToggle(FLAG_HIDE_CERULEAN_CAVE_GUARD);
 }
 
 static void DebugAction_FlagsVars_ToggleFrontierAccessFrlg(u8 taskId)

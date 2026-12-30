@@ -94,11 +94,9 @@ BattleFrontier_BattlePyramidLobby_Frlg_EventScript_LostChallenge::
 	message BattleFrontier_BattlePyramidLobby_Frlg_Text_RecordResultsWait
 	waitmessage
 	pyramid_set PYRAMID_DATA_WIN_STREAK_ACTIVE, FALSE
-	call EventScript_SaveTextColorUseDefault
 	pyramid_save 0
 	playse SE_SAVE
 	waitse
-	call EventScript_RestorePrevTextColor
 	msgbox BattleFrontier_BattlePyramidLobby_Frlg_Text_LookForwardToNextChallenge, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255

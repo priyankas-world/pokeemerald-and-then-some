@@ -154,6 +154,7 @@ extern const u8 gText_MenuPokenav[];
 extern const u8 gText_MenuPlayer[];
 extern const u8 gText_MenuSave[];
 extern const u8 gText_MenuOption[];
+extern const u8 gText_MenuAppearance[];
 extern const u8 gText_MenuExit[];
 extern const u8 gText_MenuRetire[];
 extern const u8 gText_MenuRest[];
@@ -190,6 +191,44 @@ extern const u8 gText_SavingPlayer[];
 extern const u8 gText_SavingBadges[];
 extern const u8 gText_SavingPokedex[];
 extern const u8 gText_SavingTime[];
+
+// appearance menu text
+extern const u8 gText_Appearance[];
+extern const u8 gText_SkinTone[];
+extern const u8 gText_HairColor[];
+extern const u8 gText_Outfit[];
+extern const u8 gText_OptionMenuCancel[];
+extern const u8 gText_PickSwitchCancel[];
+
+extern const u8 gText_SkinToneLight[];
+extern const u8 gText_SkinToneLightMedium[];
+extern const u8 gText_SkinToneMedium[];
+extern const u8 gText_SkinToneMediumDeep[];
+extern const u8 gText_SkinToneDeep[];
+
+
+extern const u8 gText_HairColorPewter[];
+extern const u8 gText_HairColorBlackthorn[];
+extern const u8 gText_HairColorNewBark[];
+extern const u8 gText_HairColorPallet[];
+extern const u8 gText_HairColorLittleRoot[];
+extern const u8 gText_HairColorGoldenrod[];
+extern const u8 gText_HairColorEcruteak[];
+extern const u8 gText_HairColorSaffron[];
+extern const u8 gText_HairColorVermilion[];
+extern const u8 gText_HairColorAshBlonde[];
+extern const u8 gText_HairColorAshBrown[];
+extern const u8 gText_HairColorMahogany[];
+extern const u8 gText_HairColorCerulean[];
+extern const u8 gText_HairColorFuchsia[];
+extern const u8 gText_HairColorViridian[];
+extern const u8 gText_HairColorLavender[];
+extern const u8 gText_HairColorCinnabar[];
+extern const u8 gText_HairColorCeladon[];
+
+extern const u8 gText_Outfit1[];
+extern const u8 gText_Outfit2[];
+extern const u8 gText_Outfit3[];
 
 // Battle pyramid menu texts
 extern const u8 gText_BattlePyramidConfirmRest[];

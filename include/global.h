@@ -601,6 +601,46 @@ struct RankingHall2P
     //u8 padding;
 };
 
+enum SkinTone
+{
+    SKIN_TONE_LIGHT,
+    SKIN_TONE_LIGHT_MEDIUM,
+    SKIN_TONE_MEDIUM,
+    SKIN_TONE_MEDIUM_DEEP,
+    SKIN_TONE_DEEP,
+    SKIN_TONE_COUNT
+};
+
+enum HairColor
+{
+    HAIR_COLOR_PEWTER_BLACK,
+    HAIR_COLOR_BLACKTHORN_BLACK,
+    HAIR_COLOR_NEW_BARK_BROWN,
+    HAIR_COLOR_MAHOGANY_BROWN,
+    HAIR_COLOR_DEFAULT,
+    HAIR_COLOR_ASH_BROWN,
+    HAIR_COLOR_GOLDENROD_BLONDE,
+    HAIR_COLOR_ECRUTEAK_BLONDE,
+    HAIR_COLOR_ASH_BLONDE,
+    HAIR_COLOR_SAFFRON_GINGER,
+    HAIR_COLOR_VERMILION_AUBURN,
+    HAIR_COLOR_CERULEAN,
+    HAIR_COLOR_FUCHSIA,
+    HAIR_COLOR_VIRIDIAN,
+    HAIR_COLOR_LAVENDER,
+    HAIR_COLOR_CINNABAR,
+    HAIR_COLOR_CELADON,
+    HAIR_COLOR_COUNT
+};
+
+enum Outfit
+{
+    OUTFIT_1,
+    OUTFIT_2,
+    OUTFIT_3,
+    OUTFIT_COUNT
+};
+
 struct SaveBlock2
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
@@ -621,7 +661,10 @@ struct SaveBlock2
              //u16 padding1:4;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 filler_90[0x8];
+    /*0x90*/ u8 skinTone;
+    /*0x91*/ u8 hairColor;
+    /*0x92*/ u8 outfit;
+    /*0x93*/ u8 filler_90[0x5];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD

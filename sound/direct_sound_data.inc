@@ -457,12 +457,17 @@ DirectSoundWaveData_Saxophone_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/PB_Saxophone_MezmerKaiser.bin"
 
 	.align 2
+<<<<<<< HEAD
 DirectSoundWaveData_Clarinet_PB_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/PB_Clarinet_MezmerKaiser.bin"
 
 	.align 2
 DirectSoundWaveData_Clarinet_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/Clarinet_Relooped_MezmerKaiser.bin"
+=======
+DirectSoundWaveData_Clarinet_MezmerKaiser::
+	.incbin "sound/direct_sound_samples/PB_Clarinet_MezmerKaiser.bin"
+>>>>>>> feature/character_customization
 
 	.align 2
 DirectSoundWaveData_Clarinet_2_MezmerKaiser::
@@ -488,6 +493,7 @@ DirectSoundWaveData_Picked_Bass_MezmerKaiser::
 DirectSoundWaveData_Cut_Sfx_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/RSE_Cut.bin"
 
+<<<<<<< HEAD
 	.align 2
 DirectSoundWaveData_Bongo_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/Bongo_MezmerKaiser.bin"
@@ -500,11 +506,14 @@ DirectSoundWaveData_Whistle_MezmerKaiser::
 DirectSoundWaveData_Heavy_Guitar_MezmerKaiser::
 	.incbin "sound/direct_sound_samples/Heavy_Guitar_MezmerKaiser.bin"
 
+=======
+>>>>>>> feature/character_customization
 @ ripped by IkaMusumeYiyaRoxie
 	.align 2
 DirectSoundWaveData_Synth_Strings_IkaMusumeYiyaRoxie::
 	.incbin "sound/direct_sound_samples/Synth_Strings_IkaMusumeYiyaRoxie.bin"
 
+<<<<<<< HEAD
 @ ripped from Pokemon Mystery Dungeon: Red Rescue Team
 	.align 2
 DirectSoundWaveData_Violin_1::
@@ -529,6 +538,8 @@ DirectSoundWaveData_Brass_Section::
 	.align 2
 DirectSoundWaveData_SFX_1f0ddcc::
 	.incbin "sound/direct_sound_samples/sfx_pmd_1f0ddcc.bin"
+=======
+>>>>>>> feature/character_customization
 
 .if P_CRIES_ENABLED == TRUE
 .if P_FAMILY_BULBASAUR == TRUE

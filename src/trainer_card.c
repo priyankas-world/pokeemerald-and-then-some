@@ -95,6 +95,7 @@ struct TrainerCardData
 // EWRAM
 EWRAM_DATA struct TrainerCard gTrainerCards[4] = {0};
 EWRAM_DATA static struct TrainerCardData *sData = NULL;
+EWRAM_DATA static u8 sTrainerClothesSpriteId = 0;
 
 //this file's functions
 static void VblankCb_TrainerCard(void);
@@ -104,6 +105,7 @@ static void CB2_TrainerCard(void);
 static void CloseTrainerCard(u8 task);
 static bool8 PrintAllOnCardFront(void);
 static void DrawTrainerCardWindow(u8);
+static void DestroyTrainerClothesSprite(void);
 static void CreateTrainerCardTrainerPic(void);
 static void DrawCardScreenBackground(u16 *);
 static void DrawCardFrontOrBack(u16 *);
@@ -357,11 +359,21 @@ static void CB2_TrainerCard(void)
     UpdatePaletteFade();
 }
 
+static void DestroyTrainerClothesSprite(void)
+{
+    if (sTrainerClothesSpriteId != SPRITE_NONE)
+    {
+        DestroySprite(&gSprites[sTrainerClothesSpriteId]);
+        sTrainerClothesSpriteId = SPRITE_NONE;
+    }
+}
+
 static void CloseTrainerCard(u8 taskId)
 {
     SetMainCallback2(sData->callback2);
     FreeAllWindowBuffers();
     FREE_AND_SET_NULL(sData);
+    DestroyTrainerClothesSprite();
     DestroyTask(taskId);
 }
 
@@ -697,6 +709,9 @@ static void SetPlayerCardData(struct TrainerCard *trainerCard, u8 cardType)
     trainerCard->gender = gSaveBlock2Ptr->playerGender;
     trainerCard->playTimeHours = gSaveBlock2Ptr->playTimeHours;
     trainerCard->playTimeMinutes = gSaveBlock2Ptr->playTimeMinutes;
+    trainerCard->skinTone = gSaveBlock2Ptr->skinTone;
+    trainerCard->hairColor = gSaveBlock2Ptr->hairColor;
+    trainerCard->outfit = gSaveBlock2Ptr->outfit;
 
     playTime = GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME);
     if (!GetGameStat(GAME_STAT_ENTERED_HOF))
@@ -1625,6 +1640,7 @@ static bool8 Task_BeginCardFlip(struct Task *task)
 
     HideBg(1);
     HideBg(3);
+    DestroyTrainerClothesSprite();
     ScanlineEffect_Stop();
     ScanlineEffect_Clear();
     for (i = 0; i < DISPLAY_HEIGHT; i++)
@@ -1722,6 +1738,8 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
         case 4:
             if (sData->onBack)
                 CreateTrainerCardTrainerPic();
+            if (sTrainerClothesSpriteId != SPRITE_NONE)
+                gSprites[sTrainerClothesSpriteId].invisible = TRUE;
             break;
         default:
             task->tFlipState++;
@@ -1805,6 +1823,8 @@ static bool8 Task_EndCardFlip(struct Task *task)
     ShowBg(1);
     ShowBg(3);
     SetHBlankCallback(NULL);
+    if (sTrainerClothesSpriteId != SPRITE_NONE)
+        gSprites[sTrainerClothesSpriteId].invisible = FALSE;
     DestroyTask(FindTaskIdByFunc(Task_DoCardFlipTask));
     return FALSE;
 }
@@ -1895,22 +1915,48 @@ static u8 VersionToCardType(enum GameVersion version)
 
 static void CreateTrainerCardTrainerPic(void)
 {
+    s16 destX = sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][0];
+    s16 destY = sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1];
+
+    s16 spriteX = gWindows[2].window.tilemapLeft * 8 + destX + 32;
+    s16 spriteY = gWindows[2].window.tilemapTop  * 8 + destY + 32;
+    DestroyTrainerClothesSprite();
     if (InUnionRoom() == TRUE && gReceivedRemoteLinkPlayers)
     {
-        CreateTrainerCardTrainerPicSprite(FacilityClassToPicIndex(sData->trainerCard.unionRoomClass),
+        enum TrainerPicID trainerPic = FacilityClassToPicIndex(sData->trainerCard.unionRoomClass);
+        CreateTrainerCardTrainerPicSprite(trainerPic,
                     TRUE,
-                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][0],
-                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1],
+                    destX,
+                    destY,
                     8,
-                    WIN_TRAINER_PIC);
+                    WIN_TRAINER_PIC,
+                    sData->trainerCard.skinTone,
+                    sData->trainerCard.hairColor
+                );
+        if (trainerPic < END_PLAYER_CHARACTERS) sTrainerClothesSpriteId = CreateTrainerClothesSprite(
+            trainerPic, 
+            spriteX, 
+            spriteY, 
+            0,
+            sData->trainerCard.outfit);
     }
     else
     {
-        CreateTrainerCardTrainerPicSprite(FacilityClassToPicIndex(sTrainerPicFacilityClass[sData->cardType][sData->trainerCard.gender]),
+        enum TrainerPicID trainerPic = FacilityClassToPicIndex(sTrainerPicFacilityClass[sData->cardType][sData->trainerCard.gender]);
+        CreateTrainerCardTrainerPicSprite(trainerPic,
                     TRUE,
-                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][0],
-                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1],
+                    destX,
+                    destY,
                     8,
-                    WIN_TRAINER_PIC);
+                    WIN_TRAINER_PIC,
+                    sData->trainerCard.skinTone,
+                    sData->trainerCard.hairColor
+                );
+        if (trainerPic < END_PLAYER_CHARACTERS) sTrainerClothesSpriteId = CreateTrainerClothesSprite(
+            trainerPic,
+            spriteX, 
+            spriteY, 
+            0,
+            sData->trainerCard.outfit);
     }
 }
